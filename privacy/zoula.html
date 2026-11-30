@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="How Broshere handles data in ZOULA, including multiplayer, optional voice chat, Google Play age checks and AdMob.">
+  <meta name="description" content="How Broshere handles data in ZOULA, including multiplayer, optional voice chat, Google Play age checks and consent-based AdMob ads.">
   <title>Privacy &amp; Advertising Policy · ZOULA · Broshere</title>
   <link rel="canonical" href="https://broshere.com/privacy/zoula.html">
   <style>
@@ -24,13 +24,13 @@
   <header>
     <div class="brand">Broshere · ZOULA</div>
     <h1>Privacy &amp; Advertising Policy</h1>
-    <p class="meta"><time datetime="2026-11-21">Updated 21 November 2026</time><br>Google Play package <code>com.broshere.zoula</code></p>
+    <p class="meta"><time datetime="2026-11-28">Updated 28 November 2026</time><br>Google Play package <code>com.broshere.zoula</code></p>
     <p>Broshere provides ZOULA, a co-op horror escape-room game. This policy explains how the game and its service providers handle information when you play, use voice chat, view ads, or contact us.</p>
     <nav aria-label="Policy sections"><a href="#data">Game data</a><a href="#voice">Voice chat</a><a href="#age">Age checks</a><a href="#ads">Advertising</a><a href="#choices">Your choices</a><a href="#contact">Contact</a></nav>
   </header>
   <div class="summary">
     <strong>At a glance</strong>
-    <p>Your settings are saved on your device. The host keeps the saved run. Epic Online Services connects the two players. On Android, voice chat is optional and restricted to players whose Google Play age signal indicates they are 18 or older. The Google Play release uses AdMob with age-protective settings and requests non-personalized ads.</p>
+    <p>Your settings are saved on your device. The host keeps the saved run. Epic Online Services connects the two players. Voice chat is optional. On Android, ZOULA checks whether Google Play requires age sharing before you can use voice chat. AdMob uses age-protective settings. Personalized ads are considered only after an adult age choice and when Google's consent and privacy signals permit them.</p>
   </div>
 
   <section id="data">
@@ -53,14 +53,16 @@
   <section id="age">
     <h2>3. Google Play age checks for voice</h2>
     <p>On Android, ZOULA uses the Play Age Signals API to check eligibility for voice chat. Google Play may return an age band or related sharing, verification or approval status. The game keeps a voice eligibility status in memory. It does not collect your date of birth or put the age signal into saved runs or multiplayer messages.</p>
-    <p>Google Play may ask you to share or verify your age. If the app cannot confirm that you are at least 18, voice chat stays off and you can still play. ZOULA uses the signal exclusively for voice eligibility and never sends it to AdMob or uses it for advertising, analytics or profiling. See <a href="https://developer.android.com/google/play/age-signals/overview">Google’s Play Age Signals documentation</a>.</p>
+    <p>If Google Play says age sharing is required, voice chat is available when your age signal indicates you are 18 or older. If Google Play confirms age sharing is not required, you can use voice chat without sharing an age signal. If the required check cannot be completed, you can still play without voice. ZOULA uses the signal exclusively for voice eligibility and never sends it to AdMob or uses it for advertising, analytics or profiling. See <a href="https://developer.android.com/google/play/age-signals/overview">Google’s Play Age Signals documentation</a>.</p>
   </section>
 
   <section id="ads">
     <h2>4. Google AdMob and privacy choices</h2>
     <p>The Google Play release uses AdMob for optional rewarded ads that can revive your character and for occasional interstitial ads when you respawn. A rewarded ad grants a revive when the SDK confirms you earned the reward and the ad closes. If the rewarded ad is unavailable, the game shows a message. Respawning continues when an interstitial is unavailable.</p>
-    <p>The game requests non-personalized ads, sets a G maximum ad content rating and uses child-directed request settings. The release excludes access to the Android advertising ID through the Mobile Ads SDK’s advertising ID permission. Depending on its configuration, the SDK may still handle IP addresses or approximate location derived from them, app interactions and ad views, diagnostics and applicable device or app identifiers. Google uses this information to serve and measure ads and prevent fraud.</p>
-    <p>The app asks Google’s User Messaging Platform to check privacy requirements before making ad requests. When available, you can reopen Google’s privacy controls through <strong>Settings → Audio → Ad privacy choices</strong>. You can skip any optional rewarded ad.</p>
+    <p>On Android, the game asks you to choose whether you are 18 or older or under 18. The game stores this age group on your device so you do not have to choose it each time you open the game. You can change it through <strong>Settings → Audio → Ad Age Group</strong> or remove it by clearing the app’s storage. ZOULA uses this choice only to select an age-appropriate ad request and does not request your date of birth or country. Under-18 requests use child-protective, non-personalized treatment. Play Age Signals remains separate and is used only for voice eligibility.</p>
+    <p>For a player who selects 18 or older, AdMob may personalize ads only when Google's User Messaging Platform (UMP) consent choices and applicable privacy controls allow it. If personalization is declined, unavailable or not permitted, the request remains non-personalized or ads may not be available. A device's advertising-personalization choice is respected by Google. The maximum ad content rating is G.</p>
+    <p>The Google Mobile Ads SDK can access the Android Advertising ID for eligible adult ad requests. Depending on its configuration and the request's privacy treatment, the SDK may also process IP addresses or approximate location derived from them, app interactions and ad views, diagnostics and applicable device or app identifiers. Google uses this information to serve and measure ads and prevent fraud. See Google's <a href="https://developers.google.com/admob/android/targeting">age-treatment guidance</a> and <a href="https://support.google.com/googleplay/android-developer/answer/6048248?hl=en">Advertising ID guidance</a>.</p>
+    <p>The app asks Google’s UMP to check privacy requirements before making ad requests. When available, you can reopen Google’s privacy controls through <strong>Settings → Audio → Ad privacy choices</strong>. You can skip any optional rewarded ad.</p>
     <p>Read the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://policies.google.com/technologies/ads">Google advertising information</a>, and <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Mobile Ads SDK data disclosures</a>.</p>
   </section>
 
