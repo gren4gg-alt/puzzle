@@ -7,10 +7,47 @@
 <link rel="canonical" href="https://broshere.com/games/ball_runner.html">
 <title>ROLL — Endless Runner</title>
 
-<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Keep every game control and state usable without a stylesheet CDN. */
+  *{box-sizing:border-box}
+  body,h1,h2,p{margin:0}
+  body{overflow:hidden;background:#0d0d10;color:#eef1f4;font:16px/1.5 system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+  button{cursor:pointer;color:white;font:inherit;border:1px solid #ffffff55;background:#ffffff1c;border-radius:100px}
+  button:active{transform:scale(.94)}button:hover{filter:brightness(1.2)}
+  .hidden{display:none!important}.flex{display:flex}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}
+  .absolute{position:absolute}.inset-0{inset:0}.opacity-0{opacity:0}.flex-col{flex-direction:column}
+  .items-center{align-items:center}.items-end{align-items:flex-end}.justify-center{justify-content:center}
+  .gap-2{gap:8px}.gap-3{gap:12px}.flex-wrap{flex-wrap:wrap}
+  #rotateOverlay{position:fixed;inset:0;padding:20px;gap:15px;text-align:center}
+  #rotateOverlay .icon{font-size:48px}#rotateOverlay p{max-width:280px}
+  #wrap{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 18px 60px #000b}
+  #c{display:block;width:100%;height:100%;background:#8fd3f4}
+  #hud{inset:0 0 auto;padding:12px 16px;justify-content:space-between;font-weight:bold;letter-spacing:.06em;text-shadow:0 2px 6px #0009}
+  #score{font-size:24px}#score span,#bestScoreHud{display:block;font-size:12px}
+  #badge-shield,#biome{font-size:12px;padding:3px 10px;background:#0008;border-radius:18px}
+  #badge-shield{color:#76faff}
+  #hud button,#touchControls button{background:#0007;min-width:38px;min-height:38px;display:flex;align-items:center;justify-content:center}
+  #warn{left:50%;top:50%;transform:translate(-50%,-60%);font-weight:900;font-size:clamp(18px,4vw,36px);text-shadow:0 0 8px #e32;text-align:center}
+  #touchControls>div{bottom:14px}#touchControls>div:first-child{left:15px}#touchControls>div:last-child{right:15px}
+  #touchControls button{width:62px;height:62px;font-size:23px;touch-action:none}
+  #touchControls #btnJump{background:#ff5d3bdf;width:76px;height:76px}
+  #center-msg,#helpModal,#pause-msg{z-index:3;padding:18px;text-align:center;gap:12px;background:#0a0a0ed9;overflow-y:auto;justify-content:safe center;touch-action:pan-y}
+  #helpModal{z-index:5;background:#0a0a0ef5}#helpModal p{text-align:left}
+  #wrap h1{font-size:clamp(24px,7vh,48px);line-height:1.15;letter-spacing:.09em;text-shadow:0 3px #ff5d3b}
+  #wrap p{font-size:14px;line-height:1.55;max-width:530px}
+  #wrap p span{padding:0 4px;border:1px solid #fff5;border-radius:4px;background:#fff2}
+  #wrap :is(#center-msg,#helpModal,#pause-msg) button{font-weight:750;padding:10px 20px}
+  #wrap :is(#go,#closeHelp,#resumeBtn){background:#ea482a;border:0}
+  @media(max-height:490px),(max-width:710px){
+    #center-msg,#helpModal,#pause-msg{gap:6px;padding:10px}
+    #wrap .game-reading-links{margin:2px auto}#wrap p{font-size:12px;line-height:1.36}
+    #wrap :is(#center-msg,#helpModal,#pause-msg) button{font-size:13px;padding:8px 14px}
+    #touchControls button{width:52px;height:52px}#touchControls #btnJump{width:62px;height:62px}
+  }
+</style>
 <style>
   *{ user-select:none; -webkit-user-select:none; }
-  body { touch-action:none; }
+  #c,#touchControls { touch-action:none; }
   @keyframes warnPulse{
     0%{opacity:0; transform:translate(-50%,-60%) scale(.8);}
     15%{opacity:1; transform:translate(-50%,-60%) scale(1.1);}
@@ -400,7 +437,8 @@ let crackSeed = [];
 // --- fun-pack additions ---
 let bonusScore = 0;          // near-miss / trick bonuses, added on top of distance
 let popups = [];             // floating "+25" style score/text popups
-let bestScore = parseInt(localStorage.getItem('rollGameBestScore') || '0', 10) || 0;
+let bestScore = 0;
+try { bestScore = parseInt(localStorage.getItem('rollGameBestScore'), 10) || 0; } catch {}
 bestScoreHud.textContent = 'BEST: ' + bestScore;
 let deathTimer = 0, DEATH_DURATION = 34, deathPoint = {x:0,y:0}; // slow-mo impact sequence
 let weatherSeed = { rain:[], sandLines:[] };
@@ -1049,7 +1087,7 @@ function endGame(){
   let isNewBest = false;
   if(finalScore > bestScore){
     bestScore = finalScore;
-    localStorage.setItem('rollGameBestScore', String(bestScore));
+    try { localStorage.setItem('rollGameBestScore', String(bestScore)); } catch {}
     isNewBest = true;
     SFX.newBest();
   }

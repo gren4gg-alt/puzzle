@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://broshere.com/</loc></url>
+  <url><loc>https://broshere.com/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://broshere.com/about.html</loc></url>
   <url><loc>https://broshere.com/contact.html</loc></url>
   <url><loc>https://broshere.com/privacy.html</loc></url>
@@ -8,7 +8,9 @@
   <url><loc>https://broshere.com/puzzle-exchange.html</loc></url>
   <url><loc>https://broshere.com/media-compressor.html</loc></url>
   <url><loc>https://broshere.com/exam-photo-resizer.html</loc></url>
-  <url><loc>https://broshere.com/games/gameindex.html</loc></url>
+  <url><loc>https://broshere.com/games/gameindex.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://broshere.com/games/tower-stacking-game.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://broshere.com/games/water-sort-puzzle.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://broshere.com/games/ball_runner.html</loc></url>
   <url><loc>https://broshere.com/games/word_fall_game.html</loc></url>
   <url><loc>https://broshere.com/games/DesertRunner/</loc></url>
@@ -21,7 +23,7 @@
   <url><loc>https://broshere.com/guides/puzzle-difficulty.html</loc></url>
   <url><loc>https://broshere.com/guides/photo-dimensions.html</loc></url>
   <url><loc>https://broshere.com/guides/compression-quality.html</loc></url>
-  <url><loc>https://broshere.com/guides/index.html</loc></url>
+  <url><loc>https://broshere.com/guides/index.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://broshere.com/games/cozy-fit-game/index.html</loc></url>
   <url><loc>https://broshere.com/guides/cozy-fit.html</loc></url>
   <url><loc>https://broshere.com/model-workbench.html</loc></url>
@@ -29,9 +31,9 @@
   <url><loc>https://broshere.com/privacy/desertrunner.html</loc></url>
   <url><loc>https://broshere.com/privacy/thehouse.html</loc></url>
   <url><loc>https://broshere.com/privacy/blackwater-privacy.html</loc></url>
-    <url><loc>https://broshere.com/privacy/privacy_the_gramps_house.html</loc></url>
+  <url><loc>https://broshere.com/privacy/privacy_the_gramps_house.html</loc></url>
   <url><loc>https://broshere.com/privacy/zoula.html</loc></url>
-  <url><loc>https://broshere.com/privacy/8x The Trouble.html</loc></url>
-
- <url><loc>https://broshere.com/game-terms.html</loc></url>
+  <url><loc>https://broshere.com/privacy/double-trouble.html</loc></url>
+  <url><loc>https://broshere.com/privacy/tilttrail.html</loc></url>
+  <url><loc>https://broshere.com/game-terms.html</loc></url>
 </urlset>

@@ -6,11 +6,11 @@ Static browser tools, games, and practical guides for https://broshere.com. No b
 
 - `index.html`: static home/tool directory.
 - `puzzle-exchange.html`, `exam-photo-resizer.html`, `media-compressor.html`: tools, instructions, and troubleshooting.
-- `games/gameindex.html`: game directory. Cozy Fit lives in `games/cozy-fit-game/`; existing game URLs are preserved.
+- `games/gameindex.html` lists every game. New games use one self-contained HTML file each, starting with `games/water-sort-puzzle.html`. The optional image in `assets/reef-sort.jpg` appears in the directory and link previews. Reef Sort can run without it.
 - `guides/`: ten detailed guides and their library page.
 - `assets/editorial.css`: shared navigation, footer, and reading styles.
 - `about.html`, `contact.html`, `privacy.html`, `terms.html`: site information.
-- `sitemap.xml`, `robots.txt`, `ads.txt`, `CNAME`: discovery and domain configuration.
+- `sitemap.xml`, `robots.txt` and `ads.txt` cover discovery and publisher verification.
 
 `model-workbench.html` is the integrated 3D compression and conversion tool. Its generated sample, on-page instructions, and detailed guide help visitors compare formats, textures, geometry, and export limits. It is linked from the home page and included in validation and the sitemap.
 
@@ -23,13 +23,14 @@ With current Node.js:
 ```sh
 node --experimental-vm-modules scripts/check-site.mjs
 node scripts/check-cozy-levels.mjs
+node scripts/check-reef-levels.mjs
 ```
 
-The first check validates local links, anchors, metadata presence, IDs, sitemap targets, and script syntax. The second verifies all 50 Cozy Fit stored solutions. Neither replaces browser testing.
+These checks cover links, metadata, script syntax, sitemap targets, all 50 Cozy Fit solutions and all 40 Reef Sort boards. Check play, restart, responsive controls and saving in a browser as well.
 
 ## Editing content
 
-Edit the static cards in the home or Games page; there is no JavaScript app registry. Keep guides specific to actual controls and behavior. Update directory links, related guides, canonical URLs, and sitemap together. Preserve old game URLs unless redirects are configured.
+For each daily release, check the date in India against the `data-release` attributes in the Game Hub. Replace the latest game card on the home page and add one permanent card at the top of the Game Hub. Keep earlier games available. Update counts, link to the new game's instructions from the guide directory and include a playable example. Add the canonical URL once to the sitemap. Change lastmod only for pages that actually changed.
 
 ## Photo Puzzle Exchange
 
@@ -37,6 +38,14 @@ Create mode scrambles a photo into a PNG; Solve reads its embedded grid and piec
 
 ## Publishing
 
-Publish the public root pages and entire `assets/`, `guides/`, and `games/` folders through the existing host. Exclude development scripts and documentation. Existing AdSense loaders on content pages and the publisher ID in `ads.txt` are preserved. Fullscreen game pages and new guides do not load automatic ads. Cozy Fit advertising is disabled globally in `ads-config.js`.
+The site owner uploads to GitHub manually. Keep daily work local. Include changed public pages, their assets, and the sitemap. Development scripts and documentation are only for the repository.
+
+## Game advertising
+
+Leave live advertising off pending the owner's confirmation. Keep Auto ads off and keep ad loaders out of the home page, tools, menus, guides, and policy pages. Publisher verification tags and ads.txt do not load ads. Cozy Fit ads remain disabled.
+
+Reef Sort stores its settings in the inline `ads` object. After approval and consent setup, verify the publisher ID and set `enabled` to true. Set `h5Approved` to true only after H5 Games Ads is approved. For a banner, set `bannerSlot` to the numeric `data-ad-slot` from an AdSense display unit supporting 320 × 50. Leave it empty to omit banners. The game loads the ad script only on broshere.com after interaction.
+
+The optional ad in Help grants an extra bottle for the current attempt only after a completed view. Hints and undo stay free. Interstitials are eligible when continuing after every third level, with a three-minute cooldown after a full-screen ad. A banner requires space outside the controls and disappears on menus. Test skipped, unavailable and completed ads with mock responses before enabling live traffic.
 
 Read [ADSENSE-READINESS.md](ADSENSE-READINESS.md) for the work completed, testing limits, official references, and live checks. These local changes have not been deployed or submitted to Google.

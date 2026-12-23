@@ -7,21 +7,6 @@
 <link rel="canonical" href="https://broshere.com/games/word_fall_game.html">
 <title>WordFall</title>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     AD SDK INTEGRATION POINTS
-     Replace comment blocks below with your actual SDK scripts.
-     AdMob (Capacitor/Cordova): use admob-plus or capacitor-admob
-     AdSense (browser): paste your AdSense auto-ads script here
-     ═══════════════════════════════════════════════════════════════ -->
-
-<!-- [AD-SDK] Google AdSense — uncomment and replace ca-pub-XXXX with your ID
-
--->
-<!-- [AD-SDK] AdMob via Capacitor — initialize in app.js after platform ready
-     import { AdMob } from '@capacitor-community/admob';
-     await AdMob.initialize({ requestTrackingAuthorization: true });
--->
-
 <style>
 * { margin:0; padding:0; box-sizing:border-box; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 body { background:#080b14; font-family:'Segoe UI',sans-serif; overflow:hidden; height:100dvh; display:flex; flex-direction:column; align-items:center; }
@@ -52,28 +37,7 @@ body { background:#080b14; font-family:'Segoe UI',sans-serif; overflow:hidden; h
 .back-button:active{
   transform:scale(.98);
 }
-/* ── AD ZONES ── */
-#adTop {
-  width:100%; max-width:480px; height:50px;
-  background:#0f1322; border-bottom:1px solid #1e2540;
-  display:flex; align-items:center; justify-content:center;
-  flex-shrink:0; position:relative; overflow:hidden;
-}
-/* AdSense banner slot — replace inner div with <ins class="adsbygoogle"> */
-.ad-banner-placeholder {
-  width:320px; height:50px; background:#131929;
-  border:1px dashed #2a3150; border-radius:4px;
-  display:flex; align-items:center; justify-content:center;
-  color:#2a3150; font-size:11px; letter-spacing:1px;
-}
-#adBottom {
-  width:100%; max-width:480px; height:60px;
-  background:#0f1322; border-top:1px solid #1e2540;
-  display:flex; align-items:center; justify-content:center;
-  flex-shrink:0;
-}
-
-/* ── HUD ── */
+/* HUD */
 #hud {
   width:100%; max-width:480px;
   display:flex; justify-content:space-between; align-items:center;
@@ -168,24 +132,7 @@ canvas { width:100%; max-width:480px; flex:1; display:block; touch-action:none; 
 }
 .big-btn:active { transform:scale(.97); }
 
-/* ── INTERSTITIAL ── */
-#interstitial {
-  position:fixed; inset:0; background:#000;
-  display:none; flex-direction:column; align-items:center; justify-content:center;
-  z-index:200; gap:16px;
-}
-.int-label { color:#444; font-size:11px; letter-spacing:2px; }
-/* [AD-SDK] Replace .ad-rect-placeholder with actual AdMob banner or AdSense ins tag */
-.ad-rect-placeholder {
-  width:300px; height:250px; background:#0f1322;
-  border:1px dashed #2a3150; border-radius:8px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  color:#2a3150; font-size:13px; gap:8px;
-}
-.skip-btn { color:#555; font-size:13px; cursor:pointer; background:none; border:none; margin-top:8px; }
-.skip-btn.active { color:#a78bfa; }
-
-/* ── FREEZE OVERLAY ── */
+/* Freeze overlay */
 #freezeOverlay {
   position:fixed; inset:0; pointer-events:none; z-index:50;
   background:rgba(56,189,248,.07); display:none; border:3px solid rgba(56,189,248,.3);
@@ -251,6 +198,36 @@ canvas { width:100%; max-width:480px; flex:1; display:block; touch-action:none; 
 #comboToast { background:#a78bfa; color:#000; font-size:20px; }
 </style>
 <style>.game-reading-links{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:center;max-width:520px;margin:12px auto;font:12px/1.5 system-ui,sans-serif;letter-spacing:normal;pointer-events:auto;flex-shrink:0}.game-reading-links a{color:#f4ddb4;text-decoration:underline;text-underline-offset:3px;padding:3px}.game-reading-links a:focus-visible{outline:2px solid #f4ddb4;outline-offset:3px}</style>
+<style>
+  canvas{min-height:0}
+  #overlay,#pauseOverlay,#helpOverlay{background:rgba(5,8,18,.985)}
+  #overlay .ov-sub,#overlay .mode-btn:not(.active),#overlay .cat-btn:not(.active){color:#acb7cd}
+  .hud-label,#timerLabel,#diffSection>div:first-child,#catSection>div:first-child{color:#91a6c9!important}
+  #overlay .mode-btn{white-space:nowrap}
+  @media(max-height:350px) and (orientation:landscape){
+    #overlay #ovMsg{display:none}
+    #overlay #diffSection .ov-modes{margin:0}
+    #overlay #ovTitle{font-size:21px}
+  }
+  #overlay,#helpOverlay,#pauseOverlay{justify-content:safe center;overflow-y:auto;overscroll-behavior:contain}
+  #overlay>*,#helpOverlay>*,#pauseOverlay>*{flex-shrink:0}
+  #currentWord{min-width:0;letter-spacing:clamp(1px,1vw,5px);font-size:clamp(16px,5.4vw,22px)}
+  @media(max-width:425px){
+    #hud{padding:5px 6px;gap:4px}.hud-box{min-width:38px}.hud-val{font-size:16px}
+    .hud-label,#timerLabel{font-size:9px;letter-spacing:.3px}#hudBtns{gap:3px}
+    #wordBar{padding:5px;gap:5px}.wb-btn,#backspaceBtn{padding:9px 10px}
+    #overlay{padding:12px;gap:10px}.cat-btn{padding:7px 10px}
+  }
+  @media(max-height:540px){
+    #overlay,#helpOverlay,#pauseOverlay{gap:6px;padding:10px 14px}
+    .ov-title{font-size:26px}.ov-sub{line-height:1.3;font-size:13px}
+    #overlay .game-reading-links{margin:0 auto}
+    #overlay .mode-btn{padding:4px 10px}.mode-btn .mode-icon{display:inline;font-size:14px}
+    .big-btn,.pm-btn{padding:9px 26px;font-size:15px}
+    .cat-btn{padding:6px 9px}#powerupBar{padding:3px 10px}
+    #wordBar{min-height:40px;padding:3px 8px}.pu-btn{height:32px}
+  }
+</style>
 </head>
 <body>
 
@@ -499,7 +476,8 @@ let spawnInterval=1.3, fallSpeed=100;
 let wordsFound=0, sessionGames=0;
 let gamePaused=false;
 let combo=1, comboTimer=0;
-let highScore = +localStorage.getItem('wf_high') || 0;
+let highScore = 0;
+try { highScore = +localStorage.getItem('wf_high') || 0; } catch {}
 let powerups = { bomb:2, freeze:1, shuffle:1 };
 let particles = [];
 
@@ -550,8 +528,13 @@ function resize() {
   canvas.width  = rect.width  * devicePixelRatio;
   canvas.height = rect.height * devicePixelRatio;
   ctx.scale(devicePixelRatio, devicePixelRatio);
+  const oldHeight = H;
   W = rect.width; H = rect.height;
   recalcCols();
+  for(const tile of letters){
+    tile.x = colX[tile.col];
+    if(oldHeight > 0) tile.y *= H / oldHeight;
+  }
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -717,7 +700,7 @@ function gameOver() {
   gameRunning=false;
   cancelAnimationFrame(animFrame);
   SFX.gameover(); haptic([50,50,200]);
-  if (score>highScore) { highScore=score; localStorage.setItem('wf_high',score); }
+  if (score>highScore) { highScore=score; try { localStorage.setItem('wf_high',score); } catch {} }
   showGameOver();
 }
 
@@ -1111,10 +1094,10 @@ function toggleFullscreen() {
   const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement);
   if (!isFs) {
     const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen;
-    if (req) req.call(el).catch(()=>{});
+    if (req) req.call(el)?.catch(()=>{});
   } else {
     const ex = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen;
-    if (ex) ex.call(document).catch(()=>{});
+    if (ex) ex.call(document)?.catch(()=>{});
   }
 }
 
@@ -1132,8 +1115,17 @@ function toggleFullscreen() {
 // ══════════════════════════════════════════════════════════════════
 //  KEYBOARD SUPPORT (PC players)
 // ══════════════════════════════════════════════════════════════════
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden && gameRunning && !gamePaused) togglePause();
+});
 document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.getElementById('helpOverlay').style.display === 'flex') {
+    if(e.key === 'Escape') closeHelp();
+    return;
+  }
   if (!gameRunning) return;
+  if (gamePaused && !['Escape','p','P','f','F'].includes(e.key)) return;
 
   // Submit on Enter
   if (e.key === 'Enter') { e.preventDefault(); submitWord(); return; }
@@ -1143,7 +1135,6 @@ document.addEventListener('keydown', e => {
 
   // Escape closes help, OR resumes if paused, OR clears word
   if (e.key === 'Escape') {
-    if (document.getElementById('helpOverlay').style.display === 'flex') { closeHelp(); return; }
     if (gamePaused) { togglePause(); return; }
     clearWord(); return;
   }

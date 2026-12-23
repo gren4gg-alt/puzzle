@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tower Stacking Game Online – Play Skyline Lift Free | Broshere</title>
+<meta name="description" content="Drop floors from a moving crane in Skyline Lift, a free tower stacking game. Land three perfect drops to repair your tower. Play on a phone or PC with one tap.">
+<link rel="canonical" href="https://broshere.com/games/tower-stacking-game.html">
+<meta name="theme-color" content="#8ad9f5">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Broshere">
+<meta property="og:title" content="Skyline Lift – How high can you stack?">
+<meta property="og:description" content="Time each drop, keep your tower wide and build past sunset. Challenge a friend to beat your floor count.">
+<meta property="og:url" content="https://broshere.com/games/tower-stacking-game.html">
+<meta property="og:image" content="https://broshere.com/assets/skyline-lift.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A yellow crane lifts a colorful apartment above the rooftops in Skyline Lift.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%2313324a'/%3E%3Cpath d='M8 17h32v9H8z' fill='%23ffcc49'/%3E%3Cpath d='M8 29h32v10H8z' fill='%23f4794b'/%3E%3Cpath d='M13 15 24 5l11 10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"VideoGame","name":"Skyline Lift",
+  "url":"https://broshere.com/games/tower-stacking-game.html",
+  "image":"https://broshere.com/assets/skyline-lift.jpg",
+  "dateCreated":"2026-12-23","genre":"Arcade","inLanguage":"en","isAccessibleForFree":true,
+  "description":"A single-player timing game. Drop apartment floors onto a tower and recover lost width with three consecutive perfect landings.",
+  "applicationCategory":"GameApplication","gamePlatform":"Web browser","operatingSystem":"Any",
+  "playMode":"https://schema.org/SinglePlayer",
+  "publisher":{"@type":"Organization","name":"Broshere","url":"https://broshere.com/"}
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13304a;--paper:#fffbee;--yellow:#ffcf4c;--orange:#f95b32}
+body{font:16px/1.5 "Trebuchet MS",system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit;font:inherit}
+button{cursor:pointer;padding:0;border:0;font-weight:800}
+:focus-visible{outline:3px solid #d91a43;outline-offset:4px}
+#sky{position:relative;isolation:isolate;background:#9de1f5;user-select:none;-webkit-user-select:none;overflow:hidden;--pad:clamp(12px,2.8vw,31px)}
+#play{height:100vh;height:100svh;min-height:290px;position:relative;overflow:hidden}
+#sky:fullscreen{height:100dvh}#sky:fullscreen #play{height:100%}
+#city{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y pinch-zoom}
+#controls{display:flex;position:absolute;inset:max(var(--pad),env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) auto max(var(--pad),env(safe-area-inset-left));align-items:center;gap:9px;z-index:2;pointer-events:none}
+#controls>*{pointer-events:auto}
+.tool,.cta,.soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:2.5px solid var(--ink);background:var(--paper);box-shadow:0 4px 0 var(--ink);font-weight:850}
+.tool{width:45px;height:45px;border-radius:15px}
+#back{width:auto;margin-right:auto;padding:0 16px 0 10px;gap:4px}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+#scorebar{position:absolute;inset:0 0 auto;text-align:center;pointer-events:none;padding-top:clamp(12px,2.3svh,30px)}
+h1{margin:0 0 clamp(10px,1.9svh,22px);font:1000 clamp(36px,min(6.5vw,7.8svh),86px)/1 "Arial Black","Segoe UI Black",system-ui,sans-serif;letter-spacing:-.06em;transform:rotate(-2deg) skew(-5deg);color:var(--paper);-webkit-text-stroke:.117em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .075em 0 var(--ink))}
+h1 span{color:var(--yellow)}
+.stats{display:flex;align-items:center;justify-content:center;gap:20px;color:var(--ink);font-weight:900;line-height:1.1}
+.stat{display:flex;align-items:baseline;gap:7px;font-size:14px}
+.stats b{font-size:24px;font-variant-numeric:tabular-nums;font-weight:900;min-width:1ch}
+#power{display:flex;gap:5px}
+#power i{display:block;width:16px;height:17px;transform:skew(-10deg);background:#e8faff7a;border:2px solid var(--ink);border-radius:4px;box-shadow:0 2px var(--ink)}
+#power i.on{background:var(--yellow)}
+.dark .stats{color:white;text-shadow:0 1px 3px #152848}
+.cta,.soft{min-height:49px;min-width:135px;border-radius:17px;padding:10px 23px;background:var(--yellow);box-shadow:inset 0 -4px #f19d31,0 5px var(--ink);font-size:18px}
+.soft{background:white;box-shadow:0 4px var(--ink);font-size:16px}
+#actions{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;width:100%}
+#drop{pointer-events:auto;min-width:190px;height:55px;font-size:20px}
+#drop .icon{width:25px;height:25px}
+#notice{color:white;background:#102d45ed;border-radius:18px;padding:3px 12px;width:fit-content;font-weight:800;font-size:clamp(14px,1.9svh,18px);line-height:1.3;margin:0 auto 9px;max-width:98%}
+#drop:active,.tool:active,.soft:active,.cta:active{transform:translateY(3px);box-shadow:0 2px var(--ink)}
+@media(hover:hover){.tool:hover,.soft:hover{background:#ffebae}.cta:hover{background:#ffdf66}}
+dialog{margin:auto;border:3px solid var(--ink);border-radius:26px;padding:24px clamp(18px,4vw,30px);text-align:center;max-height:88svh;width:min(94%,405px);color:var(--ink);background:var(--paper);box-shadow:0 8px 0 #10293f,0 20px 60px #132a4960;overscroll-behavior:contain}
+dialog::backdrop{background:#102942a8}
+dialog h2{font-weight:950;letter-spacing:-.04em;font-size:29px;margin:0 0 10px;line-height:1.1}
+dialog p{margin:9px 0 15px;line-height:1.45}
+dialog button{margin:7px 3px}
+dialog a,dialog .link{display:inline-block;text-decoration:underline;text-underline-offset:4px;font-weight:800;background:transparent;padding:8px 6px;font-size:15px}
+#scoreBig{font-size:40px;font-weight:950;line-height:1.2;color:#a23e1a;margin:10px auto}
+#shareNote{overflow-wrap:anywhere;user-select:text}#shareNote:empty{margin:0}
+#guide{text-align:left}#guide .cta{display:flex;margin:18px auto 5px}
+#banner{position:absolute;left:50%;bottom:10px;translate:-50% 0;width:320px;height:70px;text-align:center;font-size:11px;line-height:18px}
+#sky.space{padding-bottom:224px}#sky.space #play{height:calc(100svh - 224px)}
+.read{max-width:760px;margin:0 auto;padding:55px 24px;font:17px/1.7 system-ui,sans-serif}
+.read a,footer a{color:#075675;text-underline-offset:4px;font-weight:650}
+.read h2,.read h3{font-weight:850;line-height:1.25;letter-spacing:-.035em;margin:1.5em 0 .45em}
+.read h2:first-child{margin-top:0}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;border-top:1px solid #13304a29;padding:26px}
+@media(max-width:890px){
+  #controls{gap:7px}.tool{width:40px;height:40px;border-radius:13px}
+  #back{font-size:14px;padding:0 10px 0 6px}
+}
+@media(max-width:690px) and (min-height:481px){
+  #scorebar{padding-top:calc(64px + max(var(--pad),env(safe-area-inset-top)))}
+  h1{font-size:clamp(34px,min(12vw,6.5svh),58px);margin-bottom:13px}
+}
+@media(max-width:420px){
+  #controls{gap:6px}.stat{font-size:13px}.stats{gap:15px}.stats b{font-size:21px}
+  #power i{width:14px;height:15px}
+}
+@media(max-height:620px){
+  #drop{height:45px;min-height:0;min-width:165px;font-size:17px}
+  #actions{bottom:max(13px,env(safe-area-inset-bottom))}
+  #notice{margin-bottom:7px;font-size:13px}
+}
+@media(max-height:480px){
+  #controls{top:max(7px,env(safe-area-inset-top));gap:6px}
+  .tool{width:37px;height:37px;border-radius:12px}#back{font-size:14px}
+  #scorebar{padding-top:8px}h1{font-size:min(8svh,32px);margin-bottom:7px}
+  .stat{font-size:12px}.stats{gap:10px}.stats b{font-size:17px}
+  #power i{width:12px;height:13px}
+  #drop{height:39px;font-size:16px;min-width:150px;padding:0 15px;border-radius:14px}
+  #actions{bottom:max(11px,env(safe-area-inset-bottom))}#notice{font-size:12px;margin-bottom:5px;padding:2px 9px}
+  dialog{padding:16px 18px}dialog h2{font-size:23px}dialog p{font-size:14px}
+}
+@media(max-height:480px) and (max-width:655px){
+  h1{font-size:min(5vw,25px);margin-right:16vw;margin-bottom:13px}
+  #controls{left:max(7px,env(safe-area-inset-left));right:max(7px,env(safe-area-inset-right));gap:4px}
+  #back{padding:0;width:37px}#back span{display:none}
+  .stats{margin-top:18px}
+}
+@media(max-height:480px) and (max-width:470px){
+  h1{display:none}#scorebar{padding-top:50px}.stats{margin:0}
+}
+</style>
+</head>
+
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<path id="arrow" d="M20 12H4m7-7-7 7 7 7"/>
+<path id="audible" d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q6 7 0 14"/>
+<path id="muted" d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>
+<path id="question" d="M7 8c0-7 11-7 10 0-.3 3.2-5 3-5 7m0 4v.5"/>
+<path id="fit" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/>
+<path id="hold" d="M6 5h3v14H6zM15 5h3v14h-3z"/>
+<path id="down" d="M12 3v13m-6-6 6 6 6-6M4 21h16"/>
+</defs></svg>
+<main>
+<section id="sky" aria-labelledby="name">
+<div id="play">
+<canvas id="city" aria-label="A crane moves a floor across the sky. Drop it when its edges line up with the tower.">Please enable JavaScript and canvas to play Skyline Lift.</canvas>
+<nav id="controls" aria-label="Game controls">
+<a id="back" class="tool" href="gameindex.html" aria-label="All games"><svg class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg><span>Games</span></a>
+<button id="sound" class="tool" aria-label="Sound" aria-pressed="true" title="Sound (M)"><svg class="icon" viewBox="0 0 24 24"><use href="#audible"/></svg></button>
+<button id="help" class="tool" aria-label="How to play" title="How to play (H)"><svg class="icon" viewBox="0 0 24 24"><use href="#question"/></svg></button>
+<button id="full" class="tool" aria-label="Toggle fullscreen" title="Fullscreen (F)"><svg class="icon" viewBox="0 0 24 24"><use href="#fit"/></svg></button>
+<button id="pause" class="tool" aria-label="Pause game" title="Pause (P)"><svg class="icon" viewBox="0 0 24 24"><use href="#hold"/></svg></button>
+</nav>
+<header id="scorebar">
+<h1 id="name">Skyline <span>Lift</span></h1>
+<div class="stats">
+<span class="stat">Floors <b id="floors">0</b></span>
+<div id="power" role="img" aria-label="0 of 3 perfect drops"><i></i><i></i><i></i></div>
+<span class="stat">Best <b id="best">0</b></span>
+</div>
+</header>
+<div id="actions">
+<div id="notice" role="status">Tap when the edges line up</div>
+<button id="drop" class="cta" aria-keyshortcuts="Space Enter"><svg class="icon" viewBox="0 0 24 24"><use href="#down"/></svg>Drop floor</button>
+</div>
+</div>
+<aside id="banner" aria-label="Advertisement" hidden>Advertisement<br></aside>
+<dialog id="guide" aria-labelledby="how">
+<h2 id="how">How to build</h2>
+<p>Tap the sky, click <b>Drop floor</b> or press <b>Space</b> when the moving floor lines up with your tower. It falls straight down.</p>
+<p>Overhangs break off. Keep at least one support column on the roof or the run ends.</p>
+<p>Land three perfect drops in a row to restore up to one fifth of the original width. The three lights track your streak.</p>
+<p>Use P to pause, M for sound and F for fullscreen when supported.</p>
+<button class="cta" id="gotIt">Got it</button>
+</dialog>
+<dialog id="paused" aria-labelledby="pauseTitle">
+<h2 id="pauseTitle">On a break</h2>
+<p id="pauseText"></p>
+<button class="cta" id="resume">Resume</button>
+<button class="soft" id="restart">Restart</button><br>
+<button class="link" id="instructions">How to play</button><a href="gameindex.html">All games</a>
+</dialog>
+<dialog id="over" aria-labelledby="endTitle">
+<h2 id="endTitle">Tower complete</h2>
+<p id="scoreBig"></p><p id="summary"></p>
+<button class="cta" id="retry">Try again</button>
+<button class="soft" id="share">Share score</button>
+<p id="shareNote" role="status"></p>
+<button class="link" id="offer" hidden>Watch an ad for one more drop</button>
+<br><a href="gameindex.html">More games</a>
+</dialog>
+<dialog id="reward" aria-labelledby="rewardTitle">
+<h2 id="rewardTitle">One more drop?</h2>
+<p>Finish one optional ad to keep your tower and retry the missed floor once. You can always start a new game for free.</p>
+<button class="cta" id="watch">Watch ad</button>
+<button class="link" id="cancelAd">No thanks</button>
+</dialog>
+</section>
+<article id="how-to-play" class="read">
+<h2>How to play Skyline Lift</h2>
+<p>Build the tallest apartment tower you can in this free, one-button stacking game. Each floor you land adds one to your score. The crane picks up speed as you build, and the skyline changes every five floors.</p>
+<p>Tap the sky or the drop button on a phone. On a PC, click or press Space. The floor stops moving sideways the instant you release it from the crane. There is no timer, so you can let it pass and wait for a better approach.</p>
+<h3>Watch one edge</h3>
+<p>Watch the leading edge of the moving floor. If it comes from the left, compare its right edge with the right edge of the roof. Drop as they meet. The building casts a faint guide up from each corner.</p>
+<p>Imagine a roof ten windows wide. Land two windows too far to the right and the overhang breaks away. Your next floor is eight windows wide, and its center has shifted one window to the right. Aim for the new roof, even if the street entrance is now off-center.</p>
+<h3>Recover lost width</h3>
+<p>Three perfect landings in a row fill the yellow lights and restore up to a fifth of the starting width. In the ten-window example, that brings an eight-window roof back to full size. A partial landing resets the lights. Leave room for at least one support column (about 6% of the original width) or the floor falls.</p>
+<h3>Can you reach the night sky?</h3>
+<p>Try reaching sunset at five floors, then keep going until the stars appear. Use the pause button or P for a break. Your best floor count and sound preference stay in this browser when local storage is available.</p>
+<p><a href="#sky">Play again</a> or try <a href="ragebait/ragebaitgameindex.html">Drift Hop</a> for another timing challenge. For an untimed puzzle, try <a href="water-sort-puzzle.html">Reef Sort</a> or <a href="cozy-fit-game/index.html">Cozy Fit</a>.</p>
+</article>
+</main>
+<footer><a href="../index.html">Broshere</a><a href="gameindex.html">All games</a><a href="../guides/index.html">Guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></footer>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const canvas=$('city'),ctx=canvas.getContext('2d',{alpha:false});
+const landscape=document.createElement('canvas'),back=landscape.getContext('2d',{alpha:false});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const ink='#17354e', cream='#fff7d9', gold='#ffcb37';
+const storeKey='broshere.skylineLift.1';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
+let record=Number.isSafeInteger(saved.best)&&saved.best>0?saved.best:0;
+let audible=saved.sound!==false, audio;
+function save(){try{localStorage.setItem(storeKey,JSON.stringify({best:record,sound:audible}))}catch{}}
+function chime(f,delay=0,duration=.13,wave='sine'){
+  if(!audible||document.hidden||adActive)return;
+  try{
+    audio??=new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
+    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;
+    o.type=wave;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.97,t+duration);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.072,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    o.connect(g);g.connect(audio.destination);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+duration);
+  }catch{}
+}
+function soundUI(){
+  $('sound').setAttribute('aria-pressed',String(audible));
+  $('sound').querySelector('use').setAttribute('href',audible?'#audible':'#muted');
+  if(adReady)try{window.adConfig({sound:audible?'on':'off'})}catch{}
+}
+const clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),mix=(a,b,t)=>a+(b-a)*t;
+const startWidth=216,floorH=66,limit=184,baseH=88;
+let W,H,S,D,beam,carryY,ground,baseTop,roofTarget,skyIndex;
+let phase,offset,mode,count,chain,perfects,deck,runBest,usedContinue,history,clock,seconds,camera,cut,fx,pop;
+let frame=0,last=0,inView=true,returnToPause=false;
+const palettes=[
+ ['#73c9f6','#b5e9f9','#ffedba','#83bdda','#5492bd','#ffda61'],
+ ['#fa9f83','#ffbc8e','#ffe6a9','#ce8990','#9f6784','#fff5ae'],
+ ['#585ca9','#a589cf','#ffa68d','#785b9a','#544979','#ffe2a5'],
+ ['#101e4c','#244879','#5080a2','#263c70','#152757','#fff6d6'],
+ ['#143656','#269698','#a6e4ab','#305c79','#1e3c5b','#fffadc']
+];
+const zones=['Blue skies','Sunset','Twilight','Moonrise','Northern lights'];
+const facades=[
+ ['#3e929b','#327684','#fef4c9','#ed6045'],['#ff835d','#dc5840','#fff0b6','#e94330'],
+ ['#efbf50','#c48134','#fff1c7','#177f85'],['#80c2a1','#428f86','#ffefd3','#f87147'],
+ ['#eb978d','#b95f6e','#ffefd6','#306d88'],['#7d9ed4','#506cb1','#fff6db','#fd8855']
+];
+// Work in the same horizontal coordinates on any screen. Rotation never moves a landing.
+function measure(){
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const scale=Math.min(rect.width/394,rect.height/630,1.75);
+  const dpr=Math.min(devicePixelRatio||1,2,2300/Math.max(rect.width,rect.height));
+  if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){
+    canvas.width=landscape.width=Math.round(rect.width*dpr);
+    canvas.height=landscape.height=Math.round(rect.height*dpr);
+  }
+  S=scale;W=rect.width/S;H=rect.height/S;D=dpr*S;
+  beam=($('scorebar').getBoundingClientRect().bottom-rect.top+10)/S;
+  ground=($('actions').getBoundingClientRect().top-rect.top+6)/S;
+  baseTop=ground-baseH;
+  carryY=beam+Math.min(clamp(H*.185,100,180),baseTop-beam-floorH-48);
+  roofTarget=Math.max(carryY+floorH+46,H*.61);
+  paintBackdrop();draw();
+}
+function cameraFor(n){
+  return Math.max(0,n*floorH-Math.max(0,baseTop-roofTarget));
+}
+function floorY(n){return baseTop-n*floorH+camera}
+function swingLimit(){return limit-deck.width/2}
+function movingX(){return Math.sin(phase)*swingLimit()}
+function getSky(){return Math.floor(count/5)%palettes.length}
+
+let c=ctx;
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function rect(x,y,w,h,r,color,stroke,l=2){
+  c.beginPath();
+  if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);
+  c.fillStyle=color;c.fill();
+  if(stroke){c.lineWidth=l;c.strokeStyle=stroke;c.stroke()}
+}
+function circle(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function line(x,y,u,v,col,l=2){c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function poly(points,color){
+  c.fillStyle=color;c.beginPath();c.moveTo(points[0],points[1]);
+  for(let j=2;j<points.length;j+=2)c.lineTo(points[j],points[j+1]);
+  c.closePath();c.fill()
+}
+function cloud(x,y,k,col){
+  c.save();c.translate(x,y);c.scale(k,k);
+  rect(-71,-12,143,16,8,col);circle(-44,-13,17,col);circle(-18,-21,26,col);circle(12,-13,20,col);circle(40,-8,12,col);
+  rect(-95,11,48,5,3,col);rect(51,10,30,4,2,col);c.restore()
+}
+function tree(x,y,k){
+  c.save();c.translate(x,y);c.scale(k,k);
+  box(-4,-48,8,48,'#72574d');
+  circle(0,-59,24,'#257675');circle(-13,-49,17,'#257675');circle(13,-51,20,'#257675');
+  circle(-9,-62,17,'#58ab73');circle(7,-72,16,'#74bd6a');circle(15,-58,12,'#51aa71');
+  circle(-12,-68,5,'#b1d670');circle(6,-80,4,'#b1d670');c.restore()
+}
+function paintBackdrop(){
+  c=back;skyIndex=getSky();const pal=palettes[skyIndex],night=skyIndex>=3;
+  $('sky').classList.toggle('dark',skyIndex>=2);
+  c.setTransform(D,0,0,D,0,0);
+  const sky=c.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,pal[0]);sky.addColorStop(.55,pal[1]);sky.addColorStop(.92,pal[2]);
+  box(0,0,W+2,H+2,sky);
+  let seed=45342;
+  const rnd=()=> (seed=seed*16807%2147483647)/2147483647;
+  if(night){
+    for(let n=0;n<100;n++)circle(rnd()*W,rnd()*H*.75,.4+rnd()*1.3,'#fffbdcce');
+    if(skyIndex===4){
+      for(let x=0;x<W;x+=4){
+        const y=H*(.18+.08*Math.sin(x/89)+.13*Math.sin(x/213));
+        const aurora=c.createLinearGradient(0,y-50,0,y+150);
+        aurora.addColorStop(0,'#6af6aa00');aurora.addColorStop(.65,'#76f8c072');aurora.addColorStop(1,'#ceffdd00');
+        box(x,y-50,4,200,aurora)
+      }
+    }
+  }
+  const sx=W*.82,sy=H*.43;
+  for(const [r,col] of [[76,'#fff6b32d'],[55,'#fff3ab55'],[37,pal[5]]])circle(sx,sy,r,col);
+  if(night){circle(sx-10,sy-14,7,'#eadab6');circle(sx+9,sy+12,10,'#eadab6');circle(sx-12,sy+9,4,'#eadab6')}
+  else{
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;line(sx+Math.cos(a)*43,sy+Math.sin(a)*43,sx+Math.cos(a)*49,sy+Math.sin(a)*49,'#fffadd',3)}
+  }
+  for(let n=0;n<Math.ceil(W/165);n++){
+    c.globalAlpha=night?.16:.56;
+    cloud(n*180+80*rnd(),(.29+rnd()*.34)*H,.55+rnd()*.72,'#fffcf1');
+  }
+  c.globalAlpha=1;
+  // Three layers of roofs and rooftop details are cached between resizes.
+  for(let layer=0;layer<3;layer++){
+    let x=-18;
+    const col=layer===0?pal[3]:pal[4];
+    c.globalAlpha=[.44,.64,.92][layer];
+    while(x<W){
+      const w=26+rnd()*56+layer*8;
+      const y=H*(.66+.08*layer-.20*rnd());
+      box(x,y,w,H-y,col);box(x+w*.12,y-9,w*.37,11,col);
+      if(rnd()>.48){
+        line(x+w*.28,y-10,x+w*.28,y-22-rnd()*23,col,2);
+        box(x+w*.62,y-5,w*.18,7,col);
+      }
+      if(layer>0){
+        box(x+w*.76,y,w*.24,H-y,'#0c3e691f');
+        for(let yy=y+8;yy<Math.min(ground+15,H);yy+=14)
+          for(let xx=x+6;xx<x+w-7;xx+=12)
+            if(rnd()>.22)box(xx,yy,6,8,night&&rnd()>.58?'#ffdf8f':'#e5ffff55');
+      }
+      x+=w+2;
+    }
+  }
+  c.globalAlpha=1;
+  if(!skyIndex){
+    for(let x=-10;x<W+40;x+=32+rnd()*42)tree(x,ground+6,.5+rnd()*.9);
+  }
+  const dark=c.createLinearGradient(0,ground-25,0,H);
+  dark.addColorStop(0,'#132f4c00');dark.addColorStop(.48,'#0a2449a8');dark.addColorStop(1,'#0b1d39cc');
+  box(0,ground-25,W+2,H-ground+27,dark);
+  c=ctx;
+}
+function balloon(x,y,k){
+  c.save();c.translate(x,y);c.scale(k,k);
+  line(-11,12,-6,35,ink,1.8);line(11,12,6,35,ink,1.8);
+  rect(-7,34,14,9,2,'#b05232',ink,1.5);box(-7,34,14,3,gold);
+  for(const [r,col] of [[27,'#e94e39'],[17,'#fff1c6'],[8,'#ff7142']]){
+    c.beginPath();c.moveTo(0,-33);
+    c.bezierCurveTo(-r*1.29,-33,-r*1.32,1,-r*.3,21);
+    c.lineTo(r*.3,21);c.bezierCurveTo(r*1.32,1,r*1.29,-33,0,-33);
+    c.fillStyle=col;c.fill()
+  }
+  rect(-9,19,18,5,2,'#7b382d');c.restore()
+}
+function street(y){
+  if(y>H+6)return;
+  box(-W/2,y,W+2,7,'#e2c3a4');box(-W/2,y+7,W+2,H-y,'#2c4d61');
+  for(let x=-W/2;x<W/2;x+=74)box(x,y+28,43,4,'#e8d7b855');
+  for(const dir of [-1,1]){
+    const x=dir*146;
+    tree(x+dir*32,y,.84);
+    line(x,y,x,y-62,ink,4);line(x,y-62,x+dir*14,y-62,ink,4);
+    rect(x+dir*14-6,y-62,12,9,3,'#fff399',ink,2);
+    rect(x-7,y-6,14,6,2,ink);
+    rect(dir*129-11,y-10,22,10,2,'#c56648');
+    for(let j=0;j<3;j++)circle(dir*129-7+j*7,y-12,6,'#4c9e65');
+  }
+}
+function building(x,y,w,n,base=false){
+  const h=base?baseH:floorH;
+  const [main,shade,trim,awning]=facades[n%facades.length];
+  const left=x-w/2;
+  c.save();c.translate(left,y);c.beginPath();c.rect(0,0,w,h);c.clip();
+  box(0,0,w,h,main);box(0,0,w,12,shade);box(w-8,0,8,h,shade);
+  for(let j=0;j<6;j++)box(((j*79+17*n)%w)-5,14+(j*19)%46,11,3,shade);
+  const cols=base?5:clamp(Math.floor(w/38),1,6),step=(w-10)/cols;
+  const ww=Math.min(25,step-8),wh=base?43:32;
+  if(ww>=6){
+    for(let i=0;i<cols;i++){
+      const a=5+(i+.5)*step-ww/2,b=base?27:17;
+      if(base&&i===2){
+        rect(a-5,23,ww+10,h-22,2,trim);box(a-2,26,ww+4,h-26,ink);
+        box(a+1,30,ww-2,32,'#81ccd8');box(a+2,65,ww-4,15,'#285978');
+        circle(a+ww-4,61,1.5,gold);box(a-7,h-5,ww+14,5,'#e9d7ae');continue;
+      }
+      box(a-2,b+2,ww+5,wh+4,shade);box(a-2,b-2,ww+4,wh+4,trim);
+      const lit=skyIndex>=2&&((n+i*7)%3!==1);
+      box(a,b,ww,wh,lit?'#ffdb75':'#22536c');
+      box(a+2,b+3,ww-4,wh-6,lit?'#fff0a7':'#66aec3');
+      if(ww>13){
+        poly([a+2,b+wh*.63,a+ww-2,b+5,a+ww-2,b+14,a+2,b+wh*.87],'#ffffff44');
+        box(a+ww/2-1,b,2,wh,trim);
+      }
+      box(a,b+wh*.4,ww,2,trim);
+      box(a-4,b+wh+1,ww+8,4,'#ffedc4');
+      if((i+n)%3===1&&ww>14){
+        rect(a-1,b+wh,ww+2,7,2,'#994836');
+        for(let k=0;k<4;k++)circle(a+2+k*(ww-4)/3,b+wh-1-(k%2)*2,4,k%2?'#23796b':'#69a850');
+        circle(a+6,b+wh-4,2,'#fff07a');circle(a+ww-5,b+wh-6,2,'#ff8060');
+      }
+      if((base||n%3===1)&&ww>12){
+        const tiles=5,tile=(ww+8)/tiles;
+        for(let j=0;j<tiles;j++)rect(a-4+j*tile,b-5,tile+.3,9,[0,0,3,3],j%2?cream:awning);
+      }
+    }
+  }
+  box(0,h-6,w,6,shade);box(0,h-6,w,2,trim);
+  box(0,0,w,8,ink);box(0,2,w,4,trim);
+  box(0,0,2,h,ink);box(w-2,0,2,h,ink);
+  if(base){
+    rect(w/2-24,8,48,13,3,ink);c.fillStyle=cream;c.textAlign='center';c.font='bold 9px system-ui';c.fillText('LOBBY',w/2,18);
+  }
+  c.restore()
+}
+function hazard(x,y,w,h){
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();box(x,y,w,h,gold);
+  for(let i=x-12;i<x+w;i+=16)poly([i,y,i+8,y,i+8-h,y+h,i-h,y+h],ink);
+  c.restore()
+}
+function gantry(){
+  const y=beam;
+  const end=Math.min(W/2-7,282);
+  if(W>540){
+    const m=-end+10;
+    box(m-4,y-7,30,H-y+10,'#b66c3240');
+    for(let k=y;k<H;k+=31){
+      line(m,k,m+22,k+29,'#df902a',5);line(m+22,k,m,k+29,'#ffbf35',4)
+    }
+    for(const dx of [0,22]){
+      box(m+dx-3,y,6,H-y,ink);box(m+dx-2,y,4,H-y,'#ffba2b')
+    }
+    rect(m-6,y+26,43,39,4,'#efa328',ink,2);
+    rect(m-2,y+30,34,23,2,'#216381',ink,1.5);
+    poly([m,y+31,m+17,y+31,m+5,y+52,m,y+52],'#87d7eb');
+    box(m+13,y+30,3,23,ink);hazard(m-5,y+57,40,6);
+  }
+  const left=W>540?-end-9:-W/2,right=W>540?end:W/2;
+  for(let j=left;j<right-10;j+=34){
+    line(j,y+18,j+17,y+2,ink,6);line(j+17,y+2,j+34,y+18,ink,6);
+    line(j,y+18,j+17,y+2,gold,3.5);line(j+17,y+2,j+34,y+18,gold,3.5);
+  }
+  for(const dy of [0,18]){rect(left-1,y+dy-3,right-left+2,6,1,'#ffb727',ink,1.8);box(left,y+dy-2,right-left,1.5,'#fff094')}
+  if(W>540){rect(right-5,y-6,10,32,2,'#ec8a2e',ink);circle(right,y-9,4,'#f95942')}
+}
+function trolley(x,lower,w,attached){
+  const t=beam+26,hook=carryY-41;
+  line(x-7,t,x-7,hook-5,ink,2.5);line(x+7,t,x+7,hook-5,ink,2.5);
+  if(attached){
+    const arms=w*.36;
+    for(const sign of [-1,1]){
+      line(x,hook+2,x+arms*sign,lower,ink,2.2);
+      rect(x+arms*sign-5,lower-5,10,7,2,gold,ink,1.5);
+    }
+  }
+  rect(x-29,beam-6,58,33,5,'#ffb028',ink,2.5);
+  box(x-26,beam-4,52,5,'#ffe184');
+  hazard(x-27,beam+16,54,8);
+  for(const dx of [-18,18]){circle(x+dx,beam+6,6,ink);circle(x+dx,beam+6,2.5,'#8ca8b8')}
+  rect(x-10,hook-11,20,15,4,'#ffa02d',ink,2);
+  circle(x,hook-4,3,ink);
+  c.strokeStyle=ink;c.lineWidth=3;c.beginPath();c.arc(x,hook+7,4,0,Math.PI*1.55);c.stroke()
+}
+
+function draw(){
+  if(!W)return;
+  c=ctx;
+  c.setTransform(1,0,0,1,0,0);c.drawImage(landscape,0,0);
+  c.setTransform(D,0,0,D,canvas.width/2,0);
+  const drift=reduced.matches?0:seconds;
+  const camCount=mode==='settle'?mix(count-1,count,1-(1-clamp(clock/.32,0,1))**3):count;
+  camera=cameraFor(camCount);
+  if(skyIndex<3){
+    const bx=-(Math.min(W*.38,415))+Math.sin(drift*.28)*12;
+    balloon(bx,H*.44+Math.cos(drift*.62)*9,Math.min(W/630,1.15));
+  }
+  const bx=(drift*9+W*.81)%(W+90)-W/2-45;
+  for(let i=0;i<3;i++){
+    const x=bx+i*16,y=H*.548+Math.sin(i*5+drift*.7)*11;
+    c.beginPath();c.moveTo(x-6,y-2);c.quadraticCurveTo(x-2,y-4,x,y);c.quadraticCurveTo(x+2,y-4,x+6,y-3);
+    c.strokeStyle=skyIndex>1?'#fff6dd':'#315e7e';c.lineWidth=1.7;c.stroke();
+  }
+  street(ground+camera);
+  for(const floor of history){
+    const y=floorY(floor.n);
+    if(y<H)building(floor.x,y,floor.width,floor.n,!floor.n);
+  }
+  const y=floorY(count);
+  if(mode==='swing'||mode==='fall'){
+    c.save();c.setLineDash([5,6]);
+    for(const d of [-.5,.5]){
+      const edge=deck.x+deck.width*d;
+      line(edge,carryY+floorH+2,edge,y-2,skyIndex>=2?'#fffbc6c9':'#17354e6e',1.6);
+    }
+    c.restore()
+  }
+  gantry();
+  const pos=mode==='swing'?movingX():offset;
+  const t=mode==='fall'?Math.min(1,clock/.31):0;
+  const dropTo=mode==='miss'?H+floorH:y-floorH;
+  const hanging=mode==='swing';
+  trolley(pos,carryY,deck.width,hanging);
+  if(hanging||mode==='fall'||mode==='miss'){
+    const progress=mode==='miss'?Math.min(1,clock/.53):t;
+    const top=mix(carryY,dropTo,progress*progress);
+    c.save();c.translate(pos,top);
+    if(mode==='miss'&&!reduced.matches)c.rotate(Math.sign(offset-deck.x)*.55*progress*progress);
+    building(0,0,deck.width,count+1);c.restore();
+  }
+  if(cut&&cut.age<.64&&!reduced.matches){
+    const f=cut.age;
+    c.save();c.translate(cut.x+cut.dir*f*78,floorY(cut.n)+1150*f*f);
+    c.rotate(cut.dir*f*2.1);building(0,0,cut.width,cut.n);c.restore()
+  }
+  for(const v of fx){
+    const t=v.age;
+    c.globalAlpha=clamp(1-t*1.5,0,1);
+    box(v.x+t*v.vx,floorY(v.n)+t*v.vy+t*t*315,5,5,v.color);
+  }
+  c.globalAlpha=1;
+  if(pop&&pop.age<.75){
+    c.globalAlpha=Math.min(1,(.75-pop.age)*5);
+    const y0=Math.max(beam+52,y-26-(reduced.matches?0:pop.age*58));
+    c.font='900 21px system-ui';c.textAlign='center';c.lineJoin='round';c.lineWidth=6;
+    c.fillStyle=gold;c.strokeStyle=ink;c.strokeText(pop.label,deck.x,y0);c.fillText(pop.label,deck.x,y0);c.globalAlpha=1;
+  }
+}
+function note(text){$('notice').textContent=text}
+function scoreUI(lights=chain){
+  $('floors').textContent=count;$('best').textContent=record;
+  Array.from($('power').children).forEach((el,i)=>el.classList.toggle('on',i<lights));
+  $('power').setAttribute('aria-label',lights+' of 3 perfect drops');
+}
+function reset(){
+  count=chain=perfects=seconds=clock=0;
+  runBest=record;usedContinue=false;deck={x:0,width:startWidth,n:0};history=[deck];
+  cut=pop=null;fx=[];phase=-1.15;offset=0;mode='swing';
+  scoreUI();note('Tap when the edges line up');
+  if(W&&skyIndex!==0)paintBackdrop();
+  refresh();
+}
+// Return the shared part of two floors. A precise match snaps to the roof.
+// The third consecutive match adds a centered repair without extending past the crane.
+function landing(roof,x,streak){
+  const delta=x-roof.x,lost=Math.abs(delta);
+  const perfect=lost<=Math.min(12,roof.width*.3);
+  // Avoid nearly invisible, subpixel targets after a glancing blow.
+  if(!perfect&&roof.width-lost<12)return null;
+  const repair=perfect&&streak===2;
+  const width=perfect?Math.min(startWidth,roof.width+(repair?startWidth/5:0)):roof.width-lost;
+  const middle=perfect?roof.x:roof.x+delta/2;
+  return {x:clamp(middle,-limit+width/2,limit-width/2),width,
+          perfect,repair,chain:perfect&&!repair?streak+1:0};
+}
+function drop(){
+  syncView();
+  if(mode!=='swing'||!canRun())return;
+  offset=movingX();
+  mode=landing(deck,offset,chain)?'fall':'miss';clock=0;
+  chime(196,0,.09,'triangle');
+  if(!count){note('Aim for the roof');loadAds()}
+  updateBanner();
+}
+function land(){
+  const next=landing(deck,offset,chain),before=deck;
+  count++;chain=next.chain;
+  if(next.perfect)perfects++;
+  deck={x:next.x,width:next.width,n:count};history.push(deck);
+  if(history.length>16)history.shift();
+  mode='settle';clock=0;
+  if(count>record){record=count;save()}
+  scoreUI(next.repair?3:chain);
+  if(next.perfect){
+    const label=next.repair?(deck.width>before.width?'Repaired!':'Full width!'):'Perfect!';
+    pop={age:0,label};cut=null;
+    chime(523+chain*95);chime(next.repair?1047:784,.08,.21);
+    if(!reduced.matches)for(let i=0;i<18;i++){
+      fx.push({n:count,x:deck.x+(i%2?1:-1)*deck.width*.44,vx:(Math.random()-.5)*158,vy:-55-Math.random()*140,color:[gold,cream,'#ff6838'][i%3],age:0})
+    }
+  }else{
+    const dir=Math.sign(offset-before.x),width=before.width-deck.width;
+    cut={n:count,age:0,width,dir,x:offset+dir*deck.width/2};pop=null;
+    chime(141,0,.16,'triangle');chime(110,.04,.14)
+  }
+  if(getSky()!==skyIndex)paintBackdrop();
+  if(count%5===0)note(zones[skyIndex]+' · '+count+' floors');
+  else if(next.repair)note('Three perfect drops in a row!');
+  else if(chain)note(chain===1?'Perfect! Two more for a repair':'One more perfect drop for a repair');
+  else note('Line up with the new roof');
+}
+function startSwing(){
+  const side=deck.x>0?-1:deck.x<0?1:count%2?1:-1;
+  phase=side*Math.PI/2;mode='swing';clock=0;scoreUI();
+}
+function finish(){
+  mode='over';clock=0;
+  $('endTitle').textContent=count>runBest?'New best!':'Tower complete';
+  $('scoreBig').textContent=count+(count===1?' floor':' floors');
+  $('summary').textContent=perfects+' perfect · Best '+record+(usedContinue?' · One continue':'');
+  $('shareNote').textContent='';
+  $('offer').hidden=!(adReady&&!usedContinue&&!document.fullscreenElement&&onScreen());
+  chime(294,0,.2);chime(220,.1,.18);chime(147,.2,.24);
+  draw();show('over')
+}
+function step(t){
+  frame=0;if(!canRun())return;
+  const dt=last?clamp((t-last)/1000,0,.055):0;last=t;seconds+=dt;clock+=dt;
+  if(cut)cut.age+=dt;
+  if(pop)pop.age+=dt;
+  for(const v of fx)v.age+=dt;
+  if(fx.length)fx=fx.filter(v=>v.age<.7);
+  if(mode==='swing'){
+    // A narrower landing area slows the pass, keeping a recovery possible.
+    const speed=Math.min(305,128+count*8)*(.55+.45*deck.width/startWidth);
+    phase+=dt*speed/swingLimit()
+  }else if(mode==='fall'&&clock>=.31)land();
+  else if(mode==='settle'&&clock>=.32)startSwing();
+  else if(mode==='miss'&&clock>=.61){finish();return}
+  draw();frame=requestAnimationFrame(step)
+}
+function dialogOpen(){return document.querySelector('dialog[open]')}
+function canRun(){return !adActive&&!document.hidden&&inView&&!dialogOpen()&&mode!=='over'}
+function refresh(){
+  if(frame)cancelAnimationFrame(frame);
+  last=frame=0;updateBanner();
+  if(canRun())frame=requestAnimationFrame(step);
+}
+function show(id){
+  if(dialogOpen()||adActive)return;
+  $(id).showModal();refresh()
+}
+function pause(){
+  if(dialogOpen()||adActive||mode==='over')return;
+  $('pauseText').textContent=count+' floors · Best '+record;
+  show('paused')
+}
+function resume(){
+  $('paused').close();refresh()
+}
+function help(fromPause=false){
+  returnToPause=fromPause;
+  if(fromPause)$('paused').close();
+  show('guide')
+}
+function closeHelp(){
+  $('guide').close();if(returnToPause)pause();else refresh()
+}
+function restart(){
+  const d=dialogOpen();if(d)d.close();
+  if(d===$('over')&&count>0){mode='over';runAd('next',reset)}else reset();
+}
+function toggleSound(){
+  audible=!audible;soundUI();save();chime(600)
+}
+function toggleFull(){
+  if(!document.fullscreenEnabled||adActive)return;
+  const action=document.fullscreenElement?document.exitFullscreen():$('sky').requestFullscreen();
+  action.catch(()=>note('Fullscreen is unavailable here.'))
+}
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=toggleFull;$('pause').onclick=pause;$('help').onclick=()=>help();
+$('sound').onclick=toggleSound;$('resume').onclick=resume;
+$('gotIt').onclick=closeHelp;$('instructions').onclick=()=>help(true);
+$('restart').onclick=$('retry').onclick=restart;
+$('city').onclick=$('drop').onclick=drop;
+$('guide').oncancel=e=>{e.preventDefault();closeHelp()};
+$('paused').oncancel=e=>{e.preventDefault();resume()};
+$('over').oncancel=e=>e.preventDefault();
+$('share').onclick=async()=>{
+  const text='I stacked '+count+(count===1?' floor':' floors')+' in Skyline Lift'+(usedContinue?' with one continue':'')+'. Can you build higher?';
+  const url=document.querySelector('link[rel="canonical"]').href;
+  try{
+    if(navigator.share)await navigator.share({title:'Skyline Lift',text,url});
+    else{await navigator.clipboard.writeText(text+' '+url);$('shareNote').textContent='Challenge copied!'}
+  }catch(e){if(e.name!=='AbortError')$('shareNote').textContent=text+' '+url}
+};
+// Keep the drop shortcuts available after a pointer click. Keyboard users
+// can still tab to any tool and activate that focused control normally.
+$('controls').addEventListener('click',e=>{
+  if(e.detail&&e.target.closest('button'))$('drop').focus({preventScroll:true})
+},true);
+document.addEventListener('keydown',e=>{
+  syncView();
+  if(e.ctrlKey||e.altKey||e.metaKey||adActive||!inView)return;
+  const k=e.key.toLowerCase();
+  if(dialogOpen()){
+    if(k==='p'&&!e.repeat&&$('paused').open)resume();
+    return;
+  }
+  if(k===' '||k==='enter'){
+    if(e.target.closest('a,button')&&e.target!==$('drop'))return;
+    e.preventDefault();if(!e.repeat)drop();return;
+  }
+  if(e.repeat)return;
+  if(k==='p'||k==='escape'){e.preventDefault();pause()}
+  if(k==='m')toggleSound();if(k==='f')toggleFull();if(k==='h')help();
+});
+
+// The publisher has not enabled web ads. Keep approval and the display unit separate.
+const ads={enabled:false,client:'ca-pub-6356453773418907',h5Approved:false,bannerSlot:''};
+const live=ads.enabled&&location.origin==='https://broshere.com'&&window.top===window;
+const useBanner=live&&/^\d+$/.test(ads.bannerSlot);
+let adReady=false,loaded=false,adActive=false,bannerRequested=false,lastAd=-Infinity,finishedRuns=0;
+const banner=$('banner'),room=matchMedia('(min-height:815px) and (min-width:350px)');
+function onScreen(){
+  const r=$('play').getBoundingClientRect();
+  return !document.hidden&&r.top>=-1&&r.bottom<=innerHeight+1;
+}
+// Returning from the guide can put the game in view one frame before
+// IntersectionObserver reports it. Accept that first tap or keypress too.
+function syncView(){
+  if(!inView&&onScreen()){inView=true;refresh()}
+}
+function reserve(){
+  $('sky').classList.toggle('space',useBanner&&room.matches&&!document.fullscreenElement);
+  measure();updateBanner()
+}
+function updateBanner(){
+  const show=useBanner&&loaded&&canRun()&&(count>0||mode!=='swing')&&$('sky').classList.contains('space')&&onScreen();
+  banner.hidden=!show;
+  if(!show||bannerRequested)return;
+  bannerRequested=true;
+  const unit=document.createElement('ins');
+  unit.className='adsbygoogle';unit.dataset.adClient=ads.client;unit.dataset.adSlot=ads.bannerSlot;
+  unit.style.cssText='display:inline-block;width:320px;height:50px';banner.append(unit);
+  try{window.adsbygoogle.push({})}catch{loaded=false;banner.hidden=true}
+}
+function loadAds(){
+  if(!live||window.adConfig||(!ads.h5Approved&&!useBanner)||!onScreen())return;
+  try{
+    window.adsbygoogle=window.adsbygoogle||[];
+    window.adBreak=window.adConfig=o=>window.adsbygoogle.push(o);
+    const tag=document.createElement('script');tag.async=true;tag.crossOrigin='anonymous';
+    tag.dataset.adFrequencyHint='180s';
+    tag.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(ads.client);
+    tag.onload=()=>{loaded=true;updateBanner()};
+    if(ads.h5Approved)window.adConfig({preloadAdBreaks:'on',sound:audible?'on':'off',onReady:()=>{adReady=true}});
+    document.head.append(tag)
+  }catch{adReady=false}
+}
+function runAd(type,done){
+  const reward=type==='reward';
+  if(!reward)finishedRuns++;
+  if(!adReady||!live||adActive||!onScreen()||document.fullscreenElement||
+    (!reward&&(finishedRuns%3!==0||performance.now()-lastAd<180000))){done(false);return}
+  adActive=true;$('play').inert=true;refresh();
+  let ended=false,shown=false,earned=false;
+  const end=()=>{
+    if(ended)return;
+    ended=true;clearTimeout(timer);adActive=false;$('play').inert=false;
+    if(shown){lastAd=performance.now();if(!document.hidden)audio?.resume().catch(()=>{})}
+    done(earned)
+  };
+  const timer=setTimeout(()=>{if(!shown)end()},4000);
+  const placement={type,name:reward?'skyline-continue':'skyline-retry',
+    beforeAd:()=>{if(ended)return;shown=true;audio?.suspend().catch(()=>{})},
+    afterAd:end,adBreakDone:end};
+  if(reward)Object.assign(placement,{
+    beforeReward:showAd=>{if(!ended&&onScreen())showAd();else end()},
+    adViewed:()=>{if(!ended&&shown)earned=true},adDismissed:()=>{earned=false}
+  });
+  try{window.adBreak(placement)}catch{end()}
+}
+$('offer').onclick=()=>{$('over').close();show('reward')};
+$('cancelAd').onclick=()=>{$('reward').close();show('over')};
+$('reward').oncancel=e=>{e.preventDefault();$('cancelAd').click()};
+$('watch').onclick=()=>{
+  $('reward').close();
+  runAd('reward',ok=>{
+    if(!ok){$('shareNote').textContent='No continue earned. You can retry for free.';show('over');return}
+    usedContinue=true;chain=0;scoreUI();startSwing();note('One more chance!');refresh()
+  })
+};
+new ResizeObserver(measure).observe($('play'));
+new IntersectionObserver(([entry])=>{
+  inView=entry.intersectionRatio>.6;refresh()
+},{threshold:[0,.6,.61,.99,1]}).observe($('play'));
+room.addEventListener('change',reserve);
+document.addEventListener('fullscreenchange',reserve);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(inView&&(count||mode!=='swing'))pause();
+    audio?.suspend().catch(()=>{})
+  }else if(!adActive)audio?.resume().catch(()=>{});
+  refresh()
+});
+window.addEventListener('pagehide',()=>{
+  cancelAnimationFrame(frame);frame=0;audio?.close().catch(()=>{});audio=null;banner.hidden=true
+});
+window.addEventListener('pageshow',refresh);
+reset();soundUI();reserve();
+})();
+</script>
+</body>
+</html>

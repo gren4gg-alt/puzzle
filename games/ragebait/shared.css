@@ -220,3 +220,14 @@
     0%,100%{transform:rotate(-14deg);}
     50%{transform:rotate(76deg);}
   }
+  /* Leave room for all five controls on narrow windows. */
+  @media(max-width:530px){
+    #hud .title{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;letter-spacing:.5px}
+    #hud .right{gap:4px;flex-shrink:0}
+  }
+  #canvasHolder .screen{overflow-y:auto;justify-content:safe center;overscroll-behavior:contain;touch-action:pan-y}
+  .screen>*{flex-shrink:0}
+  @media(max-height:410px){
+    #canvasHolder .game-reading-links{margin:0 auto}
+    #canvasHolder .screen{padding-block:6px;gap:5px}
+  }

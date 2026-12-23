@@ -1,6 +1,8 @@
 # Broshere: AdSense review preparation
 
-Updated 18 September 2026. Changes are local; no deployment or AdSense review request has been made.
+Current status on 23 December 2026 — live ads are off pending approval. The publisher verification tags remain. No page loads Auto ads. The new Reef Sort placements are disabled and tested with simulated responses. See the [game advertising settings](README.md#game-advertising) for activation. Uploads are manual.
+
+The notes below describe the earlier site review on 18 September 2026.
 
 ## Google's requirements
 

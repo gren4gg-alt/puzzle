@@ -572,6 +572,15 @@
         input[type=range]{width:96px}
     }
 
+    #startscreen .home{max-height:calc(100dvh - 48px);overflow-y:auto;touch-action:pan-y}
+    @media(max-height:540px) and (orientation:landscape){
+        #startscreen .home{bottom:max(10px,env(safe-area-inset-bottom));max-height:calc(100dvh - 24px)}
+        #startscreen .game-reading-links{justify-content:flex-start;margin:0 0 6px}
+        #startscreen h1{font-size:clamp(26px,8.8vh,46px)}
+        #startscreen .tag{margin:0 0 5px;font-size:13px}
+        #startscreen .purse{margin-bottom:6px}
+        #startscreen .act{padding-block:9px}
+    }
     /* short landscape - a phone held sideways has very little height */
     @media (orientation:landscape) and (max-height:460px){
         #dist{top:8px}
@@ -851,11 +860,19 @@
     </div>
 </div>
 
+<dialog id="loadIssue" style="max-width:min(90%,420px);border:0;border-radius:14px;background:#251714;color:#fff;padding:24px">
+    <p>The 3D game could not start. Check your connection and WebGL support, then try again.</p>
+    <button class="cta" onclick="location.reload()">Retry</button>
+    <a href="../gameindex.html" style="color:#ffe7ba;margin-left:16px">All games</a>
+</dialog>
 <script type="module">
-import * as THREE from 'three';
-import { SimplexNoise } from 'three/addons/math/SimplexNoise.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Sky } from 'three/addons/objects/Sky.js';
+const showLoadIssue = () => document.getElementById('loadIssue').showModal();
+const [THREE, { SimplexNoise }, { GLTFLoader }, { Sky }] = await Promise.all([
+    import('three'),
+    import('three/addons/math/SimplexNoise.js'),
+    import('three/addons/loaders/GLTFLoader.js'),
+    import('three/addons/objects/Sky.js')
+]).catch(error => { showLoadIssue(); throw error; });
 
 /* ============================================================
    CONFIG
@@ -1459,7 +1476,7 @@ const KEYMAP = {
    figures used until the file arrives. Set autoScale:false to keep a
    model's authored size untouched. */
 const OBSTACLES = [
-    { type:'monster', url:'sand_monster.glb', radius:2.4, height:7,   jumpable:false, weight:2, target:7,   autoScale:true },
+    { type:'monster', url:null, procedural:true, radius:2.4, height:7, jumpable:false, weight:2, autoScale:false },
 
     /* Lateral hazards. weight:0 keeps them out of the single-obstacle
        lottery - they are only ever placed by a formation, in rows, and
@@ -5901,12 +5918,9 @@ function init() {
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.5, 2600);
 
-    /* MSAA and soft shadows back on everywhere. Turning them off on phones
-       was a real saving and also the wrong trade: it is the picture the
-       player is looking at, and edge quality is the first thing to read as
-       cheap. The adaptive render scale is the perf lever now, and unlike
-       these it only spends when the device has actually run out of time. */
-    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    // Adaptive resolution can lower the backing size. Avoid a multisampled
+    // WebGL framebuffer when the render scale changes, especially on phones.
+    renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
     renderer.setSize(innerWidth, innerHeight);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     renderer.shadowMap.enabled = true;
@@ -7118,7 +7132,7 @@ function recycleTerrain() {
     }
 }
 
-init();
+try { init(); } catch (error) { showLoadIssue(); throw error; }
 </script>
 </body>
 </html>

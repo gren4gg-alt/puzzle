@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Water Sort Puzzle Online – Play Reef Sort Free | Broshere</title>
+<meta name="description" content="Play Reef Sort, a free water sort puzzle with 40 levels. Pour colored layers into matching bottles, undo moves and get hints on mobile or PC. No download or timer.">
+<link rel="canonical" href="https://broshere.com/games/water-sort-puzzle.html">
+<meta name="theme-color" content="#036697">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Broshere">
+<meta property="og:title" content="Reef Sort – Free Water Sort Puzzle">
+<meta property="og:url" content="https://broshere.com/games/water-sort-puzzle.html">
+<meta property="og:description" content="Can you solve all 40 water sort puzzles? Play at your own pace and challenge a friend to beat your move count.">
+<meta property="og:image" content="https://broshere.com/assets/reef-sort.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Layered bottles and colorful fish in the Reef Sort underwater puzzle">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23047598'/%3E%3Cpath d='M48 32 59 21V43Z' fill='%23ffb342'/%3E%3Cellipse cx='29' cy='32' rx='22' ry='16' fill='%23ffad36'/%3E%3Ccircle cx='19' cy='30' r='5' fill='%23042c53'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Reef Sort","alternateName":"Reef Sort Water Sort Puzzle","url":"https://broshere.com/games/water-sort-puzzle.html","description":"Sort colors in glass bottles through 40 untimed logic puzzles with hints and undo.","datePublished":"2026-12-23","image":"https://broshere.com/assets/reef-sort.jpg","genre":"Puzzle","gamePlatform":"Web browser","operatingSystem":"Any","applicationCategory":"GameApplication","playMode":"https://schema.org/SinglePlayer","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Broshere","url":"https://broshere.com/"}}
+</script>
+<style>
+*{box-sizing:border-box}html{background:#042548;color:#fff;font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+body,h1,p,h2{margin:0}button,a{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit}button{cursor:pointer;border:none;padding:0;background:none;font-weight:800}
+button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffef74;outline-offset:5px}
+[hidden]{display:none!important}svg{display:block}svg.icon{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#sea{position:relative;isolation:isolate;background:radial-gradient(ellipse 82% 79% at 50% -8%,#72f4e5 0%,#0bc4d6 33%,#0379b0 69%,transparent 100%),linear-gradient(#009fbd,#035d99 56%,#04244c);overflow:hidden;user-select:none;-webkit-user-select:none}
+#reef{height:100vh;height:100svh;min-height:520px;max-height:1130px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:clamp(8px,2vh,30px) 0 clamp(22px,5svh,63px);position:relative}
+#sea:fullscreen #reef{height:100dvh;max-height:none}
+#sea:fullscreen{overflow:auto}
+#scenery,#bubbles,.fish{position:absolute;pointer-events:none;z-index:-1}#scenery,#bubbles{inset:0;width:100%;height:100%}
+#bubbles i{position:absolute;left:var(--x);bottom:-28px;width:var(--size);aspect-ratio:1;border:1px solid #b2ffff77;border-radius:50%;background:radial-gradient(circle at 28% 22%,#fff9 4%,transparent 18%),radial-gradient(circle at 44% 39%,transparent 42%,#94ffff49);animation:rise var(--pace) linear var(--delay) infinite}
+@keyframes rise{50%{translate:16px -53svh}100%{translate:-7px -111svh}}
+.fish{width:clamp(80px,10vw,160px);animation:bob 5s ease-in-out infinite alternate;filter:drop-shadow(0 8px 8px #07345f40)}
+#goldie{left:8%;top:34%}#violet{right:6%;top:52%;animation-delay:-3s;width:clamp(64px,8vw,134px)}
+@keyframes bob{from{translate:-6px -10px;rotate:-5deg}to{translate:6px 12px;rotate:5deg}}
+.top{position:absolute;top:max(env(safe-area-inset-top),clamp(15px,3vw,36px));left:max(14px,env(safe-area-inset-left),3vw);right:max(14px,env(safe-area-inset-right),3vw);display:flex;align-items:center;justify-content:space-between;gap:9px;z-index:2;pointer-events:none}
+.top>*{pointer-events:auto}.top .back{margin-right:auto;padding:0 17px 0 10px;text-decoration:none;font-size:16px;gap:4px}
+.ocean{display:inline-flex;gap:8px;justify-content:center;align-items:center;color:#fff;min-width:46px;height:46px;border-radius:24px;font-size:18px;border:1.5px solid #b8ffff96;background:linear-gradient(#046c9ad9,#023f74cf);box-shadow:inset 0 2px #e1ffff3d,0 4px #04386687,0 6px 14px #01406836;text-shadow:0 2px 2px #06406d;font-weight:800}
+.logo{text-align:center;line-height:1.1;padding:.12em;pointer-events:none;font-size:clamp(46px,min(9vw,10svh),110px);transform:rotate(-3deg);color:#fffdea;letter-spacing:-.052em;font-family:"Arial Black","Segoe UI Black",system-ui,sans-serif;font-weight:1000;filter:drop-shadow(0 .065em #064471) drop-shadow(0 .05em .04em #00457666);-webkit-text-stroke:.115em #064471;paint-order:stroke fill}
+.logo span{color:#ffdf56}
+.logo small{display:block;-webkit-text-stroke:0;color:white;font:900 clamp(11px,1.6svh,16px)/1.2 system-ui,sans-serif;letter-spacing:.26em;text-shadow:0 1px #034670;margin-top:1.1em;transform:rotate(3deg)}
+#score{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,33px);line-height:1.2;z-index:1}
+.stat{display:grid;gap:2px;text-align:center;min-width:55px;font-size:clamp(20px,3.2svh,28px);font-weight:900;text-shadow:0 2px 3px #053869;margin-top:3px;font-variant-numeric:tabular-nums}
+.stat small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e1ffff}#pick{padding:0 19px;font-size:17px;letter-spacing:.01em}
+#board{display:flex;justify-content:center;align-items:center;flex-direction:column;gap:clamp(15px,3svh,32px);position:relative;width:100%;margin:clamp(22px,4svh,50px) 0 0;--b:min(14vw,16svh,156px);--gap:min(2.5vw,4.2svh,40px)}
+#board.double{--b:min(14vw,9.65svh,108px);--gap:min(3vw,3.8svh,36px)}
+.row{display:flex;justify-content:center;align-items:center;gap:var(--gap)}
+.bottle{width:var(--b);aspect-ratio:100/204;position:relative;overflow:visible;outline-offset:2px!important;border-radius:22%}
+.bottle .glass{width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 9px 6px #002c5759);transform-origin:50% 6%;transition:transform .18s ease,filter .18s}
+.bottle.selected .glass{transform:translateY(-10%);filter:drop-shadow(0 0 11px #fff98a)}
+.bottle.target:after,.bottle.selected:after{content:"";width:16%;height:auto;aspect-ratio:1;border-radius:50%;background:#adfcdb;box-shadow:0 0 10px #5dffc5;display:block;position:absolute;left:42%;top:-10%}
+.bottle.selected:after{top:-22%;background:#ffea57}.bottle.here:after{background:#ffea57;animation:bobHint .65s ease-in-out infinite alternate;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:0;width:27%;left:36%}
+@keyframes bobHint{to{transform:translateY(-5px)}}
+#note{font-size:clamp(15px,2.1svh,20px);font-weight:700;max-width:94%;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center;text-shadow:0 2px 3px #003c69;margin:5px auto;min-height:2.8em}
+#buttons{display:flex;gap:clamp(9px,1.8vw,24px);justify-content:center}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 1.1em;min-width:7.35em;height:clamp(46px,6.9svh,62px);line-height:1;border-radius:19px;border:2px solid #c5faff;font-size:clamp(15px,2.15svh,20px);background:linear-gradient(#fff,#b9edff);color:#034576;box-shadow:inset 0 -3px #83cdf0,0 5px #065787,0 8px 12px #01284373;font-weight:900}
+.action.gold{color:#783902;background:linear-gradient(#fff896,#ffbd30);border-color:#ffed80;box-shadow:inset 0 -3px #ff9924,0 5px #bb5713,0 8px 12px #01284373}
+.action:disabled{opacity:.6;filter:saturate(.7)}.action:active:not(:disabled),.ocean:active{transform:translateY(3px);box-shadow:inset 0 1px 4px #0f486559}
+@media(hover:hover){.action:hover:not(:disabled),.ocean:hover{filter:brightness(1.1)}.bottle:not(.selected):not(.done):hover .glass{transform:translateY(-3%)}}
+#banner{height:72px;width:320px;position:absolute;bottom:12px;left:50%;translate:-50% 0;text-align:center;font:11px/20px system-ui;color:#cdeaff}
+#sea.space{padding-bottom:224px}#sea.space #reef{height:calc(100svh - 224px)}
+#sea.space:fullscreen #reef{height:100svh}
+dialog{color:#093557;background:linear-gradient(155deg,#fff,#ddf7ff);border:3px solid #efffff;border-radius:27px;padding:26px;box-shadow:0 10px #0871a2,0 22px 50px #002343ab;text-align:center;width:min(412px,91%);max-height:86svh;overflow:auto}
+dialog::backdrop{background:#001a3ec4}dialog h2{font-size:28px;line-height:1.2;margin:4px auto 12px;font-weight:900}dialog p{margin:9px auto 15px;font-size:16px}
+dialog .action{margin:7px 5px 10px;font-size:16px;height:46px}
+dialog a,dialog .link{color:#075786;font-weight:800;text-decoration:underline;text-underline-offset:4px;display:inline-block;margin:9px}
+dialog :focus-visible{outline:3px solid #1468a1;outline-offset:2px}
+#list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:12px}
+#list button{border-radius:12px;background:#006291;min-height:42px;color:#fff}#list button.cleared{background:#00765e}#list button:disabled{background:#d3e3ec;color:#5f7480}#list button[aria-current]{background:#ffd64b;color:#523413}
+#marks{width:20px;height:20px;vertical-align:middle}
+.read{max-width:740px;margin:auto;padding:55px 25px;font:17px/1.75 system-ui;color:#beebff}
+.read h2,.read h3{color:#fff;line-height:1.2;margin:1.4em 0 .7em}.read h2:first-child{margin-top:0}.read p{margin:1em 0}.read a,footer a{color:#ffe386;text-underline-offset:4px}
+footer{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;padding:23px 12px 35px;border-top:1px solid #ffffff26}
+@media(max-width:810px) and (orientation:portrait){
+#reef{min-height:540px;padding:calc(58px + env(safe-area-inset-top)) 0 4svh}
+.logo{font-size:clamp(46px,13vw,86px)}.ocean{height:43px;min-width:43px;font-size:16px}.top{gap:7px}
+#board,#board.double{--b:min(16.7vw,14svh);--gap:2vw;margin-top:clamp(20px,3vh,36px)}
+#board.double{--b:min(16.7vw,9.1svh)}#board.triple{--b:min(14.5vw,8.7svh)}.action{min-width:0;padding:0 .83em;gap:6px;border-radius:15px;font-size:clamp(13px,3.8vw,17px)}
+#note{font-size:15px;max-width:94%;padding:0 6px}#buttons{gap:2.4vw}
+#goldie{left:1%;top:23%;width:15vw}#violet{right:1%;top:21%;width:13vw}
+@media(max-width:365px){#goldie{top:30%;left:-1%;width:12vw}#violet{top:30%;right:-1%;width:12vw}}
+#pick{font-size:16px;padding:0 13px}#score{gap:3vw}.stat{min-width:48px;font-size:21px}
+}
+@media(max-height:680px) and (orientation:portrait){
+  #reef{min-height:380px;padding:calc(62px + env(safe-area-inset-top)) 0 12px}
+  .top{top:max(10px,env(safe-area-inset-top))}
+  .logo{font-size:min(12vw,7.4svh);margin:6px 0}
+  .logo small{margin-top:.65em}
+  #note{font-size:14px;min-height:2.5em;margin:2px 0;line-height:1.2}
+  .action{height:42px}
+  #goldie,#violet{width:12vw}
+}
+@media(max-height:580px) and (orientation:portrait){
+  .logo small{display:none}
+  .logo{font-size:7svh;margin:3px 0}
+  #score .stat{font-size:18px}#pick{height:38px}
+  #board.double{--b:min(16.7vw,9svh)}
+  #goldie,#violet{display:none}
+}
+@media(max-height:449px) and (orientation:portrait){
+  #reef{padding:52px 0 10px}
+  .top{top:6px}.ocean{min-width:38px;height:38px}
+  .logo{font-size:24px}
+  #score .stat{display:flex;align-items:center;font-size:16px;gap:4px}
+  #score .stat small{font-size:10px}
+  #board,#board.double{margin-top:13px}
+  #note{font-size:13px}
+  .action{height:38px}
+}
+@media(max-height:640px) and (orientation:landscape), (max-width:720px) and (orientation:landscape){
+#reef{min-height:296px;padding:6px 0 12px}.top{top:9px;left:12px;right:12px;gap:6px}.top .back{font-size:14px;padding:0 10px 0 6px}
+.logo{font-size:clamp(27px,8.2svh,40px);margin:0}.logo small{display:none}.ocean{min-width:38px;height:38px;font-size:15px}
+#score{gap:10px}.stat{font-size:17px;display:flex;align-items:center;gap:5px}.stat small{font-size:9px}#pick{height:33px;font-size:14px;padding:0 12px}
+#board,#board.double{margin-top:12px;--b:min(16vw,20svh);--gap:2vw;gap:15px}
+#board.double{--b:min(7.9vw,19svh);--gap:1vw;flex-direction:row;gap:1vw}
+.action{min-width:0;height:38px;padding:0 13px;font-size:14px;border-radius:13px}
+#note{min-height:1.3em;margin:3px 0;font-size:14px}#goldie,#violet{width:10vw}#sea:has(.double) .fish{display:none}
+}
+@media(max-width:555px) and (orientation:landscape){
+  .logo{font-size:min(6vw,30px);margin-right:9vw}
+  .top{left:6px;right:6px;gap:4px}
+  .top .back{font-size:13px;padding:0 8px 0 3px}
+  .top .ocean{min-width:34px;height:34px}
+  .fish{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#bubbles{display:none}}
+</style>
+</head>
+
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<path id="back" d="M19 12H5m6-7-7 7 7 7"/>
+<path id="volume" d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-10q6 7 0 14"/>
+<path id="quiet" d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>
+<path id="fit" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/>
+<path id="grid" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+<path id="bulb" d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9zm1 4h4M9 8q0-2 2-2"/>
+<path id="turn" d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 1 7"/>
+<path id="undoIcon" d="m9 5-6 6 6 6M4 11h10q7 0 7 8"/>
+<path id="question" d="M7 8c0-7 11-7 10 0-.3 3.2-5 3-5 7m0 4v.5"/>
+<linearGradient id="shine"><stop stop-color="#e7ffff" stop-opacity=".78"/><stop offset=".12" stop-color="#a6f5ff" stop-opacity=".12"/><stop offset=".48" stop-color="#b5fcff" stop-opacity=".05"/><stop offset=".81" stop-color="#b7f5ff" stop-opacity=".15"/><stop offset="1" stop-color="#ddffff" stop-opacity=".68"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#001455" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#240859" stop-opacity=".12"/><stop offset="1" stop-color="#191053" stop-opacity=".34"/></linearGradient>
+<linearGradient id="cork"><stop stop-color="#ba5326"/><stop offset=".3" stop-color="#ffbd57"/><stop offset="1" stop-color="#ca6325"/></linearGradient>
+<path id="outline" d="M22 13v15c0 8-15 10-15 26v124q0 19 19 19h48q19 0 19-19V54c0-16-15-18-15-26V13Z"/>
+<clipPath id="inside"><path d="M13 51Q13 40 27 39H73Q87 40 87 51V176Q87 190 73 190H27Q13 190 13 176Z"/></clipPath>
+<g id="fishshape">
+<path fill="currentColor" d="M97 46Q153 1 145 24Q132 54 146 81Q150 104 98 60M45 22Q72-10 106 13L94 37M51 76Q80 112 104 85L88 73"/>
+<path fill="#ffe98b" opacity=".63" d="M132 29l-24 21 20-7-19 12 23 18-18-18Z"/>
+<path fill="currentColor" d="M7 49C24-2 96 4 119 52 91 97 21 101 7 59Z"/>
+<path fill="#fff9d7" d="M54 13Q76 54 52 90L67 89Q92 50 70 14M91 23Q110 51 92 79L101 72Q116 48 100 30"/>
+<path fill="#fff5ae" opacity=".42" d="M9 60Q57 78 112 60Q55 120 9 60"/>
+<path fill="#63307a" opacity=".22" d="M51 58Q92 53 81 74Q70 83 51 58"/>
+<path fill="currentColor" d="M48 54Q88 46 79 68Q66 79 48 54"/>
+<path stroke="#fff" stroke-opacity=".38" fill="none" stroke-width="4" stroke-linecap="round" d="M29 26Q40 18 53 19M54 56L71 59"/>
+<circle cx="33" cy="46" r="13" fill="white"/><circle cx="30" cy="47" r="9" fill="#071e4a"/><circle cx="27" cy="44" r="3" fill="white"/>
+<path d="M13 59Q18 65 23 59" stroke="#521e44" stroke-width="3" stroke-linecap="round" fill="none"/>
+<ellipse cx="40" cy="62" rx="7" ry="3.5" fill="#ff597a"/>
+</g>
+</defs>
+</svg>
+<main>
+<section id="sea" aria-labelledby="title">
+<canvas id="scenery" aria-hidden="true"></canvas><div id="bubbles" aria-hidden="true"></div>
+<svg class="fish" id="goldie" viewBox="0 0 152 104" aria-hidden="true" color="#ff941d"><use href="#fishshape" transform="translate(152) scale(-1 1)"/></svg>
+<svg class="fish" id="violet" viewBox="0 0 152 104" aria-hidden="true" color="#bc88ff"><use href="#fishshape"/></svg>
+<div id="reef">
+<nav class="top" aria-label="Game controls">
+<a class="ocean back" href="gameindex.html"><svg class="icon" viewBox="0 0 24 24"><use href="#back"/></svg>Games</a>
+<button class="ocean" id="sound" aria-label="Sound" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24"><use href="#volume"/></svg></button>
+<button class="ocean" id="help" aria-label="How to play"><svg class="icon" viewBox="0 0 24 24"><use href="#question"/></svg></button>
+<button class="ocean" id="full" aria-label="Toggle fullscreen (F)"><svg class="icon" viewBox="0 0 24 24"><use href="#fit"/></svg></button>
+</nav>
+<h1 class="logo" id="title">Reef <span>Sort</span> <small>Water Sort Puzzle</small></h1>
+<div id="score">
+<div class="stat"><small>Moves</small><span id="moves">0</span></div>
+<button id="pick" class="ocean" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24"><use href="#grid"/></svg><span id="level">Level 1</span></button>
+<div class="stat"><small>Best</small><span id="best">–</span></div>
+</div>
+<div id="board" role="group" aria-label="Bottles in reading order" aria-describedby="note"></div>
+<div id="note" role="status">Choose a bottle, then pour into an empty one.</div>
+<div id="buttons">
+<button class="action" id="undo" disabled><svg class="icon" viewBox="0 0 24 24"><use href="#undoIcon"/></svg>Undo</button>
+<button class="action" id="restart"><svg class="icon" viewBox="0 0 24 24"><use href="#turn"/></svg>Restart</button>
+<button class="action gold" id="hint"><svg class="icon" viewBox="0 0 24 24"><use href="#bulb"/></svg>Hint</button>
+</div>
+</div>
+<aside id="banner" aria-label="Advertisement" hidden>Advertisement<br></aside>
+<dialog id="tips" aria-labelledby="tips-heading">
+<h2 id="tips-heading">How to play</h2>
+<p>Tap a bottle, then tap an empty bottle or one with the same top color. Tap the first bottle again to put it down.</p>
+<p>Fill a bottle with four layers of one color to seal it. Seal every color to win.</p>
+<p>Use number keys 1–9 and 0, or Tab and Enter. Press U to undo, R to restart, H for a hint and F for fullscreen.</p>
+<label><input type="checkbox" id="marks"> Show symbols on colors</label><br>
+<button class="link" id="offer" hidden>Optional ad for an extra bottle</button><br>
+<button class="action gold" data-close>Got it</button>
+</dialog>
+<dialog id="levels" aria-labelledby="levels-title"><h2 id="levels-title">Choose a level</h2><p id="progress"></p><div id="list"></div><button class="action" data-close>Back to puzzle</button></dialog>
+<dialog id="win" aria-labelledby="won-title">
+<h2 id="won-title">Level complete!</h2><p id="result"></p>
+<button class="action gold" id="next">Next level</button>
+<button class="action" id="replay">Replay</button><br>
+<button class="link" id="share">Share score</button><a href="gameindex.html">More games</a>
+<p id="shareNote" role="status"></p>
+</dialog>
+<dialog id="reward" aria-labelledby="reward-title"><h2 id="reward-title">Need more room?</h2>
+<p>Finish one optional ad for an extra empty bottle on this attempt. Hints and undo are always free.</p>
+<button class="action gold" id="watch">Watch ad for 1 bottle</button><button class="link" data-close>Keep playing</button>
+</dialog>
+<noscript>Turn on JavaScript to play Reef Sort.</noscript>
+</section>
+<article class="read" id="how-to-play">
+<h2>How to play Reef Sort</h2>
+<p>Reef Sort is a free water sort puzzle with 40 levels. Your goal is to collect all four layers of each color in one bottle. The cork pops in when a bottle is full and sorted. Leave the spare bottles empty.</p>
+<p>Choose a bottle with a tap or click. The dots mark places you can pour. The top color moves as a group until the next color is exposed or the receiving bottle fills up. For example, if two yellow layers sit on top and only one space is free, just one layer moves.</p>
+<h3>Try this opening on level 1</h3>
+<p>Count from the left. Pour pink from bottle 4 into the empty bottle. Move purple from 3 into 4, green from 2 into 3, then yellow from 1 into 2. Now the pink layers can come together. Notice how each pour opens space for the next color.</p>
+<h3>Keep a spare bottle</h3>
+<p>Before you use the last empty bottle, check which color you will uncover. If it matches a bottle with room, you can keep pouring. Otherwise, look for two partial bottles you can combine first. There is no timer, and undo lets you try a different route.</p>
+<h3>Controls and progress</h3>
+<p>On a PC, use the number keys in reading order, with 0 for bottle 10. You can also tab between bottles and press Enter. Open the question mark to add symbols to the colors. Use the level button to replay a puzzle and try to beat your best move count.</p>
+<p>Reef Sort saves unlocked levels, move records and preferences in this browser if storage is available. A reload restarts the current board. No account or download is required.</p>
+<h3>More free games</h3>
+<p>For a timing challenge, drop apartment floors from a crane in <a href="tower-stacking-game.html">Skyline Lift</a>.</p>
+<p>Try <a href="cozy-fit-game/index.html">Cozy Fit</a> to pack shapes into tight spaces, or build words against the clock in <a href="word_fall_game.html">Word Fall</a>.</p>
+<a href="#sea">Back to the puzzle</a>
+</article>
+</main>
+<footer><a href="../index.html">Broshere</a><a href="gameindex.html">All games</a><a href="../guides/index.html">Guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></footer>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+
+// The reef is painted once per size change. Only fish and bubbles move.
+function paintReef(){
+  const canvas=$('scenery'),ctx=canvas.getContext('2d');
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,1.75,2200/Math.max(w,h));
+  canvas.width=w*dpr; canvas.height=h*dpr;ctx.scale(dpr,dpr);
+  let seed=463;
+  const rnd=()=> (seed=seed*16807%2147483647)/2147483647;
+  function blob(x,y,rx,ry,color,tilt=0){
+    ctx.beginPath();ctx.ellipse(x,y,rx,ry,tilt,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+  }
+  function line(x,y,X,Y,c,size){
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=c;ctx.lineWidth=size;ctx.lineCap='round';ctx.stroke();
+  }
+  function gradient(y,z,a,b){
+    const g=ctx.createLinearGradient(0,y,0,z);g.addColorStop(0,a);g.addColorStop(1,b);return g;
+  }
+  for(let i=0;i<18;i++){
+    const x=rnd()*w,dx=(x-w*.53)*.65-w*.22,b=rnd()*w*.08;
+    ctx.fillStyle=gradient(0,h*.73,'#d5ffff20','#adffff00');
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+b,0);ctx.lineTo(x+dx+b*1.7,h*.75);ctx.lineTo(x+dx,h*.75);ctx.fill();
+  }
+  for(let i=0;i<110;i++){
+    const x=rnd()*w,y=rnd()**2*h*.125;
+    blob(x,y,5+rnd()*w*.06,1+rnd()*4,'rgba(210,255,255,'+(.02+rnd()*.19)+')',rnd()*.08-.04);
+  }
+  for(let i=0;i<160;i++)blob(w*rnd(),h*rnd(),1.1,1.1,'#b5fffa56');
+  for(const side of [0,1]){
+    ctx.save();
+    if(side){ctx.translate(w,0);ctx.scale(-1,1)}
+    for(let i=0;i<11;i++){
+      const x=rnd()*w*.23,y=h*((side?.32:.62)+rnd()*.15),s=2+rnd()*Math.min(8,w*.007);
+      blob(x,y,s*1.75,s*.66,'#00467650',-.13);
+      ctx.fillStyle='#00467650';ctx.fill(new Path2D('M'+(x-s)+' '+y+'l-'+s*1.6+' -'+s*.8+'v'+s*1.8+'Z'));
+    }
+    ctx.restore();
+  }
+  for(let i=0;i<3;i++){
+    const base=.68+i*.115;
+    ctx.fillStyle=['#064a805c','#04386a88','#042e60'][i];
+    ctx.beginPath();ctx.moveTo(0,h);
+    for(let x=0;x<=w+20;x+=12){
+      const a=x/w,edge=Math.pow(Math.abs(2*a-1),2);
+      ctx.lineTo(x,h*(base+.06*Math.sin(a*8+i*2)+.018*Math.cos(a*24)-edge*.18-rnd()*.012));
+    }
+    ctx.lineTo(w,h);ctx.fill();
+  }
+  for(const side of [0,1]){
+    ctx.save();ctx.translate(side?w:0,h);
+    const factor=Math.min(w/1060,h/660);
+    ctx.scale(side?-factor:factor,factor);
+    const color=side?'#ff8a6d':'#ff7291';
+    function coral(x,y,len,dir,width,depth,c){
+      const X=x+Math.sin(dir)*len,Y=y-Math.cos(dir)*len;
+      line(x,y,X,Y,c,width);
+      if(depth){
+        coral(X,Y,len*(.64+rnd()*.23),dir*.57-.3-rnd()*.4,width*.76,depth-1,c);
+        coral(X,Y,len*(.61+rnd()*.26),dir*.55+.27+rnd()*.48,width*.73,depth-1,c);
+      } else blob(X,Y,width*.36,width*.33,'#fff1cd5e');
+    }
+    for(let j=0;j<9;j++)coral(rnd()*366,0,30+rnd()*83,rnd()*.48,20,4,'#04335d');
+    for(let j=0;j<80;j++)blob(rnd()*320,20-rnd()*90,22+rnd()*36,16+rnd()*27,'#031e4b');
+    function weed(x,y,size,dir,a,b){
+      ctx.save();ctx.translate(x,y);ctx.rotate(dir);ctx.scale(size,size);
+      ctx.fillStyle=gradient(0,-136,a,b);
+      ctx.fill(new Path2D('M0 0C-55-68 5-87 -10-146C40-107 -5-67 16-29L10 0Z'));
+      ctx.restore();
+    }
+    for(let i=0;i<23;i++)weed(rnd()*118,-32,1+rnd()*.95,rnd()*1.35-.55,'#052757',side?'#2cc9be':'#1eb3af');
+    coral(91,-25,side?65:58,.26,27,4,color);
+    coral(221,-1,35,.13,18,4,side?'#bc81fc':'#ffad55');
+    for(let i=0;i<15;i++)weed(120+rnd()*60,-4,.42+rnd()*.55,rnd()*2-1,'#053466','#33d4b1');
+    for(let i=0;i<8;i++){
+      const x=4+rnd()*73,y=-30-rnd()*91;
+      line(x+5,0,x,y,'#9255b9',24);blob(x,y,15,7,'#ec97ed');blob(x,y,11,4,'#452075');
+    }
+    for(let i=0;i<36;i++){
+      const x=rnd()*396,y=4-rnd()*55*(1-x/400),r=10+rnd()*45;
+      blob(x,y,r,r*.68,gradient(y-r*.68,y+6,'#105887','#031e40'));
+    }
+    ctx.save();ctx.translate(178,side?-39:-50);ctx.rotate(.18);
+    for(let i=0;i<5;i++){
+      ctx.rotate(Math.PI*2/5);
+      line(0,0,0,-27,'#ff795c',18);blob(0,-26,3,3,'#ffc475');blob(0,-16,3.8,3.8,'#ffc475');
+    }
+    ctx.restore();ctx.restore();
+  }
+}
+new ResizeObserver(paintReef).observe($('sea'));
+for(let i=0;i<23;i++){
+  const b=document.createElement('i');
+  b.style.cssText='--x:'+(i*37%100)+'%;--size:'+(5+i*7%18)+'px;--delay:-'+(i*13%19)+'s;--pace:'+(13+i%9)+'s';
+  $('bubbles').append(b);
+}
+
+const levels=[
+  "0011 1122 2233 3300 -",
+  "0011 1222 2133 3300 - -",
+  "2011 1122 0233 3300 - -",
+  "0011 2122 1233 3300 - -",
+  "0333 1110 2022 3120 - -",
+  "0211 1120 2003 3332 - -",
+  "3302 0222 1311 0130 - -",
+  "1332 4321 3112 4440 2000 - -",
+  "0221 0044 3111 3324 4230 - -",
+  "3113 4210 3321 0444 2200 - -",
+  "0114 3421 3300 3140 4222 - -",
+  "1420 2241 0333 0440 3112 - -",
+  "4121 1442 3001 0430 3322 - -",
+  "0233 4110 1422 3100 4234 - -",
+  "1003 5425 0022 1154 4542 3331 - -",
+  "0440 3030 2552 3322 1511 5144 - -",
+  "3405 4225 2243 5433 1105 1001 - -",
+  "0144 3303 2235 0125 4511 5402 - -",
+  "0012 3551 5322 4424 3541 3010 - -",
+  "5000 2351 3342 5123 4104 5241 - -",
+  "5144 0341 3541 3522 2301 2005 - -",
+  "0423 5501 2315 0103 4421 2345 - -",
+  "0144 6660 1246 5505 2323 4531 2301 - -",
+  "1633 4562 2253 0205 1345 6011 4406 - -",
+  "2144 3305 1036 0655 4522 6012 3146 - -",
+  "6123 4561 2603 4642 1331 2005 4055 - -",
+  "6130 3560 1340 5604 6422 4115 3522 - -",
+  "0421 2660 1354 5013 1306 6252 3544 - -",
+  "6511 4503 6214 5312 0245 0203 3466 - -",
+  "5426 1530 0214 5653 2361 6214 3400 - -",
+  "5123 4503 4206 5651 2343 6110 2406 - -",
+  "2231 4147 0153 4566 0326 5567 0321 4707 - -",
+  "0124 0327 2443 6467 0171 2567 0133 5565 - -",
+  "0112 6467 0053 4217 7523 4541 7363 0562 - -",
+  "0163 3507 2425 4562 0134 4316 0267 1577 - -",
+  "2057 4561 0613 4730 5644 3721 0123 6527 - -",
+  "0163 2547 0127 6710 7153 5203 6453 4246 - -",
+  "0120 2615 7163 4572 0173 4650 7643 4523 - -",
+  "4323 7562 1567 4367 0472 0504 5121 0163 - -",
+  "0321 4507 0527 3763 6543 2047 1261 4561 - -"
+].map(row=>row.split(" ").map(b=>b==="-"?"":b));
+
+// Each string is one bottle, bottom layer first. A solved bottle gets a cork.
+function sealed(b) { return b.length===4 && b[0].repeat(4)===b }
+function solved(state) { return state.every(b=>!b || sealed(b)) }
+function amount(a,b) {
+  if (!a || sealed(a) || b.length===4 || (b && b.at(-1)!==a.at(-1))) return 0;
+  let n=1;
+  while(n<a.length && n<4-b.length && a[a.length-1-n]===a.at(-1)) n++;
+  return n;
+}
+function pour(state,i,j) {
+  const n=amount(state[i],state[j]);
+  if(i===j || !n) return null;
+  const next=state.slice();
+  next[j]+=next[i].slice(-n);
+  next[i]=next[i].slice(0,-n);
+  return next;
+}
+// Explore the most promising merges first. Equivalent bottle permutations
+// share a key. Cap search to keep a difficult hint responsive on phones.
+function solve(state,limit=6000) {
+  const seen=new Set(), path=[];
+  function visit(s) {
+    if(solved(s)) return true;
+    if(path.length>65 || seen.size>=limit) return false;
+    const key=s.slice().sort().join('|');
+    if(seen.has(key)) return false;
+    seen.add(key);
+    const options=[],empty=s.indexOf('');
+    for(let i=0;i<s.length;i++) {
+      const a=s[i];
+      if(!a || sealed(a)) continue;
+      for(let j=0;j<s.length;j++) {
+        const b=s[j];
+        if(j===i || (!b && (j!==empty || a===a[0].repeat(a.length)))) continue;
+        const n=amount(a,b);
+        if(!n)continue;
+        const merit=(b?8:0)+(n===a.length?5:0)+(b.length+n===4 && b && b===b[0].repeat(b.length)?10:0)+n;
+        options.push({i,j,merit});
+      }
+    }
+    options.sort((a,b)=>b.merit-a.merit);
+    for(const {i,j} of options) {
+      if(seen.size>=limit)break;
+      path.push([i,j]);
+      if(visit(pour(s,i,j))) return true;
+      path.pop();
+    }
+    return false;
+  }
+  return visit(state)?path:null;
+}
+
+
+const colors=['#ff4478','#ffca27','#57e368','#ab62fe','#20d9fc','#ff742d','#4565ff','#fdfadf'];
+const names=['pink','yellow','green','purple','aqua','orange','blue','cream'];
+const symbols=['●','✦','▲','◆','■','♥','✚','☾'];
+const saveKey='broshere.reefSort.1';
+let saved={};
+try {saved=JSON.parse(localStorage.getItem(saveKey))||{}} catch {}
+const records=levels.map((_,i)=>Number.isSafeInteger(saved.records?.[i])&&saved.records[i]>0?saved.records[i]:0);
+const unlocked=()=>records.indexOf(0)===-1?levels.length-1:records.indexOf(0);
+let level=Number.isInteger(saved.level)&&saved.level>=0&&saved.level<=unlocked()?saved.level:unlocked();
+let state,route=[],history=[],moves=0,selected=-1,tip=-1,busy=false,extra=false,sound=saved.sound!==false,audio,playing=false;
+$('marks').checked=saved.marks===true;
+function save(){
+  try{localStorage.setItem(saveKey,JSON.stringify({level,records,sound,marks:$('marks').checked}))}catch{}
+}
+function tone(f=540,t=0,d=.135){
+  if(!sound||document.hidden||adBusy)return;
+  try{
+    audio??=new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
+    const o=audio.createOscillator(),g=audio.createGain(),start=audio.currentTime+t;
+    o.frequency.setValueAtTime(f,start);o.frequency.exponentialRampToValueAtTime(f*1.25,start+d);
+    g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.055,start+.012);g.gain.exponentialRampToValueAtTime(.0001,start+d);
+    o.connect(g).connect(audio.destination);o.start(start);o.stop(start+d);
+    o.onended=()=>{o.disconnect();g.disconnect()};
+  }catch{}
+}
+function updateSound(){
+  $('sound').setAttribute('aria-pressed',String(sound));
+  $('sound').querySelector('use').setAttribute('href',sound?'#volume':'#quiet');
+  if(ready)try{window.adConfig({sound:sound?'on':'off'})}catch{}
+}
+function glass(b) {
+  let liquid='';
+  for(let i=0;i<b.length;i++){
+    const y=190-(i+1)*36,c=colors[b[i]];
+    liquid+='<rect x="12" y="'+y+'" width="76" height="37" fill="'+c+'"/>'+
+      '<ellipse cx="50" cy="'+y+'" rx="38" ry="6" fill="'+c+'"/>'+
+      '<ellipse cx="50" cy="'+y+'" rx="38" ry="6" fill="#fff" opacity=".29"/>'+
+      '<circle cx="64" cy="'+(y+12)+'" r="2" fill="#ffffff69"/>'+
+      '<circle cx="58" cy="'+(y+19)+'" r="1.4" fill="#ffffff80"/>';
+    if($('marks').checked)liquid+='<text x="50" y="'+(y+24)+'" fill="#142457" stroke="#fff" stroke-width="1.5" paint-order="stroke" font-size="19" text-anchor="middle">'+symbols[b[i]]+'</text>';
+  }
+  return '<svg class="glass" viewBox="0 0 100 204" aria-hidden="true">'+
+    '<use href="#outline" fill="#70cfff" fill-opacity=".17" stroke="#005383" stroke-width="7"/>'+
+    '<use href="#outline" fill="url(#shine)" stroke="#c3fcff" stroke-width="3"/>'+
+    '<g clip-path="url(#inside)">'+liquid+'<rect x="12" y="37" width="76" height="154" fill="url(#shade)"/></g>'+
+    '<path d="M18 109V58q0-10 9-15" fill="none" stroke="white" stroke-opacity=".62" stroke-linecap="round" stroke-width="5"/>'+
+    '<path d="M18 122v11m65-51v84q0 14-8 16" fill="none" stroke="#fff9" stroke-linecap="round" stroke-width="3"/>'+
+    '<rect x="15" y="5" width="70" height="15" rx="7" fill="#89ddfc" stroke="#e3ffff" stroke-width="2.7"/>'+
+    '<ellipse cx="50" cy="9" rx="30" ry="4.5" fill="#055f88" stroke="#fff" stroke-width="1.8"/>'+
+    (sealed(b)?'<path d="M23 -5h54l-4 15q-23 6-46 0Z" fill="url(#cork)" stroke="#993f13" stroke-width="2"/><ellipse cx="50" cy="-5" rx="27" ry="5" fill="#ffd587"/><circle cx="50" cy="119" r="21" fill="#00395eab"/><path d="m39 119 8 8 15-17" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+}
+const bottles=()=>Array.from($('board').querySelectorAll('button'));
+function layout(){
+  const split=state.length>5;
+  $('board').replaceChildren();$('board').classList.toggle('double',split);$('board').classList.toggle('triple',state.length>10);
+  let row;
+  state.forEach((b,i)=>{
+    if(!i || (split&&i===Math.ceil(state.length/2))){
+      row=document.createElement('div');row.className='row';$('board').append(row);
+    }
+    const btn=document.createElement('button');
+    btn.className='bottle';btn.onclick=()=>choose(i);row.append(btn);
+  });
+}
+function draw(message){
+  $('note').textContent=message || (selected>=0?'Choose a marked bottle to pour.':moves?'Sort each color into its own bottle.':'Choose a bottle, then pour into an empty one.');
+  $('level').textContent='Level '+(level+1);$('moves').textContent=moves;$('best').textContent=records[level]||'–';
+  $('undo').disabled=!history.length;
+  bottles().forEach((btn,i)=>{
+    const b=state[i],legal=selected>=0&&i!==selected&&amount(state[selected],b)>0;
+    btn.classList.toggle('selected',i===selected);btn.classList.toggle('done',sealed(b));
+    btn.classList.toggle('target',legal);btn.classList.toggle('here',i===tip);
+    btn.setAttribute('aria-pressed',String(i===selected));
+    btn.setAttribute('aria-label','Bottle '+(i+1)+', '+(b?'top first, '+[...b].reverse().map(c=>names[c]).join(', '):'empty')+(sealed(b)?', sealed':legal?', available':''));
+    const key=b+Number($('marks').checked);
+    if(btn.dataset.key!==key){btn.dataset.key=key;btn.innerHTML=glass(b)}
+  });
+  updateBanner();
+}
+function start(i){
+  level=i;route=[];state=levels[i].slice();moves=0;history=[];selected=tip=-1;extra=playing=false;
+  layout();save();draw();
+}
+function interact(){
+  playing=true;
+  if(ads.enabled)try{startAds()}catch{ready=false}
+}
+async function animatePour(i,j,n){
+  if(reduced.matches || !Element.prototype.animate)return;
+  const buttons=bottles(),glass=buttons[i].firstChild;
+  const a=buttons[i].getBoundingClientRect(),b=buttons[j].getBoundingClientRect();
+  const dir=b.left+a.width*2.25>innerWidth?1:b.left<a.width*1.25?-1:b.left>a.left?1:-1,delta=b.left-a.left,drop=Math.min(a.width*.85,Math.max(26,b.top-25));
+  const tilt='translate('+ (delta-dir*a.width*.13)+'px,'+(b.top-a.top-drop)+'px) rotate('+dir*73+'deg)';
+  const flow=document.createElement('div');
+  const base=$('board').getBoundingClientRect();
+  flow.style.cssText='pointer-events:none;position:absolute;border-radius:8px;top:'+(b.top-base.top-drop+a.width*.23)+'px;left:'+(b.left-base.left+b.width*.46)+'px;width:'+b.width*.08+'px;height:'+(drop+a.height*(.81-.176*(state[j].length+n)))+'px;background:'+colors[state[i].at(-1)]+';transform-origin:top;box-shadow:inset 2px 0 #ffffff61';
+  $('board').append(flow);buttons[i].style.zIndex=2;
+  try{
+    const idle='translateY(-10%)';
+    const move=glass.animate([{transform:idle},{transform:tilt,offset:.34},{transform:tilt,offset:.72},{transform:'none'}],{duration:490,easing:'ease-in-out'});
+    flow.animate([{transform:'scaleY(0)'},{transform:'scaleY(0)',offset:.3},{transform:'scaleY(1)',offset:.44},{transform:'scaleY(1)',offset:.68},{transform:'scaleY(0)',offset:.8},{transform:'scaleY(0)'}],490);
+    await move.finished;
+  }catch{}finally{buttons[i].style.zIndex='';flow.remove()}
+}
+async function choose(i){
+  if(busy||adBusy||i>=state.length||i<0||document.querySelector('dialog[open]'))return;
+  if(selected===i){selected=tip=-1;draw();return}
+  const b=state[i];
+  if(selected===-1){
+    if(!b || sealed(b)){draw(!b?'Start with a bottle that holds water.':'This color is already sorted.');return}
+    if(!state.some((dst,k)=>i!==k&&amount(b,dst))){draw('No room for '+names[b.at(-1)]+'. Try another bottle.');return}
+    interact();selected=i;tone();draw();return;
+  }
+  const j=selected,next=pour(state,j,i);
+  if(!next){tone(160);draw('Pick a marked bottle or tap the first to cancel.');return}
+  busy=true;interact();tone(360);tone(600,.09);
+  await animatePour(j,i,next[i].length-b.length);
+  if(route[0]?.[0]===j&&route[0][1]===i)route.shift();else route=[];
+  history.push(state);state=next;moves++;selected=tip=-1;busy=false;
+  const win=solved(state);
+  if(win){
+    playing=false;records[level]=Math.min(records[level]||Infinity,moves);
+    save();draw('All colors sorted!');won();return;
+  }
+  if(sealed(state[i]))tone(800,.1);
+  const stuck=!state.some((a,j)=>state.some((b,k)=>j!==k&&amount(a,b)&&(b||a!==a[0].repeat(a.length))));
+  draw(stuck?'No useful pours left. Undo or restart.':sealed(state[i])?'Bottle sealed!':null);
+}
+function hint(){
+  if(busy||adBusy)return;
+  if(!route.length)route=solve(state)||[];
+  if(!route.length){selected=tip=-1;draw('Try undoing a move or restarting this level.');return}
+  [selected,tip]=route[0];tone(720);draw('Pour bottle '+(selected+1)+' into bottle '+(tip+1)+'.');
+}
+function undo(){
+  if(!history.length||busy||adBusy)return;
+  route=[];state=history.pop();if(extra&&state.length===levels[level].length)state=state.concat('');
+  selected=tip=-1;moves--;tone(285);draw();
+}
+function panel(id){if(busy||adBusy)return;$(id).showModal();updateBanner()}
+function won(){
+  const last=level===levels.length-1;
+  $('won-title').textContent=last?'Reef complete!':'Level '+(level+1)+' cleared!';
+  $('result').textContent=moves+' moves · Best '+records[level]+(extra?' · Extra bottle used':'');
+  $('next').textContent=last?'Choose level':'Next level';
+  $('shareNote').textContent='';panel('win');
+  [523,659,784,1047].forEach((n,i)=>tone(n,.095*i,.24));
+}
+function pick(){
+  if(busy||adBusy)return;
+  $('list').replaceChildren();$('progress').textContent=records.filter(Boolean).length+' of '+levels.length+' complete';
+  levels.forEach((b,i)=>{
+    const btn=document.createElement('button');btn.textContent=i+1;btn.disabled=i>unlocked();
+    if(records[i])btn.className='cleared';
+    if(i===level)btn.setAttribute('aria-current','true');
+    btn.setAttribute('aria-label','Level '+(i+1)+(records[i]?', best '+records[i]+' moves':''));
+    btn.onclick=()=>{$('levels').close();if(i!==level||solved(state))start(i)};
+    $('list').append(btn);
+  });
+  panel('levels');$('list').children[level].focus({preventScroll:true});
+  $('list').children[level].scrollIntoView({block:'nearest'});
+}
+$('pick').onclick=pick;$('hint').onclick=hint;$('undo').onclick=undo;
+$('restart').onclick=()=>{if(!busy&&!adBusy)start(level)};
+$('marks').onchange=()=>{save();bottles().forEach(b=>delete b.dataset.key);draw()};
+$('sound').onclick=()=>{if(adBusy)return;sound=!sound;updateSound();save();tone()};
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{
+  if(busy||adBusy)return;
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await $('sea').requestFullscreen()}
+  catch{$('note').textContent='Fullscreen is unavailable here.'}
+};
+$('win').oncancel=e=>e.preventDefault();
+$('replay').onclick=()=>{$('win').close();start(level)};
+$('next').onclick=()=>{
+  $('win').close();
+  if(level===levels.length-1){pick();return}
+  const advance=()=>start(level+1);
+  if((level+1)%3===0)adBreakAt('next',advance);else advance();
+};
+$('share').onclick=async()=>{
+  const text='I finished Reef Sort level '+(level+1)+' in '+moves+' moves'+(extra?' with an extra bottle':'')+'. Can you beat that?';
+  const url=document.querySelector('link[rel="canonical"]').href;
+  try{
+    if(navigator.share)await navigator.share({title:'Reef Sort',text,url});
+    else{await navigator.clipboard.writeText(text+' '+url);$('shareNote').textContent='Challenge copied!'}
+  }catch(e){if(e.name!=='AbortError')$('shareNote').textContent=text+' '+url}
+};
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.onclose=()=>{
+  if(solved(state)&&!adBusy&&!document.querySelector('dialog[open]'))panel('win');
+  updateBanner();
+});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||busy||adBusy||document.querySelector('dialog[open]')||$('reef').getBoundingClientRect().bottom<innerHeight*.45)return;
+  const k=e.key.toLowerCase();
+  if(/^[0-9]$/.test(k))choose((Number(k)||10)-1);
+  if(k==='escape'){selected=tip=-1;draw()}
+  if(k==='u')undo();if(k==='r')$('restart').click();if(k==='h')hint();if(k==='f')$('full').click();
+});
+
+// Disabled until the publisher confirms approval, Auto ads off and consent setup.
+// bannerSlot is a web display unit ID. Never use an AdMob unit here.
+const ads={enabled:false,client:'ca-pub-6356453773418907',h5Approved:false,bannerSlot:''};
+let ready=false,loaded=false,adBusy=false,requested=false,lastBreak=-Infinity,boardVisible=false;
+const bannerSize=matchMedia('(min-height: 815px) and (min-width: 350px)');
+const bannerConfigured=ads.enabled && /^\d+$/.test(ads.bannerSlot);
+const activeHost=location.origin==='https://broshere.com' && window.top===window;
+const banner=$('banner');
+function reserve(){
+  // Reserve space before the first tap, keeping ads outside the game controls.
+  $('sea').classList.toggle('space',activeHost&&bannerConfigured&&bannerSize.matches&&!document.fullscreenElement);
+  updateBanner();
+}
+function visible(){
+  const r=$('board').getBoundingClientRect();
+  return !document.hidden && boardVisible && r.top>=0 && r.bottom<=innerHeight;
+}
+function updateBanner(){
+  const show=loaded&&playing&&visible()&&!adBusy&&!document.querySelector('dialog[open]')&&$('sea').classList.contains('space');
+  banner.hidden=!show;
+  if(!show||requested)return;
+  requested=true;
+  const unit=document.createElement('ins');
+  unit.className='adsbygoogle';unit.dataset.adClient=ads.client;unit.dataset.adSlot=ads.bannerSlot;
+  unit.style.cssText='display:inline-block;width:320px;height:50px';
+  banner.append(unit);
+  try{window.adsbygoogle.push({})}catch{banner.replaceChildren();banner.hidden=true}
+}
+function startAds(){
+  if(!ads.enabled||!activeHost||(!ads.h5Approved&&!bannerConfigured)||window.adConfig||!visible())return;
+  window.adsbygoogle=window.adsbygoogle||[];
+  window.adConfig=window.adBreak=options=>window.adsbygoogle.push(options);
+  const tag=document.createElement('script');
+  tag.async=true;tag.crossOrigin='anonymous';tag.dataset.adFrequencyHint='180s';
+  tag.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(ads.client);
+  tag.onload=()=>{loaded=true;updateBanner()};
+  if(ads.h5Approved)window.adConfig({preloadAdBreaks:'on',sound:sound?'on':'off',onReady:()=>{ready=true}});
+  document.head.append(tag);
+}
+function adBreakAt(type,done){
+  const reward=type==='reward';
+  if(!ready||adBusy||!visible()||document.fullscreenElement||(!reward&&performance.now()-lastBreak<180000)){done(false);return}
+  adBusy=true;updateBanner();$('reef').inert=true;
+  let shown=false,ended=false,earned=false;
+  const finish=()=>{
+    if(ended)return;
+    ended=true;clearTimeout(timer);adBusy=false;$('reef').inert=false;
+    if(shown){lastBreak=performance.now();if(!document.hidden)audio?.resume().catch(()=>{})}
+    done(earned);updateBanner();
+  };
+  const timer=setTimeout(()=>{if(!shown)finish()},4000);
+  const placement={type,name:reward?'reef-extra-bottle':'reef-next',
+    beforeAd:()=>{if(ended)return;shown=true;audio?.suspend().catch(()=>{})},
+    afterAd:finish,adBreakDone:finish};
+  if(reward)Object.assign(placement,{
+    beforeReward:show=>{if(!ended&&visible())show();else finish()},
+    adViewed:()=>{if(!ended)earned=true},adDismissed:()=>{earned=false}
+  });
+  try{window.adBreak(placement)}catch{finish()}
+}
+$('help').onclick=()=>{
+  $('offer').hidden=!(ready&&playing&&!extra&&visible()&&!document.fullscreenElement);
+  panel('tips');
+};
+$('offer').onclick=()=>{$('tips').close();panel('reward')};
+$('watch').onclick=()=>{
+  $('reward').close();
+  adBreakAt('reward',earned=>{
+    if(!earned){draw('No reward this time. Hints and undo are free.');return}
+    route=[];extra=true;state=state.concat('');selected=tip=-1;layout();draw('Extra bottle added for this attempt.');
+  });
+};
+new IntersectionObserver(([e])=>{boardVisible=e.isIntersecting&&e.intersectionRatio>.98;updateBanner()},{threshold:[0,.99,1]}).observe($('board'));
+bannerSize.addEventListener('change',reserve);document.addEventListener('fullscreenchange',reserve);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)audio?.suspend().catch(()=>{});
+  else if(!adBusy)audio?.resume().catch(()=>{});
+  updateBanner();
+});
+window.addEventListener('pagehide',()=>{audio?.close().catch(()=>{});audio=null;banner.hidden=true});
+window.addEventListener('pageshow',updateBanner);
+reserve();updateSound();start(level);
+})();
+</script>
+</body>
+</html>
