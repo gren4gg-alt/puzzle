@@ -64,6 +64,27 @@ function nextLevelId(){
    this project, so the audio is original and free to use
    commercially with nothing to clear.
    ══════════════════════════════════════════════════════════ */
+// A pending resume can still report "suspended" when a player immediately mutes.
+// Honour the newest intent even if earlier browser promises finish out of order.
+const requestAudioState = (() => {
+  const latest = new WeakMap();
+  function set(ctx, on) {
+    if (!ctx || ctx.state === 'closed') return;
+    const prev = latest.get(ctx);
+    if (prev?.pending ? prev.on === on : ctx.state === (on ? 'running' : 'suspended')) return;
+    const request = {on, pending:true};
+    latest.set(ctx, request);
+    try {
+      const next = on ? ctx.resume() : ctx.suspend();
+      next.then(() => {
+        request.pending = false;
+        const current = latest.get(ctx);
+        if (!current.pending && current.on !== on) set(ctx, current.on);
+      }).catch(() => { request.pending = false; });
+    } catch { request.pending = false; }
+  }
+  return set;
+})();
 const Snd={
   ctx:null,master:null,musicGain:null,sfxGain:null,
   muted:false,musicTimer:null,step:0,
@@ -71,7 +92,7 @@ const Snd={
     if(this.ctx)return;
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC)return;
-    this.ctx=new AC();
+    try{this.ctx=new AC()}catch{return}
     this.master=this.ctx.createGain();this.master.gain.value=0.9;
     this.master.connect(this.ctx.destination);
     this.sfxGain=this.ctx.createGain();this.sfxGain.gain.value=0.30;
@@ -79,7 +100,7 @@ const Snd={
     this.musicGain=this.ctx.createGain();this.musicGain.gain.value=0.10;
     this.musicGain.connect(this.master);
   },
-  resume(){if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+  resume(){if(!document.hidden&&!this.muted)requestAudioState(this.ctx,true)},
   tone(freq,dur,type='sine',vol=1,slideTo=null,dest=null){
     if(!this.ctx||this.muted)return;
     const t=this.ctx.currentTime;
@@ -171,7 +192,7 @@ const Snd={
     if(this.windLfo){try{this.windLfo.stop();}catch(e){}this.windLfo=null;}
   },
   startMusic(){
-    if(!this.ctx||this.musicTimer)return;
+    if(!this.ctx||this.musicTimer||this.muted||document.hidden)return;
     if(window.MUSIC_THEME==='mountain'){
       // A driving 16-step loop — original, unlicensed, synthesized at
       // runtime — built to give the player a hook to lock into instead of
@@ -220,101 +241,45 @@ let SW=0,SH=0,zoom=1;     // SW/SH are the real canvas pixels; zoom maps between
 const MIN_VIEW_H=560;     // world height we always want visible
 let UI_GUTTER=0, PLAY_H=0; // bottom strip reserved for touch controls
 let _dprX=1,_dprY=1;      // device pixels per CSS pixel, per axis
+// Keep the same course through phone rotation, fullscreen and address-bar changes.
+// W controls how much of the world is visible. Simulation height and jump scale stay fixed.
+let countPending=false;
 function resize(){
-  SW=holder.clientWidth; SH=holder.clientHeight;
-  // Fill rate is the single biggest GPU cost, on phones AND on integrated-
-  // graphics laptops alike: at dpr=2 every fullscreen fill (sky, nebula,
-  // vignette) shades 4x the pixels for detail that's rarely visible at
-  // normal play distance. Capping at 1.5 everywhere (not just touch)
-  // keeps text/rims crisp at ~44% of dpr=2's pixel count.
-  //
-  // RENDER_SCALE goes a step further: it renders the actual canvas backing
-  // store BELOW the screen's own CSS pixel size, then lets the browser
-  // upscale it back up via canvas.style.width/height. That trades a
-  // slightly softer image for fewer pixels the GPU has to fill every
-  // single frame — 0.85 here means ~28% fewer total pixels than native.
-  // 1 = off (native sharpness). Turn it down further (e.g. 0.75) for more
-  // headroom on weaker GPUs, or set it back to 1 if smoothness is already
-  // fine and you'd rather keep full sharpness.
-  const RENDER_SCALE=0.75;
-
-  // Mobile browsers fire resize/orientationchange while the layout is
-  // mid-flight, and holder.clientWidth/Height can legitimately read 0 for a
-  // frame or two (rotating, entering fullscreen, the URL bar collapsing).
-  // Assigning 0 to canvas.width destroys the backing store; every draw after
-  // that silently no-ops and whatever the compositor still has for that
-  // element gets shown instead — more coloured garbage. Bail and let the
-  // debounced handler try again once layout has settled.
-  if(!(SW>0)||!(SH>0)) return;
-
-  const rawDpr=Math.min(devicePixelRatio||1, 1.5)*RENDER_SCALE;
-  // The backing store must be a whole number of pixels. Assigning a
-  // fractional width (851*1.125 = 957.375) makes the browser truncate it, so
-  // the transform below paints a hair wider than the buffer actually is and
-  // the right/bottom edge keeps a strip that render() never writes to.
-  // Round the buffer, then derive the real scale FROM the rounded buffer so
-  // the two can't disagree.
-  const bw=Math.max(1,Math.round(SW*rawDpr));
-  const bh=Math.max(1,Math.round(SH*rawDpr));
-  const dprX=bw/SW, dprY=bh/SH;
-  canvas.width=bw; canvas.height=bh;
-  canvas.style.width=SW+'px'; canvas.style.height=SH+'px';
-  // On short screens (landscape phones) zoom the world out so a full jump
-  // arc stays on screen instead of the character flying out of view.
-  zoom = Math.min(1, SH/MIN_VIEW_H);
-  W = SW/zoom; H = SH/zoom;              // everything else works in world units
-  ctx.setTransform(dprX*zoom,0,0,dprY*zoom,0,0);
-  _dprX=dprX; _dprY=dprY;   // kept so render() can clear in device pixels
-  scale=Math.min(1,Math.max(0.7,W/720));
-  // Reserve a gutter at the bottom for the on-screen controls so the world
-  // never renders underneath them (standard mobile "safe play area").
-  // 118 screen px covers the 84px HOP button plus its padding + safe-area.
-  UI_GUTTER = isTouch ? 92/zoom : 0;
-  PLAY_H = H - UI_GUTTER;
-  // Cached gradients are built against the old dimensions/scale — drop the
-  // keys so they get rebuilt at the new size on the next frame.
+  const width=holder.clientWidth,height=holder.clientHeight;
+  if(width<1||height<1)return;
+  const controlArea=isTouch?(height<360?66:height<515?80:108):0;
+  const usable=Math.max(120,height-controlArea);
+  if(!H||(!running&&!countPending)){
+    H=Math.round(Math.min(852,Math.max(560,usable*548/width)));
+    scale=1;UI_GUTTER=0;PLAY_H=H;
+  }
+  zoom=Math.min(width/548,usable/H);
+  W=Math.round(Math.min(1500,width/zoom));
+  SW=Math.round(W*zoom);SH=Math.round(H*zoom);
+  const density=Math.min(2,devicePixelRatio||1,Math.sqrt(1650000/(SW*SH)));
+  const bw=Math.max(1,Math.round(SW*density)),bh=Math.max(1,Math.round(SH*density));
+  if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh}
+  canvas.style.width=SW+'px';canvas.style.height=SH+'px';
+  canvas.style.left=Math.round((width-SW)/2)+'px';canvas.style.top=Math.max(0,Math.round((usable-SH)/2))+'px';
+  ctx.setTransform(bw/W,0,0,bh/H,0,0);
+  _dprX=bw/SW;_dprY=bh/SH;
   _skyKey='';_nebKey='';_vigKey='';_momoAuraKey='';_momoBodyKey='';_portKey='';
-  if(typeof ambMist!=='undefined' && ambMist) for(const m of ambMist) m._grad=null;
+  if(ambMist)for(const m of ambMist)m._grad=null;
 }
-
-// Debounced handler for real size/orientation changes. Mobile browsers fire
-// several resize/orientationchange events in a row while the toolbar and
-// safe-area settle, and the *last* one is the only reliable measurement —
-// acting on an early one is what left the level sized for the old screen.
-let resizeSettleTimer=null;
+let resizeSettleTimer;
 function handleViewportChange(){
   clearTimeout(resizeSettleTimer);
   resizeSettleTimer=setTimeout(()=>{
     resize();
-    if(running){
-      // The level was built for the previous screen size — its platform
-      // positions, jump-reach caps, and portal are no longer guaranteed to
-      // fit or be reachable at the new dimensions. Rebuild it fresh at the
-      // new size rather than leaving the player stranded off-screen.
-      const wasPaused=paused;
-      cancelAnimationFrame(rafId);
-      buildLevel();
-      if(wasPaused){
-        pauseScreen.classList.remove('hidden');
-        touchUI.style.visibility='hidden';
-      }else{
-        touchUI.style.visibility='visible';
-        resetClock();rafId=requestAnimationFrame(step);
-      }
-    }else{
-      buildLevel();
-      render(performance.now());
-    }
-    // rotation can leave the audio graph in a suspended/glitchy state on
-    // some mobile browsers — nudge it back to running
-    Snd.resume();
-  },260);
+    if(!running&&!countPending&&overlay.classList.contains('hidden'))return;
+    if(!running&&!countPending&&!overlay.classList.contains('cleared'))buildLevel();
+    render(simTime||performance.now());
+  },85);
 }
 window.addEventListener('resize',handleViewportChange);
 window.addEventListener('orientationchange',handleViewportChange);
-if(window.visualViewport){
-  window.visualViewport.addEventListener('resize',handleViewportChange);
-}
+window.visualViewport?.addEventListener('resize',handleViewportChange);
+
 
 const GRAVITY=0.62,JUMP_V=-13.2,MOVE_ACCEL=0.9,MAX_VX=4.4,FRICTION=0.82;
 const SAFE_REACH=118,SAFE_RISE=68,PLATFORM_COUNT=8;
@@ -329,14 +294,16 @@ let entering=false, enterT=0;
 const ENTER_FRAMES=26;
 
 window.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||countPending||!document.getElementById('helpScreen').classList.contains('hidden'))return;
   const k=e.key.toLowerCase();
+  if(!running&&[' ','enter'].includes(k)&&!e.target.closest?.('button,a')){e.preventDefault();startBtn.click();return}
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
   if((k===' '||k==='w'||k==='arrowup')&&!e.repeat) requestJump();
   keys[k]=true;
   if(k==='p')togglePause();
   if(k==='f')toggleFullscreen();
   if(k==='m'){Snd.init();doMute();}
-  if(k==='escape'&&paused)togglePause();
+  if(k==='escape'&&running)togglePause();
 });
 window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 
@@ -344,18 +311,18 @@ window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 // press event (keydown without OS auto-repeat, or touchstart/mousedown),
 // so holding the button down no longer causes continuous bunny-hopping —
 // it just arms one buffered jump that gets consumed on the next landing.
-function requestJump(){ player.jumpBuf=8; }
+function requestJump(){ if(running&&!paused)player.jumpBuf=8; }
 
 function bindTouch(el,prop){
-  const on=e=>{
-    e.preventDefault();touch[prop]=true;el.classList.add('held');Snd.resume();
-    if(prop==='jump') requestJump();
-  };
-  const off=e=>{e.preventDefault();touch[prop]=false;el.classList.remove('held');};
-  el.addEventListener('touchstart',on,{passive:false});
-  el.addEventListener('touchend',off,{passive:false});
-  el.addEventListener('touchcancel',off,{passive:false});
-  el.addEventListener('mousedown',on);el.addEventListener('mouseup',off);el.addEventListener('mouseleave',off);
+  el.addEventListener('pointerdown',e=>{
+    if(!running||paused||e.button!==0)return;
+    e.preventDefault();el.setPointerCapture?.(e.pointerId);
+    touch[prop]=true;el.classList.add('held');
+    if(prop==='jump')requestJump();
+  });
+  const release=()=>{touch[prop]=false;el.classList.remove('held')};
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,release);
+  el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 bindTouch(document.getElementById('btnLeft'),'left');
 bindTouch(document.getElementById('btnRight'),'right');
@@ -423,7 +390,7 @@ let _momoAuraGrad=null,_momoAuraKey='',_momoBodyGrad=null,_momoBodyKey='';
 function loadBackground(){
   if(!window.BG_IMAGE) return;
   bgImg=new Image();
-  bgImg.onload=()=>{ bgReady=true; bgFailed=false; buildGlassLayer(); };
+  bgImg.onload=()=>{ bgReady=true; bgFailed=false; buildGlassLayer();if(!running||paused)render(simTime||performance.now()); };
   bgImg.onerror=()=>{
     bgReady=false; bgFailed=true;
     console.warn('[DRIFT HOP] Background image failed to load: '+window.BG_IMAGE+
@@ -456,7 +423,7 @@ function buildGlassLayer(){
   const w=Math.max(1,Math.round(bgImg.width*scaleFit));
   const c=document.createElement('canvas'); c.width=w; c.height=h;
   const g=c.getContext('2d');
-  const blur=(window.GLASS_BLUR===undefined)?1.2:window.GLASS_BLUR;
+  const blur=(window.GLASS_BLUR===undefined)?.45:Math.min(.65,window.GLASS_BLUR);
   // ctx.filter is unsupported on older iOS Safari and buggy on some Android
   // WebViews; feature-detect properly instead of trusting `'filter' in g`,
   // which is true even where assignment silently does nothing.
@@ -716,6 +683,17 @@ function drawSilhouettePlatform(p,t,radius){
     : st.rim;
   ctx.lineWidth=Math.max(1.2,1.6*scale);
   roundRect(p.x,p.y,p.w,p.h,r); ctx.stroke();
+  if(!p.glitching){
+    ctx.save();
+    const active=player?.groundPlat===p;
+    ctx.fillStyle=active?'#98ffdd':st.glow||st.rim;
+    roundRect(p.x+r*.55,p.y+1,Math.max(2,p.w-r*1.1),Math.min(4,p.h*.3),2);ctx.fill();
+    ctx.globalAlpha=.8;ctx.fillStyle='#fff9dc';
+    for(const x of [p.x+9,p.x+p.w-9]){
+      ctx.beginPath();ctx.arc(x,p.y+p.h*.61,1.45,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
   return true;
 }
 
@@ -938,7 +916,7 @@ function resetQuality(){ FX=2; _fxSlow=0; _fxFast=0; }
 function step(t){
   if(!running||paused)return;
 
-  if(!lastRAF){ lastRAF=t; simTime=t; }
+  if(!lastRAF){lastRAF=t;if(!simTime)simTime=t}
   let frameTime=t-lastRAF;
   lastRAF=t;
   if(frameTime>250) frameTime=FIXED_DT; // returned from background: don't catch up
@@ -1089,7 +1067,8 @@ function onWin(){
   Snd.win();Snd.stopMusic();
   saveCompletion(LEVEL_ID,deaths);
   pauseScreen.classList.add('hidden');
-  overlayTitle.textContent='YOU MADE IT!';
+  overlay.classList.add('cleared');setHud(false);
+  overlayTitle.textContent='You made it!';
   overlayText.innerHTML=winFlavorText(deaths);
   startBtn.textContent='↻ Play Again';
   const next=nextLevelId();
@@ -1098,9 +1077,6 @@ function onWin(){
   if(next){
     winRow.style.display='flex';
     nextBtn.onclick=()=>{
-      // Flag the hand-off so the next level knows it's a level->level jump
-      // and can re-take the landscape lock as soon as it has a gesture.
-      try{ sessionStorage.setItem('ragebait_landscape','1'); }catch(e){}
       window.location.href=LEVEL_FILES[next];
     };
   }else{
@@ -1112,16 +1088,17 @@ function onWin(){
 
 function togglePause(){
   if(!running)return;
-  Snd.click();paused=!paused;
+  if(!document.getElementById('helpScreen').classList.contains('hidden'))return;
+  clearMovement();Snd.click();paused=!paused;
   const btn=document.getElementById('btnPause');
   if(paused){
-    cancelAnimationFrame(rafId);Snd.stopMusic();
+    cancelAnimationFrame(rafId);Snd.stopMusic();requestAudioState(Snd.ctx,false);
     pauseScreen.classList.remove('hidden');
     btn.textContent='▶';btn.classList.add('active');
     touchUI.style.visibility='hidden';
   }else{
     pauseScreen.classList.add('hidden');
-    btn.textContent='⏸';btn.classList.remove('active');
+    Snd.resume();btn.textContent='Ⅱ';btn.classList.remove('active');
     touchUI.style.visibility='visible';
     Snd.startMusic();
     resetClock();rafId=requestAnimationFrame(step);
@@ -1134,89 +1111,31 @@ function retryFromPause(){
 }
 function goHome(){
   Snd.click();Snd.stopMusic();
-  try{ sessionStorage.removeItem('ragebait_landscape'); }catch(e){}
+  abandonCount();clearMovement();
   cancelAnimationFrame(rafId);running=false;paused=false;
   exitFullscreenAndUnlock(()=>{ window.location.href=HOME_URL; });
 }
 function doMute(){
   const m=Snd.toggleMute();
+  if(m){Snd.stopMusic();requestAudioState(Snd.ctx,false)}else if(running&&!paused){Snd.resume();Snd.startMusic()}
   const b=document.getElementById('btnMute');
   b.textContent=m?'🔇':'🔊';b.classList.toggle('active',m);
 }
-/* ---- Landscape lock ---------------------------------------------------
-   RAGEBAIT is landscape-only. An orientation lock belongs to a single
-   document, so the browser drops it the instant we navigate to the next
-   level — the new page has to take it again, and re-taking it needs a
-   user gesture. lockLandscape() therefore runs from Start (and from the
-   fullscreen button), both of which are real taps.
-
-   We only ever give the lock back in goHome(), so hopping level -> level
-   stays landscape the whole way through. */
-function lockLandscape(){
-  if(!isTouch) return;
-  try{
-    const el=document.documentElement;
-    // Most browsers refuse orientation.lock() outside fullscreen, so take
-    // fullscreen first when we aren't already in it.
-    const isFs=!!(document.fullscreenElement||document.webkitFullscreenElement);
-    const req=el.requestFullscreen||el.webkitRequestFullscreen;
-    if(!isFs&&req){
-      const p=req.call(el);
-      if(p&&p.then) p.then(doLock).catch(()=>{ enableFakeFullscreen(); doLock(); });
-      else doLock();
-    }else{
-      doLock();
-    }
-  }catch(e){}
-  function doLock(){
-    try{
-      if(screen.orientation&&screen.orientation.lock)
-        screen.orientation.lock('landscape').catch(()=>{});
-    }catch(e){}
-  }
-}
-function unlockOrientation(){
-  try{
-    if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock();
-  }catch(e){}
-}
+// Fullscreen is optional in both orientations.
 function exitFullscreenAndUnlock(cb){
-  const isFs=!!(document.fullscreenElement||document.webkitFullscreenElement);
-  unlockOrientation();
   disableFakeFullscreen();
-  if(isFs){
-    const ex=document.exitFullscreen||document.webkitExitFullscreen;
-    if(ex){
-      ex.call(document).catch(()=>{}).then(()=>{ if(cb)cb(); });
-      // exitFullscreen resolves quickly but isn't guaranteed on every browser,
-      // so also fire the callback on a short timer as a fallback
-      if(cb) setTimeout(cb,180);
-      return;
-    }
-  }
-  if(cb) cb();
+  const exit=document.exitFullscreen||document.webkitExitFullscreen;
+  if(!(document.fullscreenElement||document.webkitFullscreenElement)||!exit){cb?.();return}
+  let done=false;
+  const finish=()=>{if(!done){done=true;cb?.()}};
+  try{Promise.resolve(exit.call(document)).then(finish,finish);setTimeout(finish,220)}catch{finish()}
 }
 function toggleFullscreen(){
-  const el=document.documentElement;
-  const isFs=!!(document.fullscreenElement||document.webkitFullscreenElement);
-  const req=el.requestFullscreen||el.webkitRequestFullscreen;
-  if(!isFs){
-    if(req){
-      req.call(el).catch(()=>{ enableFakeFullscreen(); });
-    }else{
-      // Fullscreen API unavailable entirely (notably iOS Safari) — fall
-      // back to a CSS-only fixed-position "fill the viewport" mode so the
-      // game still fits the screen instead of being clipped by browser chrome.
-      enableFakeFullscreen();
-    }
-    if(isTouch&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
-  }else{
-    const ex=document.exitFullscreen||document.webkitExitFullscreen;
-    if(ex)ex.call(document).catch(()=>{});
-    disableFakeFullscreen();
-    // deliberately NOT unlocking: leaving fullscreen shouldn't drop the
-    // player back into portrait mid-run. Only goHome() releases the lock.
-  }
+  if(document.body.classList.contains('fake-fs')){disableFakeFullscreen();return}
+  if(document.fullscreenElement||document.webkitFullscreenElement){exitFullscreenAndUnlock();return}
+  const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){enableFakeFullscreen();return}
+  try{Promise.resolve(req.call(el)).catch(enableFakeFullscreen)}catch{enableFakeFullscreen()}
 }
 function enableFakeFullscreen(){
   document.body.classList.add('fake-fs');
@@ -1233,21 +1152,24 @@ function disableFakeFullscreen(){
   document.addEventListener(ev,()=>{
     const isFs=!!(document.fullscreenElement||document.webkitFullscreenElement);
     document.getElementById('btnFs').classList.toggle('active',isFs);
-    // An OS/back-gesture exit from fullscreen used to unlock orientation
-    // here, which flipped the player back to portrait mid-level. The lock
-    // now survives it — goHome() is the only place it's released.
-    if(!isFs) disableFakeFullscreen();
-    setTimeout(resize,120);
+    if(!isFs)disableFakeFullscreen();
+    handleViewportChange();
   });
 });
-window.addEventListener('pagehide',unlockOrientation);
-window.addEventListener('beforeunload',unlockOrientation);
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&running&&!paused)togglePause();
-  if(!document.hidden)Snd.resume();
+function pauseOnLeave(){
+  clearMovement();abandonCount();
+  if(running&&!paused)togglePause();
+  Snd.stopMusic();
+  requestAudioState(Snd.ctx,false);
+}
+window.addEventListener('blur',pauseOnLeave);
+window.addEventListener('pagehide',e=>{
+  pauseOnLeave();clearTimeout(resizeSettleTimer);cancelAnimationFrame(rafId);
+  if(!e.persisted&&Snd.ctx){Snd.ctx.close().catch(()=>{});Snd.ctx=null}
 });
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnLeave()});
+window.addEventListener('pageshow',e=>{if(e.persisted)handleViewportChange()});
 
-/* ═══════════ DRAWING ═══════════ */
 function roundRect(x,y,w,h,r){
   ctx.beginPath();ctx.moveTo(x+r,y);
   ctx.arcTo(x+w,y,x+w,y+h,r);
@@ -1413,73 +1335,82 @@ function popCountdown(el){
   el.style.animation='';
 }
 
+function clearMovement(){
+  for(const k in keys)keys[k]=false;
+  for(const k in touch)touch[k]=false;
+  document.querySelectorAll('.tbtn.held').forEach(b=>b.classList.remove('held'));
+  if(player)player.jumpBuf=0;
+}
+let countTimer=0;
+function abandonCount(){
+  if(!countPending)return;
+  clearTimeout(countTimer);countPending=false;
+  document.getElementById('countdownOverlay').classList.remove('show');
+  overlay.classList.remove('hidden');
+  setHud(false);
+}
+function setHud(playing){
+  document.getElementById('btnPause').disabled=!playing;
+  document.getElementById('btnHelp').disabled=countPending;
+}
 function startRun(){
-  // Everything here must run synchronously off the click/tap itself (audio
-  // unlock + orientation lock both require a real user gesture) — but
-  // nothing HEAVY happens yet. buildLevel() is deliberately deferred to
-  // beginCountdown(), after the "3" has actually painted.
-  Snd.init();Snd.resume();Snd.click();
-  lockLandscape();   // real user gesture — re-takes the lock this document lost on navigation
+  if(countPending||running||document.hidden)return;
+  Snd.init();Snd.resume();Snd.click();clearMovement();simTime=0;
   entering=false;enterT=0;
-  overlay.classList.add('hidden');pauseScreen.classList.add('hidden');
+  overlay.classList.remove('cleared');overlay.classList.add('hidden');
+  pauseScreen.classList.add('hidden');
   document.getElementById('winRow').style.display='none';
-  touchUI.style.visibility='hidden';  // no controls while the countdown runs
-  running=false;paused=false;
-  cancelAnimationFrame(rafId);
-  beginCountdown();
-}
-
-function beginCountdown(){
-  const el=document.getElementById('countdownOverlay');
-  const num=document.getElementById('countdownNum');
-  el.classList.add('show');
-  num.textContent='3';
-  popCountdown(num);
-
-  // One tick so the browser actually paints "3" before the main thread
-  // gets blocked by buildLevel()'s synchronous work — this is the part
-  // that hides the setup cost instead of freezing on a static screen.
-  setTimeout(()=>{
-    resize();buildLevel();
-    deathCountEl.textContent=deaths;
+  touchUI.style.visibility='hidden';
+  paused=false;cancelAnimationFrame(rafId);
+  resize();countPending=true;setHud(false);
+  const el=document.getElementById('countdownOverlay'),num=document.getElementById('countdownNum');
+  el.classList.add('show');num.textContent='Ready';popCountdown(num);
+  countTimer=setTimeout(()=>{
+    if(!countPending)return;
+    buildLevel();deathCountEl.textContent=deaths;
     overlayTitle.textContent=LEVEL_TITLE;
-    const b=document.getElementById('btnPause');b.textContent='⏸';b.classList.remove('active');
-
-    // Warm-render one frame now, while it's still hidden behind the
-    // countdown overlay. render() lazily (re)builds anything sized off the
-    // canvas — sky/nebula/vignette/portal/Momo gradients, and for
-    // image-backed levels the blurred background "glass" layer, which is
-    // an offscreen canvas draw + CSS blur filter and by far the priciest
-    // single op in the renderer. Without this, whichever frame happens to
-    // trigger that work for real does it live — almost always frame 1,
-    // right as "GO!" appears, which is exactly the stutter this avoids.
-    // Also gets the actual level's platform-drawing code JIT-warm before
-    // it has to run at 60fps for real. Purely a render — reads state,
-    // doesn't advance physics or gameplay in any way.
+    const b=document.getElementById('btnPause');b.textContent='Ⅱ';b.classList.remove('active');
     render(performance.now());
-
-
-    // Level is fully built and verified-solvable by this point — now count
-    // down for real. 2 → 1 → GO, then hand off to the actual game loop.
-    let n=2;
-    const step2=()=>{
-      if(n>0){
-        num.textContent=String(n); popCountdown(num); Snd.click();
-        n--; setTimeout(step2,650);
-      }else{
-        num.textContent='GO!'; popCountdown(num); Snd.hop();
-        setTimeout(()=>{
-          el.classList.remove('show');
-          touchUI.style.visibility='visible';
-          running=true;paused=false;
-          Snd.startMusic();
-          resetQuality();resetClock();rafId=requestAnimationFrame(step);
-        },420);
-      }
-    };
-    step2();
-  },30);
+    countTimer=setTimeout(()=>{
+      if(!countPending)return;
+      num.textContent='Hop!';popCountdown(num);
+      countTimer=setTimeout(()=>{
+        if(!countPending||document.hidden){abandonCount();return}
+        el.classList.remove('show');touchUI.style.visibility='visible';
+        running=true;paused=false;countPending=false;setHud(true);
+        Snd.startMusic();resetQuality();resetClock();rafId=requestAnimationFrame(step);
+      },260);
+    },400);
+  },25);
 }
+function paintMascot(){
+  const art=document.createElement('canvas');
+  art.width=art.height=512;art.setAttribute('aria-hidden','true');art.className='mascot';
+  const a=art.getContext('2d');
+  a.translate(256,256);
+  for(let i=0;i<11;i++){
+    const ang=i*2.4,k=i%3===0?13:7;
+    a.save();a.translate(Math.cos(ang)*(174+i%2*26),Math.sin(ang)*(173+i%3*16));a.rotate(.22);
+    a.fillStyle=i%2?'#a5fff2':'#ffeca5';a.beginPath();
+    a.moveTo(0,-k*1.6);a.lineTo(3,-3);a.lineTo(k,0);a.lineTo(3,3);a.lineTo(0,k*1.6);a.lineTo(-3,3);a.lineTo(-k,0);a.lineTo(-3,-3);a.closePath();a.fill();
+    a.restore();
+  }
+  a.scale(9,9);_momoAuraKey=_momoBodyKey='';
+  drawMomo(-15,-14,30,30,-1,.02,.04,false,300,{earAngle:.09,bodyTilt:-.13,tailAngle:-.19},a);
+  _momoAuraKey=_momoBodyKey='';
+  overlay.prepend(art);
+}
+function bootGame(){
+  const c=document.createElement('div');c.id='countdownOverlay';
+  c.innerHTML='<div id="countdownNum">Ready</div>';holder.appendChild(c);
+  const v=document.createElement('div');v.id='vignetteOverlay';holder.appendChild(v);
+  if(window.BG_IMAGE)v.classList.add('show');
+  resize();loadBackground();buildSky();buildAmbient();buildLevel();
+  paintMascot();setHud(false);
+  touchUI.style.visibility='hidden';
+  updateMomoAnim(performance.now());render(performance.now());
+}
+
 
 startBtn.addEventListener('click',()=>{deaths=0;startRun();});
 document.getElementById('resumeBtn').addEventListener('click',togglePause);
@@ -1490,71 +1421,3 @@ document.getElementById('btnHome').addEventListener('click',goHome);
 document.getElementById('btnPause').addEventListener('click',togglePause);
 document.getElementById('btnFs').addEventListener('click',toggleFullscreen);
 document.getElementById('btnMute').addEventListener('click',()=>{Snd.init();doMute();});
-
-// Called by the level's own inline script, once buildLevel/updatePlatforms/
-// drawPlatform (and any scenery hooks) are defined.
-/* Orientation lock is a request, not a guarantee — iOS Safari ignores it
-   outright, and Android honours it only inside fullscreen. So we also gate
-   the game behind a rotate prompt: if the device is physically portrait,
-   the level is covered until it's turned. Belt and braces. */
-function updateOrientationGate(){
-  if(!isTouch) return;
-  const gate=document.getElementById('rotateGate');
-  if(!gate) return;
-  const portrait = window.innerHeight > window.innerWidth;
-  gate.classList.toggle('hidden', !portrait);
-  if(portrait && running && !paused) togglePause();
-}
-window.addEventListener('resize',updateOrientationGate);
-window.addEventListener('orientationchange',()=>setTimeout(updateOrientationGate,120));
-
-function bootGame(){
-  // Build the rotate prompt once, so no level file has to carry the markup.
-  if(isTouch && !document.getElementById('rotateGate')){
-    const g=document.createElement('div');
-    g.id='rotateGate'; g.className='hidden';
-    g.innerHTML='<div class="rot-icon">\u21BB</div>'+
-      '<h2>ROTATE YOUR DEVICE</h2>'+
-      '<p>RAGEBAIT is built for landscape. Turn your phone sideways to play.</p>';
-    document.body.appendChild(g);
-  }
-  // Countdown overlay, injected once so no level file has to carry the
-  // markup. It sits over the live (idle-rendered) scene, semi-transparent,
-  // so the player sees the world behind it rather than a blank screen —
-  // and critically, the "3" is what's on screen while buildLevel() (which
-  // can be the expensive part, especially on the pendulum/orbit levels)
-  // actually runs, instead of the player just staring at a frozen Start
-  // button for that same stretch of time.
-  if(!document.getElementById('countdownOverlay')){
-    const c=document.createElement('div');
-    c.id='countdownOverlay';
-    c.innerHTML='<div id="countdownNum">3</div>';
-    holder.appendChild(c);
-  }
-  // Vignette: was a full-canvas radial-gradient fillRect every single
-  // frame (drawBackgroundImage, below) on every image-backed level. It's
-  // static screen-space darkening that never actually changes shape, so
-  // it's moved here — a plain CSS element the compositor paints once and
-  // then composites for free, instead of paying for it every frame.
-  if(!document.getElementById('vignetteOverlay')){
-    const v=document.createElement('div');
-    v.id='vignetteOverlay';
-    holder.appendChild(v);
-  }
-  if(window.BG_IMAGE) document.getElementById('vignetteOverlay').classList.add('show');
-  resize();loadBackground();buildSky();buildAmbient();buildLevel();
-  updateOrientationGate();
-  // Arriving from a "Next Level" tap: the lock was dropped by navigation,
-  // so grab it back on the very first touch this page receives.
-  try{
-    if(sessionStorage.getItem('ragebait_landscape')==='1'){
-      const relock=()=>{ lockLandscape(); window.removeEventListener('pointerdown',relock); };
-      window.addEventListener('pointerdown',relock,{once:true});
-    }
-  }catch(e){}
-  touchUI.style.visibility='hidden';
-  (function idle(){
-    if(!running||paused){ updateMomoAnim(performance.now()); render(performance.now()); }
-    requestAnimationFrame(idle);
-  })();
-}

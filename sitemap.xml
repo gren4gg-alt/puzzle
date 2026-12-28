@@ -1,33 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://broshere.com/</loc><lastmod>2026-12-23</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://broshere.com/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://broshere.com/about.html</loc></url>
   <url><loc>https://broshere.com/contact.html</loc></url>
-  <url><loc>https://broshere.com/privacy.html</loc></url>
+  <url><loc>https://broshere.com/privacy.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://broshere.com/terms.html</loc></url>
   <url><loc>https://broshere.com/puzzle-exchange.html</loc></url>
   <url><loc>https://broshere.com/media-compressor.html</loc></url>
   <url><loc>https://broshere.com/exam-photo-resizer.html</loc></url>
-  <url><loc>https://broshere.com/games/gameindex.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://broshere.com/games/tower-stacking-game.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://broshere.com/games/water-sort-puzzle.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://broshere.com/games/ball_runner.html</loc></url>
-  <url><loc>https://broshere.com/games/word_fall_game.html</loc></url>
-  <url><loc>https://broshere.com/games/DesertRunner/</loc></url>
-  <url><loc>https://broshere.com/games/ragebait/ragebaitgameindex.html</loc></url>
-  <url><loc>https://broshere.com/guides/word-fall.html</loc></url>
-  <url><loc>https://broshere.com/guides/ball-runner.html</loc></url>
-  <url><loc>https://broshere.com/guides/dune-runner.html</loc></url>
-  <url><loc>https://broshere.com/guides/drift-hop.html</loc></url>
+  <url><loc>https://broshere.com/games/gameindex.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://broshere.com/games/mango-bay-kitchen.html</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://broshere.com/assets/mango-bay-kitchen.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/escape-room-the-last-hour.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/escape-room-the-last-hour.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/stormglass-house-escape.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/stormglass-house-escape.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/last-orbit-space-station-escape.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/last-orbit-space-station-escape.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/reef-crown-3d.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/reef-crown-3d.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/coast-shift.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/coast-shift.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/powder-break.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/powder-break.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/cloud-putt.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/cloud-putt.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/moonhook.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/moonhook.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/copper-grove.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/copper-grove.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/bento-band.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/bento-band.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/switchyard.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/switchyard.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/prism-post.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/prism-post.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/reef-rally.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/reef-rally.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/honey-circuit.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/honey-circuit.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/ice-freight.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/ice-freight.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/rune-vault.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/rune-vault.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/tower-stacking-game.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/skyline-lift.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/water-sort-puzzle.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/reef-sort.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/ball_runner.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/ball-runner.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/word_fall_game.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/word-fall.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/DesertRunner/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/dune-runner.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/games/ragebait/ragebaitgameindex.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/drift-hop.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/guides/word-fall.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://broshere.com/guides/ball-runner.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://broshere.com/guides/dune-runner.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://broshere.com/guides/drift-hop.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://broshere.com/guides/share-photo-puzzle.html</loc></url>
   <url><loc>https://broshere.com/guides/puzzle-difficulty.html</loc></url>
   <url><loc>https://broshere.com/guides/photo-dimensions.html</loc></url>
   <url><loc>https://broshere.com/guides/compression-quality.html</loc></url>
-  <url><loc>https://broshere.com/guides/index.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://broshere.com/games/cozy-fit-game/index.html</loc></url>
-  <url><loc>https://broshere.com/guides/cozy-fit.html</loc></url>
+  <url><loc>https://broshere.com/guides/index.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://broshere.com/games/cozy-fit-game/index.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/cozy-fit.jpg</image:loc></image:image></url>
+  <url><loc>https://broshere.com/guides/cozy-fit.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://broshere.com/model-workbench.html</loc></url>
   <url><loc>https://broshere.com/guides/model-workbench.html</loc></url>
+  <url><loc>https://broshere.com/privacy/beforethebell.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://broshere.com/privacy/desertrunner.html</loc></url>
   <url><loc>https://broshere.com/privacy/thehouse.html</loc></url>
   <url><loc>https://broshere.com/privacy/blackwater-privacy.html</loc></url>
@@ -35,5 +53,6 @@
   <url><loc>https://broshere.com/privacy/zoula.html</loc></url>
   <url><loc>https://broshere.com/privacy/double-trouble.html</loc></url>
   <url><loc>https://broshere.com/privacy/tilttrail.html</loc></url>
-  <url><loc>https://broshere.com/game-terms.html</loc></url>
+  <url><loc>https://broshere.com/game-terms.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://broshere.com/games/glowpond-one-line-puzzle.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/glowpond.jpg</image:loc></image:image></url>
 </urlset>

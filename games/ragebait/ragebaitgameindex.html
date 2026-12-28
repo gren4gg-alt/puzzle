@@ -3,223 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Choose a level and play Drift Hop, a free browser arcade game from Broshere.">
+<meta name="description" content="Guide Momo to the portal across eight platforming levels. Time your jumps on swinging islands, bouncing pads and orbiting platforms.">
 <link rel="canonical" href="https://broshere.com/games/ragebait/ragebaitgameindex.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Broshere">
+<meta property="og:title" content="Drift Hop · Moving Platform Jumping Game">
+<meta property="og:description" content="Guide Momo to the portal across eight platforming levels. Time your jumps on swinging islands, bouncing pads and orbiting platforms.">
+<meta property="og:url" content="https://broshere.com/games/ragebait/ragebaitgameindex.html">
+<meta property="og:image" content="https://broshere.com/assets/drift-hop.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Momo floats above moving platforms in a starry purple valley.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Drift Hop",
+  "url": "https://broshere.com/games/ragebait/ragebaitgameindex.html",
+  "image": "https://broshere.com/assets/drift-hop.jpg",
+  "description": "Guide Momo to the portal across eight platforming levels. Time your jumps on swinging islands, bouncing pads and orbiting platforms.",
+  "genre": "Platformer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "applicationCategory": "GameApplication",
+  "gamePlatform": "Web browser",
+  "playMode": "https://schema.org/SinglePlayer",
+  "author": {
+    "@type": "Organization",
+    "name": "Broshere",
+    "url": "https://broshere.com/"
+  }
+}
+</script>
+
 <meta name="theme-color" content="#1b1035">
-<title>Drift Hop / Ragebait — Eight Platform Levels | Broshere</title>
+<title>Drift Hop · Moving Platform Jumping Game | Broshere</title>
 <meta name="google-adsense-account" content="ca-pub-6356453773418907">
 <style>
-  :root{
-    --deep:#1b1035; --deep2:#2d1b4e;
-    --lilac:#b98bff; --mint:#6ee7c8; --coral:#ff9e7d;
-    --gold:#ffd166; --cream:#fff3c4; --soft:#9a86c4;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{
-    margin:0;padding:0;min-height:100%;background:var(--deep);
-    font-family:'Trebuchet MS','Segoe UI',ui-rounded,system-ui,sans-serif;
-    color:#f3ecff;overscroll-behavior:none;
-  }
-  .back-button{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-bottom:20px;
-  padding:9px 14px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,.15);
-  background:rgba(255,255,255,.07);
-  color:var(--soft);
-  font-family:inherit;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:.5px;
-  cursor:pointer;
-  transition:transform .15s, background .15s, color .15s;
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#150e29;color:#fff9ee;font-family:"Segoe UI",system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse 70% 45% at 50% 15%,#382159,transparent),#140f26}
+#wrap{width:min(100% - 36px,1020px);margin:clamp(16px,3.5vw,44px) auto 30px}
+#wrap a{color:#ffdc98;text-underline-offset:4px}
+#wrap :focus-visible{outline:3px solid #ffe286;outline-offset:5px}
+header{background:#22143b;overflow:hidden;border-radius:30px;isolation:isolate;position:relative;padding:clamp(26px,4.2vw,50px);border:1px solid #583d72;box-shadow:0 15px 40px #10082466}
+header:after{content:"";position:absolute;inset:0 0 0 auto;width:62%;background:url("../../assets/drift-hop.jpg") right 51% / 164% auto no-repeat;mask-image:linear-gradient(to right,transparent 0%,#000 32%);z-index:-1}
+.eyebrow{font-weight:720;text-transform:uppercase;font-size:11px;letter-spacing:.16em;color:#ffc4e2}
+.eyebrow span{color:#ffe094;margin-right:.25em}
+header h1{font-size:clamp(46px,7vw,82px);line-height:1;margin:7px 0 13px;letter-spacing:-.045em;font-weight:950;color:#ffe498;text-shadow:0 4px #a54a82}
+header p{font-size:16px;line-height:1.46;max-width:min(364px,50%);margin:0 0 23px;color:#eeebff}
+#wrap .play{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:48px;border-radius:15px;padding:12px 22px;background:linear-gradient(#ffe996,#ffc469);box-shadow:0 4px #b65d70,0 8px 14px #140b28aa;text-decoration:none;font-size:17px;font-weight:800;color:#39213d;transition:transform .16s ease}
+.play svg{width:16px;height:16px}
+.play:hover,.card.playable:hover{transform:translateY(-2px)}
+#stats{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:30px 2px 18px}
+#stats h2{font-size:21px;line-height:1.2;margin:0 auto 0 0}
+#stats .pill{font-size:14px;color:#d0bedf}
+#stats b{color:#fff0c5}
+#levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#wrap .card{min-width:0;display:grid;grid-template-columns:52px 1fr 26px;align-items:center;gap:16px;padding:20px;color:inherit;text-decoration:none;border-radius:22px;background:linear-gradient(114deg,#2b2043,#211931);border:1px solid #453254}
+#wrap .card.playable{background:linear-gradient(110deg,#3b2857,#291c49);border-color:#795791;transition:transform .16s,border-color .16s}
+#wrap .card.next,#wrap .card.playable:hover{border-color:#ffc979}
+.thumb{border-radius:20px 20px 18px 18px;font-size:22px;font-weight:900;letter-spacing:-.04em;color:#201733;display:grid;place-items:center;height:52px;box-shadow:inset 0 2px #ffffff66,0 4px 8px #100e2766}
+.locked .thumb{filter:saturate(.68)}
+.name{font-size:19px;line-height:1.2;margin:0;color:#fff4d8;letter-spacing:-.02em;font-weight:780}
+.desc{font-size:14.5px;line-height:1.45;color:#e6dbf4;margin:6px 0 9px}
+.meta{font-size:12.5px;font-weight:680;color:#c2b0d7;display:flex;gap:8px;flex-wrap:wrap}
+.tag.done{color:#8de8c5}
+.tag.go{color:#ffcf83}
+.side svg{width:21px;color:#b49aca;display:block}
+.playable .side svg{color:#ffdf8e}
+#resetRow{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#c2b3dc;margin:18px 0 28px;font-size:14px}
+#resetBtn{font:inherit;font-weight:650;color:#ffbacb;background:transparent;border:1px solid #68445a;padding:9px 14px;border-radius:15px;min-height:44px;cursor:pointer}
+#resetBtn:hover{background:#3a253f}
+.game-info{border-top:1px solid #49305b;padding:20px 0;line-height:1.55;font-size:16px;color:#e3d9ed}
+.game-info h2{font-size:24px;letter-spacing:-.025em;color:#fff0ca;margin:0}
+.game-info p{margin:10px 0;max-width:80ch}
+@media(max-width:850px){
+ #wrap .card{grid-template-columns:42px 1fr 18px;gap:12px;padding:15px}
+ .side svg{width:18px}.thumb{height:42px;font-size:18px;border-radius:16px}
+ .desc{font-size:14px}#levels{gap:10px}
+ header:after{width:63%}
 }
-
-.back-button:hover{
-  background:rgba(255,255,255,.13);
-  color:var(--cream);
-  transform:translateX(-2px);
+@media(max-width:680px){
+ #wrap{width:calc(100% - 24px);margin-top:14px}
+ #stats{gap:9px;margin:23px 2px 14px}
+ #stats h2{font-size:19px;width:100%}
+ #stats .pill{font-size:13px}
+ #stats .pill+.pill{margin-left:auto}
+ header{padding:24px 20px 22px;border-radius:22px}
+ header:after{width:62%;height:min(230px,57vw);background-size:179% auto;background-position:right 34%;mask-image:linear-gradient(to right,transparent 0%,#000 26%),linear-gradient(to top,transparent 0%,#000 25%);mask-composite:intersect}
+ .eyebrow{font-size:10px;letter-spacing:.1em}
+ header h1{font-size:clamp(41px,9vw,57px);max-width:50%;margin:12px 0}
+ header p{font-size:14px;max-width:54%;margin-bottom:13px;line-height:1.4}
+ #wrap .play{padding:10px 18px;font-size:16px}
+ #levels{grid-template-columns:1fr}
+ .game-info{font-size:15px}
+ #resetRow{font-size:13px}#resetBtn{padding:8px 10px;flex-shrink:0}
 }
-
-.back-button:active{
-  transform:scale(.98);
-}
-  body{
-    background:
-      radial-gradient(ellipse at 20% -10%, rgba(185,139,255,.25), transparent 55%),
-      radial-gradient(ellipse at 90% 10%, rgba(110,231,200,.15), transparent 50%),
-      linear-gradient(180deg,#150c2b 0%,#2d1b4e 45%,#3d2360 100%);
-    min-height:100dvh;
-  }
-  #wrap{
-    max-width:760px;margin:0 auto;padding:28px 18px 60px;
-    padding-top:calc(28px + env(safe-area-inset-top));
-  }
-  header{text-align:center;margin-bottom:8px;}
-  h1{
-    font-size:clamp(30px,8vw,46px);margin:0;letter-spacing:5px;font-weight:900;
-    background:linear-gradient(90deg,var(--mint),var(--gold),var(--coral));
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 3px 14px rgba(185,139,255,.4));
-  }
-  header p{color:var(--soft);font-size:13px;letter-spacing:1px;margin:6px 0 0;}
-
-  #stats{
-    display:flex;justify-content:center;gap:10px;margin:18px 0 26px;flex-wrap:wrap;
-  }
-  .pill{
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
-    padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:1px;color:var(--soft);
-  }
-  .pill b{color:var(--cream);}
-
-  #levels{display:flex;flex-direction:column;gap:16px;}
-
-  .card{
-    position:relative;display:flex;align-items:center;gap:16px;
-    background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:20px;padding:16px 18px;
-    text-decoration:none;color:inherit;
-    transition:transform .15s, box-shadow .15s, border-color .15s;
-    overflow:hidden;
-  }
-  .card.playable{cursor:pointer;}
-  .card.playable:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35);border-color:rgba(255,255,255,.25);}
-  .card.playable:active{transform:scale(.99);}
-  .card.locked{opacity:.5;filter:grayscale(.4);cursor:default;}
-
-  .thumb{
-    flex:0 0 64px;width:64px;height:64px;border-radius:16px;
-    display:flex;align-items:center;justify-content:center;font-size:28px;
-    box-shadow:inset 0 -6px 10px rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.3);
-  }
-  .info{flex:1;min-width:0;}
-  .info .name{font-weight:900;font-size:16px;letter-spacing:.5px;margin:0 0 3px;}
-  .info .desc{font-size:12px;color:var(--soft);margin:0;line-height:1.4;}
-  .meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
-  .tag{font-size:10.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--soft);letter-spacing:.5px;}
-  .tag.best{color:var(--gold);background:rgba(255,209,102,.12);}
-  .tag.done{color:var(--mint);background:rgba(110,231,200,.14);}
-
-  .side{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;}
-  .lvnum{
-    font-size:11px;font-weight:900;letter-spacing:1px;color:var(--soft);
-    background:rgba(0,0,0,.25);padding:3px 9px;border-radius:999px;
-  }
-  .arrow{font-size:20px;color:var(--cream);opacity:.8;}
-  .lock{font-size:22px;}
-
-  .shine{
-    position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(120deg, transparent 40%, rgba(255,255,255,.05) 50%, transparent 60%);
-  }
-
-  #resetRow{text-align:center;margin-top:34px;}
-  #resetBtn{
-    font-family:inherit;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:var(--soft);
-    padding:10px 22px;border-radius:999px;cursor:pointer;font-size:11px;
-    transition:background .15s,color .15s;
-  }
-  #resetBtn:hover{background:rgba(255,46,62,.18);color:#ffb3b3;border-color:rgba(255,46,62,.4);}
-
-  .comingsoon{
-    position:absolute;top:10px;right:14px;font-size:9.5px;letter-spacing:1px;
-    color:var(--soft);background:rgba(0,0,0,.3);padding:3px 8px;border-radius:999px;
-  }
-  .game-info{
-    margin:30px 0 12px;
-    padding:20px;
-    border:1px solid rgba(255,255,255,.15);
-    border-radius:16px;
-    background:rgba(0,0,0,.16);
-  }
-  .game-info h2{margin:0 0 9px;font-size:17px;color:var(--cream);}
-  .game-info p{margin:0 0 12px;color:var(--soft);font-size:13px;line-height:1.55;}
-  .game-info p:last-child{margin-bottom:0;}
-  .game-info a{color:var(--mint);}
-  .site-links{text-align:center;margin:24px 0 6px;font-size:12px;}
-  .site-links a{color:var(--soft);text-decoration:none;}
-  .site-links a:hover{color:var(--cream);}
+@media(max-width:410px){header:after{background-position:calc(100% + 12px) 29%;width:68%;height:185px;background-size:187% auto}header h1{max-width:56%;font-size:clamp(30px,9.5vw,39px)}header p{max-width:52%}#wrap .play{width:100%}}
+@media(prefers-reduced-motion:reduce){#wrap .play,#wrap .card.playable{transition:none;transform:none}}
 </style>
 <link rel="stylesheet" href="../../assets/editorial.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation"><a class="site-brand" href="../../index.html">Broshere</a><a href="../../index.html#tools">Tools</a><a href="../../games/gameindex.html">Games</a><a href="../../guides/index.html">Guides</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav>
-<div id="wrap">
-  <button class="back-button" onclick="goBack()">
-  ← Back
-</button>
+<main id="wrap">
   <header>
-    <h1>DRIFT HOP</h1>
-    <p>The Ragebait platform series · progress is saved on this device</p>
+    <div class="eyebrow"><span aria-hidden="true">✦</span> Sky islands</div>
+    <h1>Drift Hop</h1>
+    <p>Guide Momo across eight floating courses. Time your jumps to reach each portal.</p>
+    <a class="play" href="level-1.html"><span id="continueLabel">Play level 1</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4c0-1.6 1.6-2.5 3-1.8l13 8a2 2 0 010 3.6l-13 8c-1.4.7-3-.2-3-1.8z"/></svg></a>
   </header>
-
   <div id="stats">
-    <div class="pill">LEVELS CLEARED <b id="clearedCount">0</b>/<span id="totalCount">0</span></div>
-    <div class="pill">TOTAL FALLS <b id="totalFalls">0</b></div>
+    <h2>Choose a level</h2>
+    <div class="pill"><b id="clearedCount">0</b> of <span id="totalCount">8</span> cleared</div>
+    <div class="pill">Falls on best runs <b id="totalFalls">0</b></div>
   </div>
-
   <div id="levels"></div><noscript><p>Turn on JavaScript to play. Read the <a href="../../guides/drift-hop.html">level guide</a> for all eight routes.</p></noscript>
 
   <div id="resetRow">
-    <button id="resetBtn">Reset Progress</button>
+    <span>Progress saves in this browser.</span>
+    <button id="resetBtn">Reset progress</button>
   </div>
   <section class="game-info" aria-labelledby="drift-hop-info">
-    <h2 id="drift-hop-info">How Drift Hop works</h2><p><a href="../../guides/drift-hop.html">Read the complete guide: controls, timing drills, and tips for all eight levels</a>.</p>
+    <h2 id="drift-hop-info">How Drift Hop works</h2><p><a href="../../guides/drift-hop.html">See controls, timing drills, and tips for all eight levels</a>.</p>
     <p>Drift Hop is a timing-based platform game. Watch each island’s movement, wait for a safe landing path, and use careful hops to reach the portal. Levels introduce bounce pads, orbiting platforms, and longer swings as you progress.</p>
-    <p>Your cleared levels and best fall counts are stored locally in this browser. No account is required. Broshere may display advertising to keep the game free; learn more in the <a href="../../privacy.html">Privacy Policy</a>.</p>
+    <p>Your cleared levels and best fall counts are stored locally in this browser. No account is required. Broshere may display advertising to keep the game free. Learn more in the <a href="../../privacy.html">Privacy Policy</a>.</p>
   </section>
-  <nav class="site-links" aria-label="Site information"><a href="../../about.html">About</a> · <a href="../../contact.html">Contact</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a></nav>
-</div>
-
+</main>
 <script>
-/* Same schema used by every level page — keep this list, the emoji/color
-   theme, and the localStorage key in sync with the level files. */
+/* The levels share this progress key and course order. */
 const LEVELS=[
   {
     id:'level-1', file:'level-1.html', name:'Drift Hop',
-    desc:'Long-travel sky islands — plant, watch the swing, time your hop.',
-    emoji:'🐾', color:'linear-gradient(135deg,#6ee7c8,#2f9c85)',
+    desc:'Ride the first island to the end of its swing before you leap.',
+    color:'linear-gradient(135deg,#6ee7c8,#2f9c85)',
   },
   {
     id:'level-2', file:'level-2.html', name:'Bounce Pads',
-    desc:'Trampolines, not platforms — landing launches you. Chain the momentum.',
-    emoji:'🎯', color:'linear-gradient(135deg,#ffd166,#d9622b)',
+    desc:'Each pad launches you back into the air. Aim for the next bounce.',
+    color:'linear-gradient(135deg,#ffd166,#d9622b)',
   },
   {
     id:'level-3', file:'level-3.html', name:'Orbit Run',
-    desc:'Platforms sweep full circles — catch the one reachable point each loop.',
-    emoji:'🪐', color:'linear-gradient(135deg,#7fd4ff,#3d8bbd)',
+    desc:'Catch the circling platforms where their paths meet.',
+    color:'linear-gradient(135deg,#7fd4ff,#3d8bbd)',
   },
   {
     id:'level-4', file:'level-4.html', name:'Mountain Drift',
-    desc:'The swinging islands return over a windswept valley — longer swings, wider gaps.',
-    emoji:'🏔️', color:'linear-gradient(135deg,#a7d8ff,#e0956a)',
+    desc:'Cross the windy valley on islands that swing a little farther apart.',
+    color:'linear-gradient(135deg,#a7d8ff,#e0956a)',
   },
   {
     id:'level-5', file:'level-5.html', name:'Valley Pendulums',
-    desc:'Swinging arcs over the valley — they linger at the peaks, race through the bottom.',
-    emoji:'🌀', color:'linear-gradient(135deg,#bcdcff,#8fae4a)',
+    desc:'Jump near the top of each arc, when the island slows down.',
+    color:'linear-gradient(135deg,#bcdcff,#8fae4a)',
   },
   {
     id:'level-6', file:'level-6.html', name:'Mountain Orbit',
-    desc:'Ten orbiting platforms sweep the ridgeline — ride the loops, pick your moment.',
-    emoji:'🌬️', color:'linear-gradient(135deg,#bcdcff,#8fae4a)',
+    desc:'Ride ten loops above the ridge. Watch the landing spot ahead.',
+    color:'linear-gradient(135deg,#bcdcff,#8fae4a)',
   },
   {
     id:'level-7', file:'level-7.html', name:'Summit Drift',
-    desc:'Twelve islands, the longest swings yet, near the mountain’s peak.',
-    emoji:'⛰️', color:'linear-gradient(135deg,#e9c9a0,#8fae4a)',
+    desc:'Take on twelve long swings just below the summit.',
+    color:'linear-gradient(135deg,#e9c9a0,#8fae4a)',
   },
   {
     id:'level-8', file:'level-8.html', name:'Pendulum Peak',
-    desc:'Ten arcs at the summit — longest swings, tightest timing in the game.',
-    emoji:'🏆', color:'linear-gradient(135deg,#ffd166,#d9622b)',
+    desc:'Follow ten pendulums across the peak to the final portal.',
+    color:'linear-gradient(135deg,#ffd166,#d9622b)',
   },
 ];
 
@@ -236,13 +191,6 @@ function resetProgress(){
   try{ localStorage.removeItem(PROGRESS_KEY); }catch(e){}
   render();
 }
-function goBack(){
-  if(document.referrer){
-    history.back();
-  }else{
-    window.location.href = "../gameindex.html";
-  }
-}
 function render(){
   const progress=loadProgress();
   const list=document.getElementById('levels');
@@ -257,6 +205,10 @@ function render(){
   document.getElementById('totalCount').textContent=LEVELS.length;
   document.getElementById('totalFalls').textContent=totalFalls;
 
+  const next=LEVELS.findIndex((lv,i)=>i<progress.unlocked&&!progress.completed[lv.id]);
+  const current=Math.max(0,next);
+  document.querySelector('.play').href=LEVELS[current].file;
+  document.getElementById('continueLabel').textContent=cleared===LEVELS.length?'Replay level 1':(cleared?'Continue to level ':'Play level ')+(current+1);
   LEVELS.forEach((lv,i)=>{
     const idx=i+1;
     const isSoon=!!lv.soon;
@@ -268,24 +220,20 @@ function render(){
     el.className='card '+(unlocked?'playable':'locked');
     if(unlocked) el.href=lv.file;
 
-    let metaHtml='';
-    if(done) metaHtml+=`<span class="tag done">✓ cleared</span>`;
-    if(typeof best==='number') metaHtml+=`<span class="tag best">best: ${best} fall${best===1?'':'s'}</span>`;
-    if(!unlocked && !isSoon) metaHtml+=`<span class="tag">clear level ${idx-1} to unlock</span>`;
+    if(unlocked && i===next)el.classList.add('next');
+    let metaHtml=unlocked&&!done?'<span class="tag go">Play level '+idx+'</span>':'';
+    if(done) metaHtml+=`<span class="tag done">✓ Cleared</span>`;
+    if(typeof best==='number') metaHtml+=`<span class="tag best">Best · ${best} fall${best===1?'':'s'}</span>`;
+    if(!unlocked && !isSoon) metaHtml+=`<span class="tag">Clear level ${idx-1} to unlock</span>`;
 
     el.innerHTML=`
-      <div class="shine"></div>
-      <div class="thumb" style="background:${lv.color}">${isSoon?'🔒':lv.emoji}</div>
+      <div class="thumb" style="background:${lv.color}">${String(idx).padStart(2,"0")}</div>
       <div class="info">
         <p class="name">${lv.name}</p>
         <p class="desc">${isSoon ? 'More levels are on the way.' : lv.desc}</p>
         <div class="meta">${metaHtml}</div>
       </div>
-      <div class="side">
-        <div class="lvnum">LV ${idx}</div>
-        ${unlocked?'<div class="arrow">▶</div>':'<div class="lock">🔒</div>'}
-      </div>
-      ${isSoon?'<div class="comingsoon">SOON</div>':''}
+      <div class="side">${unlocked?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4c0-1.6 1.6-2.5 3-1.8l13 8a2 2 0 010 3.6l-13 8c-1.4.7-3-.2-3-1.8z"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3m-5 5v2"/></svg>'}</div>
     `;
     list.appendChild(el);
   });
@@ -295,6 +243,8 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
   if(confirm('Reset all level progress on this device? This cannot be undone.')) resetProgress();
 });
 
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+window.addEventListener('storage',e=>{if(e.key===PROGRESS_KEY||e.key===null)render()});
 render();
 </script>
 <footer class="site-footer"><nav aria-label="Site information"><a href="../../index.html">Home</a><a href="../../guides/index.html">Guides</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a></nav><p>Broshere · Independent browser tools and games</p></footer>

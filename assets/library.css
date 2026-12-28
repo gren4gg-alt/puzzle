@@ -1,0 +1,97 @@
+/* Shared by the home page and the game library. */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url("space-grotesk-latin.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("jetbrains-mono-latin.woff2") format("woff2")}
+body>header,body>main{max-width:1088px}
+body>header{padding:clamp(24px,4vw,52px) 24px 24px}
+body>header h1{letter-spacing:-.047em;font-weight:700;text-wrap:balance}
+body>header p{color:#514b40}
+body>header .eyebrow{font-size:11px;color:#735019;background:#efe4d1;letter-spacing:.08em}
+body>header .count-tag{font-size:12px;color:#5e574b}
+body>main .app-card{padding:18px 16px;box-shadow:0 3px 0 #836c4113;border-radius:10px}
+body>main .app-card::before{height:13px}
+body>main .app-card .card-name{line-height:1.2;font-size:19px;letter-spacing:-.032em}
+body>main .app-card .card-desc{font-size:15px;line-height:1.48;color:#514c42}
+body>main .app-card .card-cta{font-size:13px}
+body>main .app-card img{display:block}
+body>main .app-card:hover{box-shadow:0 5px 0 #a87e3e36,0 12px 24px #5d43151c}
+:where(.today-card,.btn-all-apps,.app-card,.tool-link,.find-box input,#resetFilters):focus-visible{outline:3px solid #774611;outline-offset:4px}
+#tools{scroll-margin-top:28px}
+.start{display:grid;align-items:center;grid-template-columns:1.1fr 1fr;gap:clamp(26px,5vw,64px)}
+.welcome h1{font-size:clamp(40px,4.85vw,58px);line-height:1.04;max-width:none;margin:20px 0}
+.welcome h1 span{display:block;color:#865227}
+.welcome p{max-width:43ch;line-height:1.5;margin:0 0 22px}
+.home-actions{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+.home-actions a{font-weight:650;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.home-actions .btn-all-apps{font:650 15px "Space Grotesk",system-ui;color:#fffdf4;text-decoration:none;margin:0;border-radius:7px;padding:13px 20px}
+.home-actions .tool-link{color:var(--ink);font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.today-card{display:block;position:relative;text-decoration:none;color:var(--ink);background:#fffdf7;box-shadow:0 8px 18px #45301b18,4px 4px 0 #ccb897;border:1px solid #a48b67;padding:15px 18px 18px;border-radius:12px;transition:box-shadow .16s,transform .16s}
+.today-card:hover{box-shadow:0 10px 26px #45301b20,5px 5px 0 #b8863c;transform:translateY(-2px)}
+.today-meta{display:flex;align-items:center;gap:9px;margin:0 1px 13px;color:#7a4b19;font:650 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase}
+.today-meta svg{color:#975818}
+#dailyDate{margin-left:auto;font-weight:500;letter-spacing:.035em}
+.today-image{position:relative}
+.today-image img{width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:cover;border-radius:7px;border:1px solid #342c2420}
+.play-mark{position:absolute;bottom:13px;right:13px;width:46px;height:46px;border:1px solid white;background:#fffcf5;color:var(--ink);display:grid;place-items:center;border-radius:50%;box-shadow:0 2px 9px #2812064a}
+.today-card:hover .play-mark{background:#fadc89}
+.today-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px}
+.today-title h2{font-size:24px;line-height:1.12;letter-spacing:-.04em;margin:0}
+.today-title span{color:#855021;font-size:19px}
+.today-card #dailyTask{font-size:15px;line-height:1.36;margin:0;max-width:none;min-height:2.72em;text-wrap:pretty}
+.browse-head .eyebrow{vertical-align:middle}
+.browse-head .back-link{display:none}
+body .browse-head{padding:31px 24px 20px}
+.browse-head h1{font-size:clamp(34px,4.6vw,56px);margin:18px 0 10px;max-width:none}
+.browse-head .sub{line-height:1.45;margin:0;max-width:65ch}
+.browse-bar:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.browse-head #filters{margin:0;display:flex;gap:6px;flex:1 1 auto}
+.browse-head #filters button{padding:10px 13px;min-height:44px;white-space:nowrap;border-radius:7px}
+.find-box{position:relative;display:flex;align-items:center;flex:1 1 229px}
+.find-box input{width:100%;min-width:0;min-height:44px;padding:9px 12px 9px 39px;border-radius:7px;border:1px solid #b7ac97;background:var(--panel);font:500 16px "Space Grotesk",system-ui;color:#302c26}
+.find-box svg{position:absolute;left:13px;color:#795731;pointer-events:none}
+.find-box input::placeholder{opacity:1;color:#6c6355}
+#noResults{padding:28px;margin:6px auto 20px;background:#fffdf9;border:1px solid var(--line);border-radius:12px}
+#noResults h2{font-size:24px;letter-spacing:-.03em;margin:0}
+#noResults p{line-height:1.55;max-width:47ch}
+#resetFilters{min-height:44px;padding:10px 18px;color:#fffdfa;background:var(--ink);border:0;border-radius:7px;cursor:pointer;font:600 16px system-ui}
+body .browse-head .count-tag{margin-top:20px}
+@media(max-width:935px){
+ .home-actions{gap:6px 16px}
+ .home-actions .btn-all-apps{padding:12px 15px}
+ .browse-bar .find-box{order:-1;flex-basis:100%}
+ .today-card{padding:12px 14px 15px}
+ .welcome h1{font-size:clamp(34px,4.8vw,44px)}
+}
+@media(max-width:738px){
+ .start{grid-template-columns:1fr;gap:26px}
+ .welcome h1{font-size:clamp(36px,7.5vw,46px);line-height:1.02;margin:16px 0 12px}
+ .welcome p{font-size:16px;margin-bottom:15px;max-width:52ch}
+ body>header,body .browse-head{padding:22px 16px}
+ body>main{padding-left:16px;padding-right:16px}
+ .home-actions .btn-all-apps,.home-actions .tool-link{font-size:14px}
+ body>header .count-tag{margin-top:24px}
+ .today-card{max-width:500px;width:100%;margin:0 auto}
+ .today-meta{font-size:11px;margin:0 0 10px}
+ .today-title{margin:11px 0 4px}
+ .today-title h2{font-size:22px}
+ .play-mark{width:40px;height:40px;bottom:10px;right:10px}
+ .browse-head h1{font-size:clamp(31px,7.4vw,40px);line-height:1.02}
+ .browse-bar:not([hidden]){margin-top:16px}
+ .browse-head #filters button{padding:7px 11px;font-size:13px}
+ .browse-head #filters{align-items:stretch}
+ .browse-head #filters button{flex:1 1 auto}
+ .browse-head .sub{font-size:15px}
+ .browse-head .eyebrow,body>header .eyebrow{letter-spacing:.035em;font-size:10.5px}
+ #appGrid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+}
+@media(max-width:364px){
+ .home-actions .btn-all-apps{gap:6px;padding:11px 13px}
+ .home-actions{gap:14px}
+ .welcome h1{font-size:33px}
+ .today-meta{font-size:10px}
+ .today-card{padding:10px}
+ .browse-head #filters button{min-height:42px;padding-inline:8px}
+ .today-title h2{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.today-card{transition:none}.today-card:hover{transform:none}}
+.app-card .card-cta[data-progress=saved]{background:#166353;border-color:#166353;color:#fff}
+.app-card .card-cta[data-progress=escaped]{background:#fff0c5;border-color:#b69141;color:#69481a}

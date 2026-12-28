@@ -3,7 +3,7 @@
  *
  * Safe defaults:
  * - Native builds use Google's demo AdMob units while testMode is true.
- * - Web ads stay OFF until you add your AdSense publisher + slot IDs.
+ * - Browser placements default to off. Keep the map and every menu free of ads.
  * - H5 Games interstitials stay OFF until Google approves your AdSense account
  *   for H5 Games Ads and you turn h5GamesEnabled on.
  *
@@ -30,16 +30,12 @@ window.COZY_ADS_CONFIG = {
   skipInterstitialBeforeLevel: 3,
 
   web: {
-    enabled: true,
-    // Example: ca-pub-1234567890123456
-    adsenseClient: '',
-    // Responsive display ad unit shown on the level-map/home screen.
-    displaySlot: '',
-
-    // AdSense H5 Games Ads is a separate, by-application product.
-    // Turn this on only after your account is approved for it.
+    enabled: false,
+    adsenseClient: 'ca-pub-6356453773418907',
     h5GamesEnabled: false,
-    frequencyHintSeconds: 180,
+    // Leave this off until a real consent integration handles each visitor.
+    consentReady: false,
+    frequencyHintSeconds: 300,
   },
 
   admob: {

@@ -1,52 +1,49 @@
-# Broshere: AdSense review preparation
+# Broshere advertising and search checklist
 
-Current status on 23 December 2026 — live ads are off pending approval. The publisher verification tags remain. No page loads Auto ads. The new Reef Sort placements are disabled and tested with simulated responses. See the [game advertising settings](README.md#game-advertising) for activation. Uploads are manual.
+Updated December 28, 2026. This describes the local project. The owner publishes from GitHub. No ads, account settings, review requests or site files were sent to Google by these changes.
 
-The notes below describe the earlier site review on 18 September 2026.
+## What is ready locally
 
-## Google's requirements
+- Visitors can reach [About](about.html), [Contact](contact.html), [Privacy](privacy.html), [site terms](terms.html) and [game terms](game-terms.html). Privacy covers local saves, browser processing, third-party access, advertising technology, and choices for personalized ads.
+- The [game library](games/gameindex.html) has plain HTML links, search and filters. Players can reach [guides](guides/index.html) and instructions without a sign-in or ad. The homepage, tools, menus, guides and policy screens have no ad placements.
+- [ads.txt](ads.txt) matches the publisher verification tag in [index.html](index.html). This comparison checks the files only. Confirm ownership in the account. [robots.txt](robots.txt) points to the [sitemap](sitemap.xml).
+- Each game has a canonical address, its own description, VideoGame structured data, a 1280 × 720 game preview and an image entry in the sitemap. The directory has a corresponding ItemList. The [search checker](scripts/check-game-search.mjs) verifies that those records agree.
 
-Google emphasizes original, useful content, clear navigation, and policy compliance. Its eligibility and rejection guidance does not establish a fixed word count, article count, traffic target, or site age that guarantees approval. Longer pages help only when they answer real questions. See [site readiness](https://support.google.com/adsense/answer/7299563?hl=en), [rejection guidance](https://support.google.com/adsense/answer/81904?hl=en), and [eligibility](https://support.google.com/adsense/answer/9724?hl=en).
+## Planned placements
 
-Google disallows ads on screens with no or low-value publisher content and replicated content without added value. Gameplay is not automatically prohibited, but advertising must follow the applicable policies. See [inventory value](https://support.google.com/publisherpolicies/answer/10502938?hl=en-GB).
+All browser advertising is disabled. The limits below are choices for Broshere’s player experience. They can be made more conservative. Google may serve fewer ads than these limits allow.
 
-## Completed locally
+| Games | Possible placement after approval | Protected play |
+| --- | --- | --- |
+| Mango Bay Kitchen | Choosing the next day on a completed shift report | No breaks during an order, between customers, in free play, during Lunch Rush or while upgrading. Only active shift cooking counts for up to 60 seconds after each input. |
+| The Last Hour, Stormglass House, Last Orbit | Replay after an escape is complete | Free hints and navigation. No placement on a puzzle, a room change, a pause or the first start. |
+| Reef Crown, Powder Break, Coast Shift | Optional continue at the end of an eligible run or a break before replay | Free restart. No break during a run. Coast Shift free drive stays ad-free. |
+| Skyline Lift, Reef Sort | Optional reward or break on a transition | Banners have no slot ID and stay off. Avoid any overlap with controls. |
+| Cozy Fit | Advancing to the next puzzle after a completed level | No placement on the level map, in settings or while solving. |
+| Cloud Putt, Moonhook, Copper Grove, Bento Band, Switchyard, Prism Post, Reef Rally, Honey Circuit, Ice Freight, Rune Vault and Glowpond | Player starts a new round or the next board from the results screen | No break on a reset, opening a guide or choosing a level. At most 60 seconds count between inputs. |
+| Word Fall, ROLL, Drift Hop and Dune Runner | No browser ad loader | Keep the existing experience unless a placement is planned and tested. |
 
-- Added a static guide library and ten guides: Model Workbench, Cozy Fit, Ball Runner, Word Fall, Dune Runner, Drift Hop, sharing photo puzzles, choosing puzzle difficulty, photo dimensions, and compression quality. Each guide has roughly 800–1,800 words including navigation. These are measurements, not Google thresholds.
-- Expanded the three tool pages with steps, examples, limitations, troubleshooting, and related reading. Total visible text is roughly 1,000–1,250 words per tool.
-- Made home and game directory cards ordinary HTML links and added selection guidance. Standardized navigation and site information links.
-- Integrated Cozy Fit under `games/cozy-fit-game/`, with map-page instructions, a full guide, support/privacy links, and 50 levels. Its advertising is disabled.
-- Removed automatic ad loaders from fullscreen games, obsolete ad placeholders, and the fake rewarded-ad download timer. Existing loaders remain on tool/directory pages; new guides do not load ads.
-- Removed unsupported photo-compliance and quality promises. Explained dimensions, pixel output, file size, and acceptance limitations.
-- Updated About, Contact, and Privacy to reflect the tools, games, local storage, third-party resources, and advertising disclosures.
-- Updated the sitemap to 26 URLs. Model Workbench is now integrated, with a generated sample, instructions, a full guide, privacy information, and inclusion in site checks.
+Limit full-screen breaks to natural transitions after four eligible completions and at least four minutes of active play. A five-minute cooldown in the browser tab is shared across the prepared games where session storage works. The loader is gated by approval and consent settings and by the production origin. The separate Cozy Fit native configuration is outside this website checklist.
 
-These changes address content and usability weaknesses. They cannot establish the exact reason for previous decisions or guarantee approval.
+An optional reward requires the player's choice and a completed view. A cancellation, timeout before opening, blocked script or missing ad must leave free play available. Do not give a reward on a close callback alone. Keep sound and controls paused during the ad, then restore them once. See the [Ad Placement API callback reference](https://developers.google.com/ad-placement/apis/adbreak).
 
-## Validation
+## Before requesting site review
 
-- Automated checks cover 34 HTML pages, local references, anchors, metadata presence, duplicate IDs, sitemap targets, and JavaScript syntax.
-- All 50 Cozy Fit stored solutions fill their boards exactly, without overlap or out-of-bounds cells.
-- Desktop and phone layouts were checked for primary pages and guides; game menus and guide links were inspected.
-- Photo puzzle creation, direct download, reload into Solve, and completion passed with a generated image.
-- Photo resizing produced a 276 × 354 pixel JPEG within a 50 KB limit.
-- Image and audio compression produced smaller downloadable results. Video export was not tested end to end.
-- Word Fall and Ball Runner started successfully. Cozy Fit's tutorial completed in four moves with three stars and level 2 unlocked. Help and the disabled-ad settings state worked.
-- Model Workbench generated a textured, animated sample and reduced its GLB from 180.1 KB to 61.3 KB. The download reopened successfully. FBX export reimported with its texture, geometry, and four-second animation. KTX2 processing completed and reduced the sample's estimated texture memory; the encoded file was larger. These sample checks do not verify every format, complex rig, or external application's importer.
+1. Publish the public pages and their assets together. Check the HTTPS site on a phone and a desktop, including navigation, contact information, game instructions, disabled-ad state and the new game URLs. Check for stale caches and broken links. Test that the support mailbox can receive mail.
+2. Confirm you have rights to the content and assets. Compare the live site with Google’s [site readiness guidance](https://support.google.com/adsense/answer/7299563?hl=en). Address any issue stated in the account. Useful original games, accurate instructions and working navigation matter more than a target page count.
+3. Verify the domain, publisher ID and verification method in AdSense. Check the live root [ads.txt](https://broshere.com/ads.txt). Keep Auto ads off to respect the site’s placement policy. Request review through [AdSense Sites](https://support.google.com/adsense/answer/12169212?hl=en) when the public version is ready.
+4. Check that the public privacy page describes the actual host, services and vendors. See Google’s [required privacy disclosures](https://support.google.com/adsense/answer/1348695?hl=en). Review any applicable audience or regional rules with a qualified adviser if needed.
 
-These are local checks in one browser, not a full device matrix or a live AdSense audit.
+## Before serving ads
 
-## Before requesting review
+1. Wait for account and site approval. [H5 Games Ads](https://support.google.com/adsense/answer/1705831?hl=en) is a separate application for in-game interstitial and rewarded formats. Confirm access to that product before enabling it.
+2. Integrate the appropriate consent experience. Google requires a certified CMP integrated with the IAB TCF for personalized advertising in the EEA, UK and Switzerland. Check the [current Google consent requirements](https://support.google.com/adsense/answer/13554116?hl=en) for the planned formats and audience. A configuration flag cannot collect consent, interpret a choice or handle withdrawal. Keep requests blocked until the required checks succeed.
+3. Confirm the owner wants to activate a placement. In the twenty single-file games with a loader, inspect the local `ads` object and the individual format switches. Keep `interstitials` off on the arcade games until their placement has been tested. In Cozy Fit inspect `games/cozy-fit-game/ads-config.js`. Leave unused slots empty. Do not add a site-wide ad script.
+4. Test with simulated responses and Google’s test mode. Check dismissal, no fill, repeated callbacks, loss of focus, app switching, page exit, audio and free restart. Never click your own live ads. Recheck the consent UI and privacy disclosures on the production domain.
+5. Start conservatively. Review completion rates, return visits and earnings together using available aggregate reports. Reconsider a placement if play suffers. No revenue or approval is guaranteed.
 
-1. Publish the updated public files, including `assets/`, `guides/`, and `games/`. Include `model-workbench.html` and its guide.
-2. Open the live home page, tools, guides, and games on a phone and desktop. Confirm HTTPS, the canonical domain, successful resource loading, and that hosting caches serve the new files.
-3. Confirm `robots.txt` and `sitemap.xml` are accessible and the host permits Google's crawlers. Submit the sitemap in Search Console and inspect a few guide URLs. Indexing is useful diagnostic information, not an approval guarantee.
-4. Verify site ownership in AdSense and that the account publisher ID matches the site code and `ads.txt`. The existing ID was preserved, not verified against the account. Follow the precise issue shown in the account if it differs from low-value content.
-5. Check the live ad configuration. Keep ads away from game controls, uploads, and download buttons. Local script changes do not change remote account settings. See [ad placement policies](https://support.google.com/adsense/answer/1346295?hl=en).
-6. Confirm Privacy matches the actual hosting and advertising services. Where Google's consent requirements apply, configure the required certified consent management platform through the account before serving affected ads. Cozy Fit's disabled-ad settings panel is not a site-wide CMP. See [privacy disclosures](https://support.google.com/publisherpolicies/answer/10437794?hl=en) and [certified CMP requirements](https://support.google.com/adsense/answer/13554116?hl=en).
-7. Confirm the support mailbox works and you have permission to publish all game code, libraries, images, and other assets. This review does not establish asset ownership.
-8. Once the changes are live and the account's stated issues are resolved, request review in AdSense. There is no invented waiting period or word-count target to meet.
+## Search and verification
 
-## Keeping content useful
+After publishing, verify the property in Search Console, submit the live [sitemap](https://broshere.com/sitemap.xml) and inspect a new game and guide URL. Check how the crawled page and full-size image load. Use [Google’s sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [image sitemap reference](https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps) and [Discover guidance](https://developers.google.com/search/docs/appearance/google-discover). Indexing, rankings and Discover appearances remain Google’s decisions.
 
-Keep guides aligned with actual controls as games change. Add material when it helps visitors solve a specific problem. Fix broken interactions and confusing claims before adding more pages. Avoid duplicated filler, simulated ads, and review-only pages hidden from normal navigation.
+Run the checks in the [README](README.md). The offline advertising check validates the pre-approval defaults and simulates Cozy Fit browser callbacks. The Chrome tests cover the other prepared games. They do not inspect your account, serve live ads or certify legal compliance.

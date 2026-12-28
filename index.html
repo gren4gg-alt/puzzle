@@ -3,14 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free browser tools and games with practical guides. Resize photos, optimize 3D models, compress media, share photo puzzles, and play free games on mobile or PC. File processing happens locally in your browser, with no account required.">
+<meta name="description" content="Play free 3D games and puzzles, resize photos, compress media or share picture puzzles. Open Broshere in a browser on your phone or PC. No account needed.">
 <link rel="canonical" href="https://broshere.com/">
-<title>Broshere — Small Web Toys, No Accounts, No Uploads</title>
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Broshere">
+<meta property="og:title" content="Broshere · Free Browser Games and Tools">
+<meta property="og:description" content="Play free 3D games and puzzles, resize photos, compress media or share picture puzzles. Open Broshere in a browser on your phone or PC. No account needed.">
+<meta property="og:url" content="https://broshere.com/">
+<meta property="og:image" content="https://broshere.com/assets/coast-shift.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A sports coupe approaching a palm-lined stretch of coastal highway at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Broshere",
+  "url": "https://broshere.com/",
+  "description": "Play free 3D games and puzzles, resize photos, compress media or share picture puzzles. Open Broshere in a browser on your phone or PC. No account needed.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Broshere",
+    "url": "https://broshere.com/"
+  },
+  "inLanguage": "en"
+}
+</script>
+
+<title>Broshere · Free Browser Games and Tools</title>
 <meta name="google-adsense-account" content="ca-pub-6356453773418907">
 
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 
   :root{
     --paper:    #f2ede2;
@@ -385,43 +412,206 @@
   }
 </style>
 <link rel="stylesheet" href="assets/editorial.css">
+<link rel="stylesheet" href="assets/library.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation"><a class="site-brand" href="index.html">Broshere</a><a href="index.html#tools">Tools</a><a href="games/gameindex.html">Games</a><a href="guides/index.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 
 <header>
-  <span class="eyebrow">no accounts &middot; local file processing &middot; runs in your browser</span>
-  <h1>Small web toys, made to be shared.</h1>
-  <p>Broshere is a small, hand-built collection of browser tools and games. Make a photo puzzle, prepare an image, compress media, or take a game break. File processing happens locally in your browser, and you can start without an account. Each tool includes practical instructions and the games have their own strategy guides.</p>
-  
-  <button class="btn-all-apps" onclick="scrollToGrid()">
-    <span>🎮 Explore All Apps</span>
-    <span style="font-size: 11px;">↓</span>
-  </button>
-
+  <div class="start">
+    <div class="welcome">
+      <span class="eyebrow">Free &middot; no account needed</span>
+      <h1>Browser games <span>and handy tools.</span></h1>
+      <p>Race down a mountain, solve a puzzle or turn a photo into one. You can also resize images and compress files right on your device.</p>
+      <div class="home-actions">
+        <a href="games/gameindex.html" class="btn-all-apps">Play all 25 games <span aria-hidden="true">→</span></a>
+        <a href="#tools" class="tool-link">Explore tools <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <a class="today-card" id="dailyGame" href="games/reef-crown-3d.html">
+      <div class="today-meta">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16M9 15l2 2 4-4"/></svg>
+        <span id="dailyLabel">Featured challenge</span><span id="dailyDate"></span>
+      </div>
+      <div class="today-image">
+        <img id="dailyImage" src="assets/play-reef-crown-3d.jpg" alt="" width="1280" height="720" loading="lazy" fetchpriority="high">
+        <span class="play-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4c0-1.4 1.4-2.2 2.6-1.5l12.6 8a1.8 1.8 0 0 1 0 3l-12.6 8C7.4 22.3 6 21.4 6 20Z"/></svg></span>
+      </div>
+      <div class="today-title"><h2 id="dailyName">Reef Crown</h2><span aria-hidden="true">↗</span></div>
+      <p id="dailyTask">Catch three smaller fish without losing a heart.</p>
+    </a>
+  </div>
   <div class="count-tag">
-    <span id="appCount">6 apps</span>
+    <span id="appCount">12 apps</span>
     <span class="rule"></span>
-    <span>tools &amp; games</span>
+    <span>Featured games &amp; tools</span>
   </div>
 </header>
 
-<main id="tools">
+
+<script>
+// A new browser challenge every calendar day in India. This uses only the clock and local game pages.
+(() => {
+  const picks = [
+    ["Reef Crown","games/reef-crown-3d.html","assets/play-reef-crown-3d.jpg","Catch three smaller fish without losing a heart."],
+    ["Mango Bay Kitchen","games/mango-bay-kitchen.html","assets/play-mango-bay-kitchen.jpg","Serve banana bites with four perfect knife cuts."],
+    ["Bento Band","games/bento-band.html","assets/bento-band.jpg","Find three matching pairs in a row."],
+    ["Cloud Putt","games/cloud-putt.html","assets/cloud-putt.jpg","Sink the first ball in two shots or fewer."],
+    ["Copper Grove","games/copper-grove.html","assets/copper-grove.jpg","Get water to every bud on the first board."],
+    ["The Last Hour","games/escape-room-the-last-hour.html","assets/play-escape-room-the-last-hour.jpg","Unlock the parts cabinet without revealing the solution."],
+    ["Powder Break","games/powder-break.html","assets/play-powder-break.jpg","Pass through five blue gates in one run."],
+    ["Word Fall","games/word_fall_game.html","assets/word-fall.jpg","Find a four-letter word before using a power-up."],
+    ["Ice Freight","games/ice-freight.html","assets/ice-freight.jpg","Deliver the first crate without undoing a push."],
+    ["Moonhook","games/moonhook.html","assets/moonhook.jpg","Launch from three planets in one flight."],
+    ["Cozy Fit","games/cozy-fit-game/index.html","assets/cozy-fit.jpg","Fill the first tray in four moves."],
+    ["Stormglass House","games/stormglass-house-escape.html","assets/play-stormglass-house-escape.jpg","Find Pip’s favorite food and bring it back to the Hall."],
+    ["Coast Shift","games/coast-shift.html","assets/play-coast-shift.jpg","Reach the first checkpoint without hitting traffic."],
+    ["Honey Circuit","games/honey-circuit.html","assets/honey-circuit.jpg","Clear a patch of at least three matching flowers."],
+    ["ROLL","games/ball_runner.html","assets/ball-runner.jpg","Reach the first shield without a double jump."],
+    ["Prism Post","games/prism-post.html","assets/prism-post.jpg","Deliver a beam of light to the first envelope."],
+    ["Reef Rally","games/reef-rally.html","assets/reef-rally.jpg","Clear the first reef without losing a ball."],
+    ["Rune Vault","games/rune-vault.html","assets/rune-vault.jpg","Open the vault in five guesses or fewer."],
+    ["Drift Hop","games/ragebait/ragebaitgameindex.html","assets/drift-hop.jpg","Reach the first portal with fewer than five falls."],
+    ["Switchyard","games/switchyard.html","assets/switchyard.jpg","Send three trains to the right stations in a row."],
+    ["Skyline Lift","games/tower-stacking-game.html","assets/skyline-lift.jpg","Land three perfect floors in a row."],
+    ["Last Orbit","games/last-orbit-space-station-escape.html","assets/play-last-orbit-space-station-escape.jpg","Restore power to the station without asking for a hint."],
+    ["Dune Runner","games/DesertRunner/index.html","assets/dune-runner.jpg","Collect five shards on the same run."],
+    ["Glowpond","games/glowpond-one-line-puzzle.html","assets/glowpond.jpg","Finish a pond without taking back a move."],
+    ["Reef Sort","games/water-sort-puzzle.html","assets/reef-sort.jpg","Sort the first puzzle without a hint."]
+  ];
+  const hero = document.getElementById('dailyGame');
+  const cover = document.getElementById('dailyImage');
+  const day = 86400000;
+  const offset = 330 * 60000;
+  const first = Date.UTC(2026,11,27);
+  let renderedDay;
+  function showToday(){
+    const date = Math.floor((Date.now()+offset-first)/day);
+    if(renderedDay===date)return;
+    const [name,link,image,challenge] = picks[(date%picks.length+picks.length)%picks.length];
+    document.getElementById('dailyLabel').textContent = 'Today’s challenge';
+    document.getElementById('dailyName').textContent = name;
+    document.getElementById('dailyTask').textContent = challenge;
+    document.getElementById('dailyDate').textContent = new Date(first+date*day)
+      .toLocaleDateString('en-GB',{month:'short',day:'numeric',timeZone:'UTC'});
+    hero.setAttribute('href',link);
+    cover.setAttribute('src',image);
+    renderedDay=date;
+  }
+  let rollover;
+  function refreshPick(){
+    clearTimeout(rollover);
+    if(document.hidden)return;
+    showToday();
+    const left=day-((Date.now()+offset)%day);
+    rollover=setTimeout(refreshPick,left+150);
+  }
+  // Set the initial image even for a background tab. No timer runs while hidden.
+  showToday();
+  window.addEventListener('pageshow',refreshPick);
+  window.addEventListener('pagehide',()=>clearTimeout(rollover));
+  document.addEventListener('visibilitychange',refreshPick);
+})();
+</script>
+<main>
   <div id="appGrid">
   <!-- Latest game -->
-  <a href="games/tower-stacking-game.html" class="app-card" data-release="2026-12-23">
-    <img src="assets/skyline-lift.jpg" width="1280" height="720" alt="" style="width:100%;height:auto;border-radius:5px">
-    <h2 class="card-name">Skyline Lift &middot; Tower Stacking Game</h2>
-    <p class="card-desc">Drop floors from a moving crane. Can you build high enough to see the northern lights?</p>
-    <span class="card-cta">Play Skyline Lift <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  <a href="games/mango-bay-kitchen.html" class="app-card" data-kitchen data-release="2026-12-28">
+    <img src="assets/mango-bay-kitchen.jpg" width="1280" height="720" alt="A chef serves berry pancakes and fresh orange juice at a seaside café." style="width:100%;height:auto;border-radius:5px">
+    <h2 class="card-name">Mango Bay Kitchen &middot; Cooking</h2>
+    <p class="card-desc">Peel fruit, time each knife cut and flip pancakes for six regulars. Earn tips and upgrade your seaside café.</p>
+    <span class="card-cta">Play Mango Bay Kitchen <span class="arrow" aria-hidden="true">&rarr;</span></span>
   </a>
   <!-- End latest game -->
-  <a href="puzzle-exchange.html" class="app-card"><div class="card-top"><span class="card-emoji">🧩</span><span class="card-tag">Game</span></div><h2 class="card-name">Photo Puzzle Exchange</h2><p class="card-desc">Scramble a photo into a puzzle, share the file, and let someone else solve it — the answer key travels inside the image itself.</p><span class="card-cta">Open <span class="arrow">→</span></span></a>
+  <!-- More 3D games -->
+  <a href="games/escape-room-the-last-hour.html" class="app-card" data-escape="hour" data-release="2026-12-27">
+    <img src="assets/escape-room-the-last-hour.jpg" width="1280" height="720" alt="Tavi in brass goggles beside a clockmaker’s workshop with a golden clock, gears and a star window" style="width:100%;height:auto;border-radius:5px">
+    <h2 class="card-name">The Last Hour &middot; Escape Room</h2>
+    <p class="card-desc">Follow Mara’s clues around one room, ring the right bells and bring the clock back to life.</p>
+    <span class="card-cta">Play The Last Hour <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a href="games/stormglass-house-escape.html" class="app-card" data-escape="house" data-release="2026-12-27">
+    <img src="assets/stormglass-house-escape.jpg" width="1280" height="720" alt="Nell in a yellow raincoat with a little puffin in the lantern hall of Stormglass House" style="width:100%;height:auto;border-radius:5px">
+    <h2 class="card-name">Stormglass House &middot; Escape House</h2>
+    <p class="card-desc">Explore a six-room house, fix a broken projector and find a way across the flooded bay with Pip the puffin.</p>
+    <span class="card-cta">Play Stormglass House <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a href="games/last-orbit-space-station-escape.html" class="app-card" data-escape="orbit" data-release="2026-12-27">
+    <img src="assets/last-orbit-space-station-escape.jpg" width="1280" height="720" alt="Rue in a white spacesuit beside the glowing blue service bay of Aster Station" style="width:100%;height:auto;border-radius:5px">
+    <h2 class="card-name">Last Orbit &middot; Space Escape</h2>
+    <p class="card-desc">Restore power to a drifting space station, befriend its guardian drone and plot a course to the rescue ship.</p>
+    <span class="card-cta">Play Last Orbit <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a href="games/reef-crown-3d.html" class="app-card" data-release="2026-12-27">
+    <img src="assets/reef-crown-3d.jpg" width="1280" height="720" alt="A striped orange fish swimming over sunlit coral with schools of tropical fish" style="width:100%;height:auto;border-radius:5px">
+    <h2 class="card-name">Reef Crown &middot; Fish survival</h2>
+    <p class="card-desc">Hunt smaller fish in a colorful 3D ocean, outswim hungry predators and grow big enough to steal the reef shark’s crown.</p>
+    <span class="card-cta">Play Reef Crown <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a href="games/coast-shift.html" class="app-card" data-release="2026-12-27">
+    <img src="assets/coast-shift.jpg" width="1280" height="720" alt="A sports coupe approaching a palm-lined stretch of coastal highway at sunset" style="width:100%;height:auto;border-radius:5px">
+    <h2 class="card-name">Coast Shift &middot; Highway driving</h2>
+    <p class="card-desc">Drive a sports car on a sunset highway. Slip past traffic, build boost and beat the checkpoint clock, or take a free drive along the coast.</p>
+    <span class="card-cta">Play Coast Shift <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a href="games/powder-break.html" class="app-card" data-release="2026-12-27">
+    <img src="assets/powder-break.jpg" width="1280" height="720" alt="A rolling snowball scattering fresh powder below a high alpine ridge" style="width:100%;height:auto;border-radius:5px">
+    <h2 class="card-name">Powder Break &middot; Endless snowball</h2>
+    <p class="card-desc">Roll a growing snowball down an endless mountain. Chain blue gates, leap over fallen logs and collect ice crystals in a 3D alpine forest.</p>
+    <span class="card-cta">Play Powder Break <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </a>
+  <!-- End more 3D games -->
+  <a href="puzzle-exchange.html" class="app-card" id="tools"><div class="card-top"><span class="card-emoji">🧩</span><span class="card-tag">Game</span></div><h2 class="card-name">Photo Puzzle Exchange</h2><p class="card-desc">Scramble a photo into a puzzle, share the file, and let someone else solve it — the answer key travels inside the image itself.</p><span class="card-cta">Open <span class="arrow">→</span></span></a>
 <a href="media-compressor.html" class="app-card"><div class="card-top"><span class="card-emoji">🗜️</span><span class="card-tag">Tool</span></div><h2 class="card-name">Media Compressor</h2><p class="card-desc">Shrink photos, audio, and video right in your browser — nothing is ever uploaded anywhere.</p><span class="card-cta">Open <span class="arrow">→</span></span></a>
 <a href="exam-photo-resizer.html" class="app-card"><div class="card-top"><span class="card-emoji">📐</span><span class="card-tag">Tool</span></div><h2 class="card-name">Exam Photo Resizer</h2><p class="card-desc">Crop to your chosen dimensions and export a JPEG with a target file-size limit. Check the result against your form.</p><span class="card-cta">Open <span class="arrow">→</span></span></a>
 <a href="model-workbench.html" class="app-card"><div class="card-top"><span class="card-emoji">🧊</span><span class="card-tag">3D tool</span></div><h2 class="card-name">Model Workbench</h2><p class="card-desc">Optimize and convert 3D models, compare previews, and check textures, animation, and file size before exporting.</p><span class="card-cta">Open <span class="arrow">→</span></span></a>
-<a href="games/gameindex.html" class="app-card"><div class="card-top"><span class="card-emoji">🎮</span><span class="card-tag">Games</span></div><h2 class="card-name">Game Hub</h2><p class="card-desc">Browse every small browser game in one place — arcade, word games, and whatever comes next.</p><span class="card-cta">Open <span class="arrow">→</span></span></a></div>
+<a href="games/gameindex.html" class="app-card"><div class="card-top"><span class="card-emoji">🎮</span><span class="card-tag">Games</span></div><h2 class="card-name">Game Hub</h2><p class="card-desc">Explore 25 free games, including cooking, 3D escapes, racing, ocean survival, word challenges and logic puzzles.</p><span class="card-cta">Open <span class="arrow">→</span></span></a></div>
 </main>
+<script>
+(() => {
+  // Read existing progress on this device. The library never creates a player profile.
+  const kitchen = 'broshere.mango-bay.1';
+  const cards = [...document.querySelectorAll('.app-card[data-escape], .app-card[data-kitchen]')].map(card => {
+    const cta = card.querySelector('.card-cta');
+    return {cta, key: card.hasAttribute('data-kitchen') ? kitchen : 'broshere.escape.' + card.dataset.escape + '.1', original: cta.firstChild.nodeValue};
+  });
+  function time(value) {
+    const n = Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+    return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+  }
+  function showSaves() {
+    for (const {key, cta, original} of cards) {
+      let label = original, status = '';
+      try {
+        const save = JSON.parse(localStorage.getItem(key));
+        if (key === kitchen && Number.isSafeInteger(save?.day) && save.day > 0 && save.day <= 999999 &&
+            (save.day > 1 || save.served > 0 || ['ticket','work','result'].includes(save.job?.phase))) {
+          status = 'saved';
+          if (save.rush) label = save.rush.over ? 'Rush report' : 'Continue Lunch Rush';
+          else if (save.shiftDone) label = 'View day ' + save.day + ' report';
+          else if (save.job?.practice) label = save.job.phase === 'result' ? 'View earnings' : 'Continue free play';
+          else label = (save.job?.phase === 'result' ? 'View earnings' : 'Continue') + ' · Day ' + save.day;
+        } else if (key !== kitchen && save?.version === 1 && save.started === true) {
+          if (save.complete && save.best > 0) {
+            status = 'escaped';
+            label = 'Play again · Best ' + time(save.best);
+          } else if (!save.complete) {
+            status = 'saved';
+            label = 'Continue · ' + time(save.seconds);
+          }
+        }
+      } catch {}
+      cta.firstChild.nodeValue = label;
+      cta.dataset.progress = status;
+    }
+  }
+  showSaves();
+  window.addEventListener('pageshow', e => { if (e.persisted) showSaves(); });
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === kitchen || e.key.startsWith('broshere.escape.')) showSaves();
+  });
+})();
+</script>
 
 <section class="reading"><div class="eyeline">Choose a useful starting point</div><h2>What would you like to do?</h2><div class="cards"><article class="guide-card"><h3>Send a picture with a twist</h3><p>Turn a familiar photograph into a tile puzzle for a friend. Choose the grid, test the downloaded file, and send it as an attachment. The recipient solves it on their own device.</p><a href="puzzle-exchange.html#how-to-play">Learn the photo puzzle workflow</a></article><article class="guide-card"><h3>Prepare a file for a form</h3><p>When you already know the required image dimensions, frame the subject and export a JPEG. Check pixel size, clarity, and the actual download size before submitting it.</p><a href="exam-photo-resizer.html#how-to-use">Understand the photo settings</a></article><article class="guide-card"><h3>Make media easier to share</h3><p>Compare formats and quality settings for photos, or re-encode supported audio and video in your browser. Check the output format before using it in another service.</p><a href="media-compressor.html#how-to-use">Choose compression settings</a></article><article class="guide-card"><h3>Practice a different skill</h3><p>Pack colorful shapes in Cozy Fit, build words in Word Fall, time moving-platform jumps in Drift Hop, or read hazards in ROLL and Dune Runner. Each game rewards a different kind of observation.</p><a href="games/gameindex.html">Find a game to play</a></article></div><h2>Prepare a 3D asset for your next project</h2><p><a href="model-workbench.html">Model Workbench</a> converts supported model formats and lets you compare geometry, textures, and animation before downloading. Try its generated sample to explore without a personal file, then use the <a href="guides/model-workbench.html">3D optimization guide</a> to choose settings for your destination.</p><h2>A new puzzle trail to explore</h2><p><a href="games/cozy-fit-game/index.html">Cozy Fit</a> starts with four large blocks and grows into 50 shaped packing puzzles. Try the first board, then read the <a href="guides/cozy-fit.html">Cozy Fit strategy guide</a> to understand why a piece that fits can still block the rest of a puzzle.</p><h2>Learn beyond the start button</h2><p>A good instruction should help you make a decision. The <a href="guides/index.html">guide library</a> explains why a puzzle file may stop opening after sharing, how a word earns points, and why lowering an image’s file size does not guarantee that a form accepts it. Use the worked examples, then try the same decision in the tool.</p><h2>Local processing, with clear limits</h2><p>Your selected photos, media, and 3D models are processed by browser features on your device. Pages may load third-party scripts and fonts. Only a game in progress may request ads. Games that remember records use local browser storage rather than an account. Read the <a href="privacy.html">Privacy Policy</a> for the distinction, and keep original files before editing or sharing.</p></section><section class="content-section" id="faq">
   <h2>Frequently asked questions</h2>
@@ -448,12 +638,5 @@
 
 <footer class="site-footer"><nav aria-label="Site information"><a href="index.html">Home</a><a href="guides/index.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><p>Broshere · Independent browser tools and games</p></footer>
 
-
-
-
-
-
-
-<script>function scrollToGrid(){document.getElementById("appGrid").scrollIntoView({behavior:"smooth"});}</script>
 </body>
 </html>

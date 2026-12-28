@@ -2,235 +2,185 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="description" content="Play WordFall, a free browser word game from Broshere.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Spell words with falling letters before time runs out. Pick a category, build combos and use a freeze to finish a longer word.">
 <link rel="canonical" href="https://broshere.com/games/word_fall_game.html">
-<title>WordFall</title>
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Broshere">
+<meta property="og:title" content="Word Fall · Falling Letter Word Game">
+<meta property="og:description" content="Spell words with falling letters before time runs out. Pick a category, build combos and use a freeze to finish a longer word.">
+<meta property="og:url" content="https://broshere.com/games/word_fall_game.html">
+<meta property="og:image" content="https://broshere.com/assets/word-fall.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Pastel letter tiles spell CAT beside a falling-letter board.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Word Fall",
+  "url": "https://broshere.com/games/word_fall_game.html",
+  "image": "https://broshere.com/assets/word-fall.jpg",
+  "description": "Spell words with falling letters before time runs out. Pick a category, build combos and use a freeze to finish a longer word.",
+  "genre": "Word game",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "applicationCategory": "GameApplication",
+  "gamePlatform": "Web browser",
+  "playMode": "https://schema.org/SinglePlayer",
+  "author": {
+    "@type": "Organization",
+    "name": "Broshere",
+    "url": "https://broshere.com/"
+  }
+}
+</script>
+
+<title>Word Fall · Falling Letter Word Game | Broshere</title>
 
 <style>
-* { margin:0; padding:0; box-sizing:border-box; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
-body { background:#080b14; font-family:'Segoe UI',sans-serif; overflow:hidden; height:100dvh; display:flex; flex-direction:column; align-items:center; }
-.back-button{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-bottom:20px;
-  padding:9px 14px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,.15);
-  background:rgba(255,255,255,.07);
-  color:var(--soft);
-  font-family:inherit;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:.5px;
-  cursor:pointer;
-  transition:transform .15s, background .15s, color .15s;
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--ink:#0d1331;--paper:#f3f4ff;--pop:#a4f8d5;--blue:#9691ff;--muted:#b8c2ed;--panel:#171e43}
+body{font:16px/1.45 'Segoe UI',system-ui,sans-serif;color:var(--paper);background:#0c112a;overflow:hidden;display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;isolation:isolate}
+body::before,#overlay::before{content:'';inset:0;position:fixed;z-index:-2;background:radial-gradient(ellipse at 8% 28%,#322c76,transparent 56%),radial-gradient(ellipse at 90% 68%,#103d54,transparent 53%),#0d112b}
+body::after,#overlay::after{content:'';inset:0;position:fixed;z-index:-1;opacity:.25;background-image:radial-gradient(#afb6ff 1.2px,transparent 1.5px);background-size:26px 26px;mask-image:linear-gradient(135deg,black,transparent 68%,black);pointer-events:none}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{font-weight:750;cursor:pointer;background:#252d55;border:1px solid #58628e66;border-radius:13px;transition:transform .15s ease,background-color .15s,box-shadow .15s;padding:10px 16px}
+button:not(:disabled):active{transform:translateY(2px)}button:disabled{opacity:.54;cursor:default}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.12)}a:hover{color:#fff}}
+:is(a,button):focus-visible{outline:3px solid #ffe998;outline-offset:3px}
+button svg{display:block;margin:auto}
+.game-reading-links{display:flex;flex-wrap:wrap;gap:7px 19px;font-size:14px;font-weight:600;color:var(--muted)}
+.game-reading-links a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8ca1dd77}
+#overlay,#pauseOverlay,#helpOverlay{position:fixed;inset:0;overflow-y:auto;z-index:12;isolation:isolate;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:24px 18px;overscroll-behavior:contain}
+#overlay{display:flex;z-index:10}
+#pauseOverlay,#helpOverlay{display:none;background:#080c22f4}
+#helpOverlay{z-index:15}
+#overlay>*,#pauseOverlay>*,#helpOverlay>*{flex-shrink:0}
+.launch{width:min(100%,1000px);display:grid;grid-template-columns:1fr minmax(410px,470px);gap:clamp(24px,6vw,88px);align-items:center}
+.mast{display:grid;justify-items:start;gap:22px;position:relative}
+#ovTitle,.ov-title,.wf-title{font-family:'Arial Black','Segoe UI',system-ui,sans-serif;font-weight:900;line-height:.94;letter-spacing:-.048em;text-transform:uppercase}
+#ovTitle{font-size:clamp(64px,7.9vw,98px);text-shadow:0 .067em 0 #6753bc,0 12px 24px #0a0d3585;transform:rotate(-4deg) skew(-3deg);padding:0 0 9px;margin-left:-3px}
+#ovTitle em,.wf-title em{font-style:normal;color:var(--pop);text-shadow:0 .067em 0 #217c83,0 12px 24px #0a0d3585}
+#ovTitle em{display:block;margin-left:1em}
+.ov-sub{font-size:clamp(16px,1.55vw,19px);max-width:33ch;color:#dce1ff;line-height:1.55}
+.tilelogo{display:flex;gap:11px;margin:0 0 8px 6px}
+.tilelogo span{background:#fecc78;color:#311a46;width:54px;height:54px;display:grid;place-items:center;border-radius:14px;font:900 32px/1 'Segoe UI',sans-serif;box-shadow:inset 0 4px #fff6,0 5px #ad6553,0 9px 13px #11143c66;transform:rotate(-13deg)}
+.tilelogo span+span{background:var(--pop);box-shadow:inset 0 4px #fff6,0 5px #208983,0 9px 13px #11143c66;transform:translateY(8px) rotate(7deg)}
+.tilelogo span+span+span{background:#c9b8ff;box-shadow:inset 0 4px #fff6,0 5px #7f6acb,0 9px 13px #11143c66;transform:rotate(-6deg)}
+.deck{width:100%;border:1px solid #838bdf44;border-radius:29px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:23px;background:linear-gradient(140deg,#232955,#141c3a);box-shadow:0 22px 60px #01072058,inset 0 1px #fff1}
+.deck h2,.small-label,.hud-label,#timerLabel{font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:12px;color:var(--muted)}
+.deck h2{margin-bottom:10px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mode-btn,.cat-btn{padding:13px 2px;background:#101733ad;font-size:15px;color:#cad3ff}
+.mode-btn small{display:block;opacity:.85;font-weight:600;font-size:12px;margin-top:3px}
+.cat-btn{padding:10px 2px}
+.mode-btn.active,.cat-btn.active{background:#bfafff;color:#251b50;border-color:#d3caff;box-shadow:0 3px 0 #795abd}
+.cat-btn.active{background:#ade3ff;border-color:#d4efff;box-shadow:0 3px 0 #5286ca}
+.launch-actions{display:grid;grid-template-columns:1fr 51px;gap:10px}
+.big-btn,.pm-resume,#submitBtn{background:var(--pop);color:#09283a;border-color:#dafff2;box-shadow:0 5px #3a978e;font-size:20px;padding:14px 20px;font-weight:850}
+.big-btn{display:flex;align-items:center;justify-content:center;gap:10px}
+.big-btn svg{margin:0}
+.aux-actions,.aux-actions button,.mast-stat{display:flex;align-items:center;justify-content:center;gap:10px}
+.mast-stat{font-size:14px;letter-spacing:.03em;color:#fae0a4}
+.aux-actions button{font-size:14px;background:transparent;border:0;color:var(--muted);padding:0 6px}
+.round-stats{display:flex;flex-wrap:wrap;gap:22px}
+.ov-stat{color:#b9c0ed;line-height:1.5;font-size:13px;font-weight:600}
+.ov-stat span{display:block;font-size:27px;font-weight:900;color:#fff}
+.ov-stat:last-child span{color:var(--pop)}
+.ov-title{font-size:clamp(30px,5vw,54px);color:#e2dcff}
+.help-body{width:min(100%,510px);color:#cbd7ff;line-height:1.65}
+.help-body b,.help-key{color:#fff}
+.help-pu{display:block;margin:6px 0}
+.pause-menu{display:grid;gap:12px;width:min(100%,260px)}
+.pause-menu button{padding:13px 0}
+#playArea{height:100%;width:min(98%,950px);display:grid;grid-template-columns:minmax(280px,610px) minmax(206px,260px);justify-content:center;align-items:center;gap:26px;padding:clamp(12px,3vh,28px) 8px}
+.board{height:100%;min-height:0;overflow:hidden;border-radius:26px;border:1px solid #91adfe42;display:flex;flex-direction:column;background:#0c1331;box-shadow:0 13px 46px #05091c66}
+#hud,#powerupBar,#wordBar,#hudBtns{display:flex;align-items:center;gap:12px;flex-shrink:0}
+#hud{padding:12px 15px;background:#171f44;border-bottom:1px solid #ffffff12;justify-content:space-between}
+.hud-box{display:grid;text-align:center;line-height:1.25;min-width:45px}
+.hud-val{font-weight:850;font-size:21px;font-variant-numeric:tabular-nums}
+#comboVal{color:#b3f3fa}#scoreVal{color:var(--pop)}
+#timerWrap{flex:1;min-width:34px;text-align:center}
+#timerLabel{font-variant-numeric:tabular-nums;letter-spacing:.025em;font-size:14px;color:#fff}
+#timerBar{height:8px;background:#0a0f2e;border-radius:10px;margin-top:4px;overflow:hidden}
+#timerFill{background:#87facc;height:100%;border-radius:10px;transform-origin:left}
+#hudBtns{gap:5px}
+.hud-icon-btn{padding:0;min-width:36px;height:39px;line-height:32px;font-size:17px;border-radius:10px}
+#powerupBar{justify-content:center;padding:9px 12px;background:#121938}
+.pu-btn{flex:auto;font-size:13px;letter-spacing:.015em;display:flex;gap:7px;align-items:center;justify-content:center;min-height:39px;padding:2px;background:#282441;border-color:#ffc5a538;color:#ffb497;border-radius:12px}
+.pu-btn.freeze{background:#122f50;border-color:#5ddaff70;color:#7bdfff}
+.pu-btn.shuffle{background:#2c254e;border-color:#9185e880;color:#d2b6ff}
+.pu-count{font-size:13px;background:#0003;border-radius:6px;padding:2px 6px;color:#fff}
+#gameCanvas{width:100%;min-height:0;flex:1;display:block;touch-action:none;cursor:pointer;background:linear-gradient(#1c2552aa,#101532),radial-gradient(ellipse,#273464,#0c1435)}
+#wordBar{padding:12px;gap:8px;background:#161e44}
+#currentWord{font:850 clamp(18px,2.4vw,26px)/1.25 'Segoe UI',system-ui;letter-spacing:.14em;flex:1;text-align:center;padding:10px 0;border-radius:11px;min-width:0;white-space:nowrap;background:#0b102b;color:var(--pop);height:51px}
+#currentWord:empty:after{content:'Pick letters';color:#939dc9;font-size:14px;font-weight:500;letter-spacing:.02em}
+.wb-btn{font-size:20px;min-width:44px;padding:11px 10px;display:grid;place-items:center;height:49px}
+#submitBtn{box-shadow:0 3px #3a978e;min-width:72px;padding:8px 12px;height:46px;font-size:17px}
+#kbHint{font-size:12px;text-align:center;color:#b5c2f1!important;padding-bottom:11px;background:#161e44}
+#log{font-size:14px;color:#c3ccf4}
+#log .wf-title{font-size:30px;margin:0 0 16px;color:#faf7ff}
+#log .small-label{margin-top:22px}
+#log .log-card{padding:20px;border:1px solid #fff2;background:#161e41d6;border-radius:22px}
+#log ol{list-style:none;font-size:17px}
+#log li{display:flex;text-transform:uppercase;font-weight:800;letter-spacing:.05em;margin-top:12px;color:white;justify-content:space-between}
+#log li b{font-weight:650;font-size:15px;color:var(--pop)}
+#log ol:empty:after{content:'Spell a word to start your list.';display:block;margin-top:9px;font-weight:450;font-size:14px;color:#a7b3e2}
+#log p{margin-top:10px}
+#log .small-label:first-child{margin-top:0}
+#log .game-reading-links{margin-top:19px;font-size:13px}
+#freezeOverlay{pointer-events:none;display:none;position:fixed;inset:0;z-index:3;box-shadow:inset 0 0 40px #70d8fb77}
+.toast{pointer-events:none;position:fixed;top:18%;left:50%;transform:translateX(-50%);z-index:6;opacity:0;background:#a4f8d5;color:#182344;border-radius:12px;box-shadow:0 6px 20px #04072288;font-size:16px;font-weight:800;text-align:center;padding:9px 14px;white-space:nowrap;transition:opacity .15s}
+#wrongToast{background:#ffbec2}#puToast{background:#a7dfff}#comboToast{background:#ffe1a9}
+@media(max-width:840px),(max-height:595px){
+ #log{display:none}#playArea{width:min(100%,610px);padding:0;grid-template-columns:100%}.board{border-radius:0;border:0}
+ .launch{grid-template-columns:minmax(0,455px);justify-content:center;gap:22px}
+ .mast{justify-items:center;text-align:center;gap:13px}
+ #ovTitle{font-size:clamp(39px,10.2vw,68px);white-space:nowrap;padding:0 0 4px;transform:rotate(-3deg)}
+ #ovTitle em{display:inline;margin:0}
+ .tilelogo span{width:36px;height:36px;font-size:23px;border-radius:10px}
+ .game-reading-links{justify-content:center;font-size:13px}
+ .ov-sub{font-size:15px;line-height:1.36;max-width:36ch}
+ .deck{gap:17px;padding:20px}.deck h2{font-size:11px;margin-bottom:8px}
+ #overlay{padding:18px 13px}
+ .mode-btn,.cat-btn{font-size:14px;padding:9px 1px}
+ .big-btn{font-size:18px;padding:10px}
 }
+@media(max-width:520px),(max-height:550px){
+ #kbHint{display:none}#hud{gap:5px;padding:7px}#hudBtns{gap:4px}.hud-icon-btn{min-width:34px;height:36px}
+ .hud-label{font-size:10px;letter-spacing:.035em}.hud-box{min-width:33px}.hud-val{font-size:17px}
+ #powerupBar{padding:7px;gap:6px}.pu-btn{gap:5px;font-size:12px}#wordBar{padding:7px;gap:6px}
+ #currentWord{font-size:clamp(16px,5vw,22px);letter-spacing:.055em;display:grid;align-items:center;height:45px}
+ .wb-btn{min-width:39px;height:43px;padding:7px 5px}#submitBtn{min-width:56px;height:42px}
+}
+@media(max-width:360px),(max-height:700px){
+ #overlay{padding:12px}.tilelogo{display:none}.mast{gap:11px}#ovTitle{font-size:clamp(31px,9.6vw,55px)}
+ .launch{gap:16px}.deck{padding:15px;gap:14px;border-radius:21px}
+ .ov-sub{font-size:14px}.mode-btn,.cat-btn{font-size:13px;padding:8px 1px}
+ .game-reading-links{font-size:12px;gap:6px 14px}.aux-actions button{font-size:13px}
+ .round-stats{gap:17px}.ov-stat span{font-size:20px}
+}
+@media(max-width:360px){#hudBtns .hud-icon-btn{min-width:30px;height:33px}.hud-label{font-size:9px}#currentWord{font-size:15px}#timerLabel{font-size:12px}.pu-btn{font-size:11px;gap:3px}}
+@media(max-height:595px) and (min-width:600px){
+ .launch{grid-template-columns: minmax(230px,.85fr) minmax(300px,1.15fr);gap:16px}#ovTitle{font-size:clamp(29px,4.6vw,45px)}
+ .mast{gap:10px}.ov-sub{font-size:14px}.deck{gap:12px;padding:13px}.deck h2{margin-bottom:4px}
+ .mode-btn,.cat-btn{padding:6px 1px;font-size:12px}.mode-btn small{font-size:11px}
+ .launch-actions{grid-template-columns:1fr 42px}.big-btn{font-size:16px;padding:8px}.aux-actions button{font-size:13px}
+ .game-reading-links{font-size:12px}.aux-actions{min-height:24px}
+}
+@media(max-height:460px){#hud,#powerupBar,#wordBar{padding:3px 7px}.pu-btn{min-height:31px}.wb-btn,#currentWord,#submitBtn{height:37px;padding:4px}.hud-val{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.back-button:hover{
-  background:rgba(255,255,255,.13);
-  color:var(--cream);
-  transform:translateX(-2px);
-}
 
-.back-button:active{
-  transform:scale(.98);
-}
-/* HUD */
-#hud {
-  width:100%; max-width:480px;
-  display:flex; justify-content:space-between; align-items:center;
-  padding:5px 12px; background:#080b14; flex-shrink:0; gap:6px;
-}
-.hud-box { display:flex; flex-direction:column; align-items:center; min-width:54px; }
-.hud-label { color:#3d4f70; font-size:10px; letter-spacing:1px; font-weight:600; }
-.hud-val { font-size:20px; font-weight:800; line-height:1.1; }
-#scoreVal { color:#a78bfa; }
-#levelVal { color:#f59e0b; }
-#comboVal { color:#34d399; }
-#timerWrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; }
-#timerBar { width:100%; height:8px; background:#111827; border-radius:4px; overflow:hidden; }
-#timerFill { height:100%; border-radius:4px; transition:background .3s; }
-#timerLabel { color:#3d4f70; font-size:10px; letter-spacing:1px; font-weight:600; }
-
-/* ── POWERUP BAR ── */
-#powerupBar {
-  width:100%; max-width:480px;
-  display:flex; justify-content:center; gap:10px;
-  padding:5px 12px; background:#080b14; flex-shrink:0;
-}
-.pu-btn {
-  flex:1; max-width:90px; height:40px; border:1.5px solid #1e2540;
-  border-radius:10px; background:#0f1322; color:#fff;
-  display:flex; align-items:center; justify-content:center;
-  gap:5px; font-size:12px; font-weight:700; cursor:pointer;
-  position:relative; transition:all .15s;
-}
-.pu-btn:active { transform:scale(.94); }
-.pu-btn.ready { border-color:#7c3aed; background:#1a0f3a; }
-.pu-btn.bomb.ready { border-color:#ef4444; background:#2d0f0f; }
-.pu-btn.freeze.ready { border-color:#38bdf8; background:#0c1f2d; }
-.pu-btn.shuffle.ready { border-color:#f59e0b; background:#1f1400; }
-.pu-count { position:absolute; top:-5px; right:-5px; background:#7c3aed; color:#fff; border-radius:50%; width:16px; height:16px; font-size:10px; display:flex; align-items:center; justify-content:center; font-weight:800; }
-.pu-btn.bomb .pu-count { background:#ef4444; }
-.pu-btn.freeze .pu-count { background:#38bdf8; color:#000; }
-.pu-btn.shuffle .pu-count { background:#f59e0b; color:#000; }
-
-/* ── CANVAS ── */
-canvas { width:100%; max-width:480px; flex:1; display:block; touch-action:none; }
-
-/* ── WORD BAR ── */
-#wordBar {
-  width:100%; max-width:480px; min-height:52px;
-  background:#0d1120; border-top:1px solid #1e2540;
-  display:flex; align-items:center; padding:6px 10px; gap:8px; flex-shrink:0;
-}
-#currentWord {
-  flex:1; font-size:22px; font-weight:800; color:#fff;
-  letter-spacing:5px; text-align:center; min-height:34px;
-  text-shadow:0 0 12px rgba(167,139,250,.5);
-}
-.wb-btn {
-  border:none; border-radius:8px; padding:8px 14px; font-size:14px;
-  font-weight:700; cursor:pointer; transition:all .15s;
-}
-#clearBtn { background:#1e2540; color:#6b7280; }
-#backspaceBtn { background:#1e2540; color:#a78bfa; font-size:18px; padding:8px 12px; }
-#submitBtn { background:#7c3aed; color:#fff; }
-#submitBtn:active { background:#6d28d9; transform:scale(.96); }
-
-/* ── OVERLAYS ── */
-#overlay {
-  position:fixed; inset:0; background:rgba(0,0,0,.92);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  z-index:100; gap:14px; padding:24px;
-}
-.ov-title { color:#a78bfa; font-size:38px; font-weight:900; letter-spacing:-1px; }
-.ov-sub { color:#6b7280; font-size:14px; text-align:center; max-width:300px; line-height:1.7; }
-.ov-stat { color:#fff; font-size:17px; }
-.ov-stat span { color:#f59e0b; font-weight:800; }
-.ov-modes { display:flex; gap:8px; margin:4px 0; }
-.mode-btn {
-  flex:1; padding:10px 8px; border-radius:10px; border:1.5px solid #1e2540;
-  background:#0f1322; color:#6b7280; font-size:13px; font-weight:700; cursor:pointer;
-  transition:all .2s; text-align:center;
-}
-.mode-btn.active { border-color:#7c3aed; background:#1a0f3a; color:#a78bfa; }
-.mode-btn .mode-icon { font-size:20px; display:block; margin-bottom:3px; }
-.ov-cats { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
-.cat-btn {
-  padding:7px 14px; border-radius:20px; border:1.5px solid #1e2540;
-  background:#0f1322; color:#6b7280; font-size:12px; font-weight:700; cursor:pointer;
-  transition:all .2s;
-}
-.cat-btn.active { border-color:#f59e0b; background:#1f1400; color:#f59e0b; }
-.big-btn {
-  background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff; border:none;
-  border-radius:14px; padding:14px 44px; font-size:18px; font-weight:800; cursor:pointer;
-  margin-top:4px; transition:all .15s; letter-spacing:.5px;
-}
-.big-btn:active { transform:scale(.97); }
-
-/* Freeze overlay */
-#freezeOverlay {
-  position:fixed; inset:0; pointer-events:none; z-index:50;
-  background:rgba(56,189,248,.07); display:none; border:3px solid rgba(56,189,248,.3);
-}
-
-/* ── FULLSCREEN + PAUSE BUTTONS ── */
-#hudBtns { display:flex; gap:6px; }
-.hud-icon-btn {
-  width:34px; height:34px; border-radius:8px; border:1.5px solid #1e2540;
-  background:#0f1322; color:#9ca3af; font-size:15px; cursor:pointer;
-  display:flex; align-items:center; justify-content:center; flex-shrink:0;
-  transition:all .15s;
-}
-.hud-icon-btn:active { transform:scale(.9); background:#1e2540; }
-.hud-icon-btn.pause-active { border-color:#f59e0b; color:#f59e0b; }
-.hud-icon-btn.fs-active { border-color:#38bdf8; color:#38bdf8; }
-
-/* ── PAUSE OVERLAY ── */
-#pauseOverlay {
-  position:fixed; inset:0; background:rgba(0,0,0,.92);
-  display:none; flex-direction:column; align-items:center; justify-content:center;
-  z-index:110; gap:16px;
-}
-#pauseOverlay .ov-title { color:#f59e0b; }
-.pause-menu { display:flex; flex-direction:column; gap:10px; width:220px; }
-.pm-btn {
-  width:100%; padding:14px; border-radius:12px; border:none;
-  font-size:16px; font-weight:700; cursor:pointer; letter-spacing:.5px;
-  transition:all .15s;
-}
-.pm-btn:active { transform:scale(.97); }
-.pm-resume  { background:#4ade80; color:#000; }
-.pm-retry   { background:#7c3aed; color:#fff; }
-.pm-home    { background:#1e2540; color:#9ca3af; border:1.5px solid #374151; }
-.pm-home:hover { border-color:#9ca3af; color:#fff; }
-.pm-divider { height:1px; background:#1e2540; margin:4px 0; }
-
-/* ── HELP OVERLAY ── */
-#helpOverlay {
-  position:fixed; inset:0; background:rgba(0,0,0,.92);
-  display:none; flex-direction:column; align-items:center; justify-content:center;
-  z-index:110; gap:14px; padding:24px; overflow-y:auto;
-}
-#helpOverlay .ov-title { color:#38bdf8; }
-.help-body { color:#9ca3af; font-size:13px; line-height:1.8; max-width:340px; text-align:left; }
-.help-body b { color:#fff; }
-.help-key { display:inline-block; background:#1e2540; border:1px solid #374151; border-radius:5px; padding:1px 6px; margin:0 2px; font-size:11px; color:#a78bfa; font-weight:700; }
-.help-pu { display:block; margin-top:4px; }
-
-/* ── KB HINT (hidden on touch-only devices) ── */
-@media (hover: none) and (pointer: coarse) { #kbHint { display: none !important; } }
-
-/* ── TOASTS ── */
-.toast {
-  position:fixed; top:42%; left:50%; transform:translate(-50%,-50%);
-  padding:10px 24px; border-radius:20px; font-weight:800; font-size:15px;
-  z-index:300; opacity:0; pointer-events:none; transition:opacity .2s;
-  white-space:nowrap;
-}
-#toast { background:#4ade80; color:#000; }
-#wrongToast { background:#ef4444; color:#fff; }
-#puToast { background:#f59e0b; color:#000; }
-#comboToast { background:#a78bfa; color:#000; font-size:20px; }
-</style>
-<style>.game-reading-links{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:center;max-width:520px;margin:12px auto;font:12px/1.5 system-ui,sans-serif;letter-spacing:normal;pointer-events:auto;flex-shrink:0}.game-reading-links a{color:#f4ddb4;text-decoration:underline;text-underline-offset:3px;padding:3px}.game-reading-links a:focus-visible{outline:2px solid #f4ddb4;outline-offset:3px}</style>
-<style>
-  canvas{min-height:0}
-  #overlay,#pauseOverlay,#helpOverlay{background:rgba(5,8,18,.985)}
-  #overlay .ov-sub,#overlay .mode-btn:not(.active),#overlay .cat-btn:not(.active){color:#acb7cd}
-  .hud-label,#timerLabel,#diffSection>div:first-child,#catSection>div:first-child{color:#91a6c9!important}
-  #overlay .mode-btn{white-space:nowrap}
-  @media(max-height:350px) and (orientation:landscape){
-    #overlay #ovMsg{display:none}
-    #overlay #diffSection .ov-modes{margin:0}
-    #overlay #ovTitle{font-size:21px}
-  }
-  #overlay,#helpOverlay,#pauseOverlay{justify-content:safe center;overflow-y:auto;overscroll-behavior:contain}
-  #overlay>*,#helpOverlay>*,#pauseOverlay>*{flex-shrink:0}
-  #currentWord{min-width:0;letter-spacing:clamp(1px,1vw,5px);font-size:clamp(16px,5.4vw,22px)}
-  @media(max-width:425px){
-    #hud{padding:5px 6px;gap:4px}.hud-box{min-width:38px}.hud-val{font-size:16px}
-    .hud-label,#timerLabel{font-size:9px;letter-spacing:.3px}#hudBtns{gap:3px}
-    #wordBar{padding:5px;gap:5px}.wb-btn,#backspaceBtn{padding:9px 10px}
-    #overlay{padding:12px;gap:10px}.cat-btn{padding:7px 10px}
-  }
-  @media(max-height:540px){
-    #overlay,#helpOverlay,#pauseOverlay{gap:6px;padding:10px 14px}
-    .ov-title{font-size:26px}.ov-sub{line-height:1.3;font-size:13px}
-    #overlay .game-reading-links{margin:0 auto}
-    #overlay .mode-btn{padding:4px 10px}.mode-btn .mode-icon{display:inline;font-size:14px}
-    .big-btn,.pm-btn{padding:9px 26px;font-size:15px}
-    .cat-btn{padding:6px 9px}#powerupBar{padding:3px 10px}
-    #wordBar{min-height:40px;padding:3px 8px}.pu-btn{height:32px}
-  }
+[hidden]{display:none!important} .speaker{padding:8px}
 </style>
 </head>
 <body>
 
+<main id="playArea" inert><div class="board">
 <div id="hud">
   <div class="hud-box">
     <span class="hud-label">SCORE</span>
@@ -250,9 +200,9 @@ canvas { width:100%; max-width:480px; flex:1; display:block; touch-action:none; 
   </div>
   <div id="hudBtns">
     <button class="hud-icon-btn" id="backBtn" title="Back" onclick="goHome()">←</button>
-    <button class="hud-icon-btn" id="helpBtn" title="How to Play (H)" onclick="openHelp()">❓</button>
+    <button class="hud-icon-btn" id="helpBtn" title="How to Play (H)" onclick="openHelp()">?</button>
     <button class="hud-icon-btn" id="pauseBtn" title="Pause (P)" onclick="togglePause()">⏸</button>
-    <button class="hud-icon-btn" id="fsBtn" title="Fullscreen (F)" onclick="toggleFullscreen()">⛶</button>
+    <button class="hud-icon-btn" id="fsBtn" aria-label="Fullscreen" title="Fullscreen (F)" onclick="toggleFullscreen()">⛶</button>
   </div>
 </div>
 
@@ -269,75 +219,90 @@ canvas { width:100%; max-width:480px; flex:1; display:block; touch-action:none; 
   </button>
 </div>
 
-<canvas id="gameCanvas"></canvas>
+<canvas id="gameCanvas" aria-label="Falling letter tiles. Tap letters or type a word, then press Enter or GO."></canvas>
 
 <div id="wordBar">
-  <button class="wb-btn" id="clearBtn" onclick="clearWord()">✕</button>
-  <div id="currentWord"></div>
-  <button class="wb-btn" id="backspaceBtn" onclick="backspaceLetter()">⌫</button>
+  <button class="wb-btn" id="clearBtn" aria-label="Clear word" onclick="clearWord()">✕</button>
+  <div id="currentWord" aria-live="polite"></div>
+  <button class="wb-btn" id="backspaceBtn" aria-label="Remove last letter" onclick="backspaceLetter()">⌫</button>
   <button class="wb-btn" id="submitBtn" onclick="submitWord()">✓ GO</button>
 </div>
-<div id="kbHint" style="width:100%;max-width:480px;text-align:center;padding:2px;color:#2a3150;font-size:10px;letter-spacing:1px;flex-shrink:0;background:#080b14">⌨ TYPE LETTERS · BACKSPACE · ENTER TO SUBMIT</div>
-
+<div id="kbHint">Type letters · Backspace to undo · Enter to submit</div>
+</div>
+<aside id="log" aria-label="Word history">
+ <div class="wf-title">Word <em>Fall</em></div>
+ <div class="log-card">
+  <div class="small-label">Words found · <span id="wordTotal">0</span></div>
+  <ol id="recentWords"></ol>
+  <div class="small-label">Combo tip</div>
+  <p>Spell another word within six seconds to build a multiplier up to 8×.</p>
+ </div>
+ <div class="game-reading-links"><a href="../guides/word-fall.html">Full guide</a><a href="gameindex.html">All games</a></div>
+</aside>
+</main>
 <div id="freezeOverlay"></div>
 
 <!-- MAIN OVERLAY (start / game over / category select) -->
 <!-- PAUSE OVERLAY -->
 <div id="pauseOverlay">
-  <div class="ov-title">⏸ PAUSED</div>
+  <div class="ov-title">Paused</div>
   <div class="pause-menu">
     <button class="pm-btn pm-resume" onclick="togglePause()">▶ Resume</button>
-    <div class="pm-divider"></div>
-    <button class="pm-btn pm-retry" onclick="retryFromPause()">🔄 Retry</button>
-    <button class="pm-btn pm-home" onclick="goHome()">🏠 Home</button>
+    <button class="speaker" aria-label="Sound" onclick="toggleSound()"></button>
+    <button class="pm-btn pm-retry" onclick="retryFromPause()">Retry</button>
+    <button class="pm-btn pm-home" onclick="goHome()">All games</button>
   </div>
 </div>
 
 <!-- MAIN OVERLAY (start / game over) -->
 <div id="overlay">
-  <div class="ov-title" id="ovTitle">WordFall</div>
-  <p class="ov-sub" id="ovMsg">Tap letters to spell words before time runs out.<br>Longer words = more points + bonus time!</p>
-
-  <nav class="game-reading-links" aria-label="Game guide and site information"><a href="../guides/word-fall.html">Full guide &amp; strategy</a><a href="../games/gameindex.html">All games</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav>
-<!-- DIFFICULTY -->
-  <div id="diffSection">
-    <div style="color:#3d4f70;font-size:11px;letter-spacing:1px;margin-bottom:6px;text-align:center">DIFFICULTY</div>
-    <div class="ov-modes">
-      <div class="mode-btn active" id="mEasy" onclick="setMode('easy')"><span class="mode-icon">🌱</span>Easy</div>
-      <div class="mode-btn" id="mMedium" onclick="setMode('medium')"><span class="mode-icon">🔥</span>Medium</div>
-      <div class="mode-btn" id="mHard" onclick="setMode('hard')"><span class="mode-icon">💀</span>Hard</div>
+ <div class="launch">
+  <div class="mast">
+    <div class="tilelogo" aria-hidden="true"><span>C</span><span>A</span><span>T</span></div>
+    <h1 id="ovTitle">Word <em>Fall</em></h1>
+    <p class="ov-sub" id="ovMsg">Catch falling letters. Spell a word of three or more to win back time.</p>
+    <div id="bestBefore" class="mast-stat"></div>
+    <div class="round-stats" id="summary" hidden>
+      <div class="ov-stat" id="finalScore">Points<span id="finalScoreVal">0</span></div>
+      <div class="ov-stat" id="finalWords">Words<span id="finalWordsVal">0</span></div>
+      <div class="ov-stat" id="finalHigh">Best<span id="finalHighVal">0</span></div>
     </div>
+    <nav class="game-reading-links" aria-label="Game guide and site information"><a href="../guides/word-fall.html">Strategy guide</a><a href="gameindex.html">All games</a><a href="../privacy.html">Privacy</a></nav>
   </div>
-
-  <!-- CATEGORY -->
-  <div id="catSection">
-    <div style="color:#3d4f70;font-size:11px;letter-spacing:1px;margin-bottom:6px;text-align:center">CATEGORY</div>
-    <div class="ov-cats">
-      <div class="cat-btn active" id="catAll" onclick="setCat('all')">🌍 All</div>
-      <div class="cat-btn" id="catAnimals" onclick="setCat('animals')">🐾 Animals</div>
-      <div class="cat-btn" id="catFood" onclick="setCat('food')">🍕 Food</div>
-      <div class="cat-btn" id="catNature" onclick="setCat('nature')">🌿 Nature</div>
-      <div class="cat-btn" id="catSports" onclick="setCat('sports')">⚽ Sports</div>
-      <div class="cat-btn" id="catTech" onclick="setCat('tech')">💻 Tech</div>
+  <div class="deck">
+    <section id="diffSection" aria-label="Difficulty">
+      <h2>Difficulty</h2>
+      <div class="choices">
+        <button type="button" class="mode-btn active" id="mEasy" aria-pressed="true" onclick="setMode('easy')">Easy<small>25 sec</small></button>
+        <button type="button" class="mode-btn" id="mMedium" aria-pressed="false" onclick="setMode('medium')">Medium<small>20 sec</small></button>
+        <button type="button" class="mode-btn" id="mHard" aria-pressed="false" onclick="setMode('hard')">Hard<small>15 sec</small></button>
+      </div>
+    </section>
+    <section id="catSection" aria-label="Word theme">
+      <h2>Word theme</h2>
+      <div class="choices">
+        <button class="cat-btn active" id="catAll" aria-pressed="true" onclick="setCat('all')">All</button>
+        <button class="cat-btn" id="catAnimals" aria-pressed="false" onclick="setCat('animals')">Animals</button>
+        <button class="cat-btn" id="catFood" aria-pressed="false" onclick="setCat('food')">Food</button>
+        <button class="cat-btn" id="catNature" aria-pressed="false" onclick="setCat('nature')">Nature</button>
+        <button class="cat-btn" id="catSports" aria-pressed="false" onclick="setCat('sports')">Sports</button>
+        <button class="cat-btn" id="catTech" aria-pressed="false" onclick="setCat('tech')">Tech</button>
+      </div>
+    </section>
+    <div class="launch-actions">
+      <button class="big-btn" id="startBtn" onclick="startGame()"><svg width="17" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 1.5 19 10 4 18.5Z"/></svg> Play</button>
+      <button class="speaker" aria-label="Sound" aria-pressed="true" onclick="toggleSound()"></button>
     </div>
+    <div class="aux-actions"><button id="helpBtnMenu" onclick="openHelp()">How to play</button><button id="homeBtn" style="display:none" onclick="goHome()">All games</button></div>
   </div>
-
-  <!-- FINAL STATS (hidden on start) -->
-  <div class="ov-stat" id="finalScore" style="display:none">Score: <span id="finalScoreVal">0</span></div>
-  <div class="ov-stat" id="finalWords" style="display:none">Words: <span id="finalWordsVal">0</span></div>
-  <div class="ov-stat" id="finalHigh" style="display:none">Best: <span id="finalHighVal">0</span></div>
-
-  <!-- Action buttons -->
-  <button class="big-btn" id="startBtn" onclick="startGame()">▶ PLAY</button>
-  <button class="pm-btn pm-home" id="helpBtnMenu" style="width:220px;margin-top:2px;background:#0f1322;color:#38bdf8;border:1.5px solid #1e2540" onclick="openHelp()">❓ How to Play</button>
-  <button class="pm-btn pm-home" id="homeBtn" style="display:none;width:220px;margin-top:2px" onclick="goHome()">🏠 Home</button>
+ </div>
 </div>
 
 <!-- HELP OVERLAY -->
 <div id="helpOverlay">
-  <div class="ov-title">❓ HOW TO PLAY</div>
+  <div class="ov-title">How to play</div>
   <div class="help-body">
-    Letters fall from the top — tap them in order to spell a word, then hit <b>✓ GO</b> to submit it. Words of <b>3+ letters</b> count; longer words score more and add more time.<br><br>
+    Letters fall from the top — tap them in order to spell a word, then hit <b>✓ GO</b> to submit it. Build words of <b>3 to 7 letters</b>. Longer words score more and add more time. A theme changes which letters are likely to fall. You can still play common words.<br><br>
     <b>Controls</b><br>
     Tap letter tiles to select them · <span class="help-key">⌫</span> removes the last letter · <span class="help-key">✕</span> clears the word.<br>
     On a keyboard: type letters directly, <span class="help-key">Enter</span> submits, <span class="help-key">Backspace</span> deletes, <span class="help-key">Esc</span> clears (or resumes if paused), <span class="help-key">P</span> pauses, <span class="help-key">F</span> toggles fullscreen.<br><br>
@@ -352,92 +317,124 @@ canvas { width:100%; max-width:480px; flex:1; display:block; touch-action:none; 
 </div>
 
 <!-- TOASTS -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="toast" id="wrongToast"></div>
 <div class="toast" id="puToast"></div>
 <div class="toast" id="comboToast"></div>
 
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  WORD LISTS — loaded from words.json (keep in same folder as HTML)
-// ══════════════════════════════════════════════════════════════════
-let WORD_DB = { all:new Set(), animals:new Set(), food:new Set(), nature:new Set(), sports:new Set(), tech:new Set() };
-let wordsLoaded = false;
+// The local dictionary is embedded so the same themes work in a downloaded copy.
+const WORD_DB=Object.fromEntries(Object.entries({"all":["ability","able","about","above","abroad","absence","abuse","accent","access","accord","account","ace","ache","achieve","acquire","acre","across","act","action","actor","actual","acute","adapt","add","address","admit","adopt","adult","advance","advice","affect","afford","afraid","after","again","age","agenda","agent","ago","agree","ahead","aid","aim","air","alarm","album","ale","alert","alike","alley","allow","almost","alone","along","also","alter","always","amazing","among","amount","ancient","angel","anger","angle","angry","animal","ankle","annual","another","answer","ant","anybody","anyway","ape","appear","apple","apply","arc","arch","archive","are","area","argue","arise","ark","arm","armor","arrive","arrow","art","article","ash","aside","ask","assault","asset","atom","atone","attack","attempt","attract","aunt","auto","autumn","avenue","avoid","awake","aware","away","awe","awesome","awful","axe","aye","back","backed","bad","badge","badly","bag","bail","bait","bake","balance","bald","ball","ban","band","bane","bang","bank","bar","bare","bark","barn","base","basic","bat","bath","battery","battle","bay","beach","bead","beam","bean","bear","beard","beast","beat","beauty","became","because","become","bed","bedroom","been","beer","before","began","begin","behind","being","belief","believe","bell","belong","below","belt","bench","beneath","berry","beside","best","better","between","beyond","bicycle","big","bird","birth","bison","bit","bite","black","blade","blame","blank","blast","blaze","bleed","blend","bless","blind","block","blood","bloom","blow","blown","blue","board","boat","bold","bond","bone","bonus","book","boom","boost","boot","bore","born","both","bother","bottle","bottom","bought","bow","bowl","box","boxer","boy","brag","brain","brand","brave","bread","break","breath","brew","bride","bridge","brief","bright","bring","brink","brisk","broad","broken","brood","brook","brother","brought","brow","brush","bubble","bucket","bud","budget","bug","build","built","bulk","bull","bump","bun","bunch","burn","burst","bus","button","buy","byte","cab","cabin","cabinet","cage","cake","call","called","calm","came","camera","camp","can","candy","cane","cannot","cap","capable","captain","capture","car","card","care","cart","case","cash","cast","castle","cat","caught","cave","cedar","cell","center","century","certain","chair","chalk","change","chaos","chapter","charge","charity","charm","chart","chase","chat","check","cheek","cheer","chess","chest","chew","chicken","chief","child","chip","choice","choir","choose","chop","civic","civil","claim","clam","clap","class","clay","clean","clear","clerk","clever","click","client","cliff","clip","close","closed","cloth","cloud","club","coach","coal","coat","cob","code","coffee","coil","coin","cold","collar","column","combat","come","comet","comic","coming","comma","command","common","compete","complex","concept","concern","connect","contain","control","cook","cool","cop","cope","copy","coral","cord","core","corn","cost","cot","cotton","count","country","couple","courageous","course","cover","covered","cozy","craft","crane","crash","cream","create","creek","crew","crime","crisis","crisp","crop","cross","crow","crowd","crown","crude","cruel","crush","cub","culture","cup","curious","curl","curtain","curve","cushion","custom","cut","cute","cycle","dad","daily","dam","damage","dance","danger","dare","dark","dart","dash","date","dawn","daylight","dead","deal","dear","debate","debt","decay","decide","deck","deep","deer","defeat","defence","defense","define","delay","deliver","delta","demand","dense","density","deny","depend","depot","depth","desire","desk","detail","develop","devote","dice","dig","digit","digital","dim","dime","dinner","dip","dire","direct","dirt","dirty","disk","display","disturb","dive","diverse","divide","dizzy","dock","dodge","doe","dog","dolphin","domain","dome","done","door","dose","dot","double","dove","down","drama","drape","draw","drawing","dream","dress","drew","drift","drill","drip","drive","driven","drop","drown","drum","dry","dual","dub","dug","dune","duo","during","dusk","dust","duty","dwarf","dwell","dynamic","each","eager","eagle","ear","early","earn","earning","earth","ease","east","eat","economy","edge","effort","egg","eight","either","elderly","element","elf","elite","elm","embassy","embrace","emotion","emperor","empire","empty","enable","end","enemy","energy","engage","engine","enjoy","enjoyed","ensure","enter","entered","entry","epic","equal","era","error","escape","essay","estate","eve","even","evening","event","ever","every","evident","evil","evolve","exact","exactly","exam","except","exist","expand","expect","expense","expert","explain","explore","export","extend","extra","extreme","eye","fable","face","fact","factory","fail","fair","fake","fall","fallen","fame","family","famous","fan","fancy","fantasy","far","farm","fashion","fast","fat","fatal","fate","father","fear","feast","feat","feature","fed","feed","feel","feet","fell","felt","fetch","fever","few","fewer","fiction","fig","fight","figure","file","fill","film","filter","final","finally","find","fine","finger","fire","firm","first","fish","fist","fit","fitness","five","fix","fixed","flag","flame","flank","flare","flash","flask","flat","flaw","flea","flesh","flew","flick","fling","flip","flock","floor","flora","flour","flow","flower","flowing","flute","fly","foam","focus","foe","fog","fold","follow","fond","food","fool","foot","force","ford","foreign","forest","forever","forge","fork","form","formal","fort","forth","foster","foul","found","four","fox","frame","frank","fraud","free","freedom","frog","front","frost","froze","fruit","fry","fuel","full","fully","fun","fund","funny","fur","furnish","fuse","future","gain","gale","game","gang","gap","garden","gas","gate","gateway","gather","gave","gaze","gear","gene","gentle","genuine","getting","giant","gift","girl","give","given","glad","glass","glimpse","global","globe","gloom","glory","glove","glow","glowing","glue","goal","god","going","gold","golden","golf","gone","good","got","govern","gown","grab","grace","grade","grain","grand","grant","grasp","grass","grave","gravity","gray","graze","great","greed","green","greet","grew","grid","grief","grill","grin","grip","groan","groom","groping","ground","group","grove","grow","growth","guard","guide","gulf","gum","gun","gust","gusto","gut","guy","habit","had","hail","hair","half","hall","halt","ham","hand","handle","hang","happy","hard","harm","harmony","harp","harsh","harvest","hash","hat","hate","have","haven","having","hawk","hay","haze","head","heal","healing","health","heap","hear","heart","heat","heavy","hedge","heel","height","held","helm","help","hem","her","hero","heron","hidden","high","higher","highway","hill","him","hint","hire","history","hit","hobby","hog","hold","holding","hole","holiday","holly","home","honest","honey","hood","hook","hop","hope","horizon","horn","horse","host","hostile","hot","hotel","hound","hour","house","how","hub","hug","hum","human","humid","humor","hump","hunger","hunt","hunter","hurry","hurt","husk","hut","ice","idle","ill","image","imagine","impact","imply","import","improve","inch","include","income","infer","initial","ink","inner","input","inside","invest","iron","issue","ivory","ivy","jade","jail","jam","jar","jaw","jelly","jest","jet","jewel","join","joined","joke","journey","joy","jug","juice","juicy","jump","jumpy","junior","just","justice","keen","keep","keeper","keeping","keg","key","kid","kin","kind","king","kingdom","kit","kneel","knew","knife","knight","knock","knot","know","knowing","known","lab","label","lace","lag","laid","lake","lamp","land","lane","lap","large","laser","last","late","later","laugh","launch","law","lawn","lay","layer","lead","leader","leaf","lean","leap","learn","learned","least","leave","led","left","leg","legal","leisure","lemon","lend","lens","level","liar","library","lid","life","lift","light","like","lime","limit","limited","limp","line","link","linking","lion","lip","list","lit","live","liver","living","lizard","load","loan","local","lock","lodge","loft","log","logic","long","look","loom","loop","loose","lore","lose","lost","lot","loud","love","lover","low","lower","luck","lucky","lunch","lure","lush","mad","made","magic","mail","main","major","make","maker","male","mall","man","manage","mane","manner","manor","many","map","maple","march","mark","market","marry","mash","mask","massive","master","mat","match","mate","matter","maximum","may","mayor","maze","meal","mean","measure","meat","media","meet","melt","member","memo","men","mention","menu","mercy","merge","merit","mesh","message","met","metal","method","middle","mild","mile","milk","mill","million","mind","mine","minimum","mint","miracle","mirror","miss","missing","mist","mixture","mob","mobile","mode","model","modern","moment","money","month","mood","moon","mop","moral","more","morning","most","mother","mouse","mouth","move","movie","moving","much","mud","muddy","mug","mule","music","must","myself","mystery","myth","nail","name","nap","nation","natural","naval","near","nearly","neck","need","nephew","nerve","net","never","new","news","next","nice","night","nine","noble","nod","node","noise","none","noon","norm","normal","north","nose","not","note","nothing","notice","noun","novel","now","nowhere","nuclear","nude","number","nurse","nut","oak","oar","object","obtain","obvious","occur","odd","offer","office","officer","often","oil","old","olive","once","one","onion","online","only","onset","open","opinion","oppose","option","order","ore","organ","origin","other","out","outer","output","outside","oval","over","overlap","owe","owl","own","pace","package","pad","page","paid","pain","paint","pair","palace","pale","palm","pan","panel","panic","paper","par","parent","park","parking","part","partial","pass","passes","past","pat","patch","patent","path","patient","pause","pave","paw","pawn","pay","payment","peace","peach","peak","pearl","peel","peer","peg","pen","penny","people","perfect","perhaps","period","perk","permit","pest","pet","petal","phase","phone","photo","piano","pick","picking","picture","pie","pig","pile","pill","pilot","pin","pine","pink","pipe","pit","pitch","pixel","pizza","place","plain","plan","plane","plant","plate","play","player","plaza","plead","plow","pluck","plum","plume","plus","pocket","pod","poem","poet","point","polar","pole","police","poll","pond","pool","poor","pop","popular","porch","pork","port","portal","pose","post","poster","pot","pouch","pound","pour","power","pray","prep","present","press","prevent","prey","price","pride","primary","prime","print","prior","private","probe","problem","process","prod","produce","profit","prop","proper","protect","proud","prove","provide","proxy","pub","public","publish","pull","pulp","pump","pun","punch","pup","pupil","pure","purpose","purse","pursue","push","put","qualify","quality","quarter","queen","quest","quick","quickly","quiet","quite","quota","quote","race","radar","radio","rag","rage","raid","rail","rain","raise","raising","rake","rally","ram","ramp","ran","ranch","rang","range","rank","rapid","rare","rash","rat","rate","rather","ratio","rave","raw","ray","reach","react","read","ready","real","reality","really","realm","reap","rear","reason","rebel","receive","record","recover","red","reel","refer","reign","rein","relax","release","rely","removal","rend","render","renew","rent","repay","repeat","replace","require","respond","rest","restore","retire","retired","reverse","reward","rice","rich","rid","ride","rider","ridge","rifle","rig","right","rigid","ring","riot","rip","ripe","rise","risk","risky","rival","river","road","roam","roar","rob","robe","robot","rock","rocket","rocky","rod","role","roll","roof","room","root","rope","rose","rot","rough","roughly","round","route","routine","row","royal","rub","rubber","rug","rugby","ruin","rule","ruler","ruling","rum","run","rush","rust","rut","rye","sadly","safe","sage","said","sail","saint","sake","salad","sale","salt","same","sample","sand","sane","sang","sank","sap","sat","saving","saw","say","scale","scalp","scare","scene","scenery","school","scope","score","scout","sea","seal","seam","search","season","seat","second","secret","section","seed","seek","seem","segment","seize","select","self","send","sent","series","serious","serve","service","set","setting","seven","several","sew","shade","shady","shake","shall","shame","shape","share","sharing","shark","sharp","shear","shed","shelf","shell","shelter","shift","ship","shirt","shock","shoe","shop","shore","short","shot","shout","show","shrug","shut","sick","side","siege","sigh","sight","silence","silk","silver","similar","simple","sin","since","sing","single","sink","sip","sister","sit","site","sixth","sixty","size","ski","skill","skin","skip","skull","sky","slab","slam","slap","slate","slave","sled","sleep","slice","slide","slim","slip","slope","slot","slow","slowly","slug","smart","smell","smile","smoke","smooth","snap","snow","soak","soap","soar","sob","social","society","sock","soft","soil","sold","sole","solve","some","somehow","someone","son","song","soon","soot","sort","soul","soup","sour","south","spa","space","span","speak","spear","speed","spell","spend","spice","spike","spill","spin","spirit","spite","spoken","spoon","sport","spot","spray","spring","squad","square","stable","staff","stage","stain","stale","stamp","stand","star","stare","stark","start","state","station","status","stay","stayed","steel","steep","steer","stem","step","stew","still","stir","stolen","stone","stop","stored","storm","story","stove","stream","street","strict","strong","struck","stuck","study","stupid","style","sub","subject","submit","suburb","success","such","sudden","sugar","suggest","suit","sum","summary","summer","sun","sung","sunk","sunny","sunset","super","supply","support","surely","surface","surge","survive","sustain","swap","swear","sweat","sweep","sweet","swept","swift","swim","sword","system","tab","table","tail","tale","talent","tall","talon","tame","tan","tap","tape","tar","target","task","taste","taught","tax","tea","teach","teak","teal","team","tear","teeth","tell","temple","tempo","ten","tend","tender","tense","tent","tenth","term","test","tested","testing","text","than","thank","thee","them","then","they","thick","thief","thin","thing","think","third","this","thorn","those","thought","three","threw","through","throw","tick","ticket","tide","tie","tiger","tight","tilt","time","tin","tip","tired","tissue","titan","title","toad","today","toe","token","toll","tomb","tone","tonight","top","topmost","tore","torn","toss","total","totally","touch","tough","tour","tourism","toward","towards","tower","town","toxic","toy","trace","track","trade","tragedy","trail","train","trait","trap","travel","tray","treat","tree","trend","trial","tribe","tried","trigger","trim","trip","triple","trouble","truck","true","truly","trust","truth","trying","tub","tuck","tug","tune","tunnel","turn","twice","twist","two","type","typical","typing","ugly","ultra","uncle","under","undo","unify","union","unique","unit","unite","united","unity","unknown","unusual","update","upgrade","upon","upper","upset","urban","urge","urn","usage","use","useful","usual","usually","utmost","utter","vague","vain","vale","valid","valley","valor","value","valve","van","vane","variety","various","vary","vat","veil","vein","vendor","venom","vent","venture","verbal","version","very","vessel","vest","vet","veto","vice","victim","video","view","vigor","village","vine","viral","virus","visible","vision","visit","visual","vital","vivid","vocal","voice","void","volcano","volume","vote","voter","vow","vowel","voyage","wad","wade","wafer","wage","waist","wake","walk","walker","wall","wand","wanted","war","ward","warm","warmth","warn","warning","warp","was","wash","waste","watch","water","wave","wax","weak","wealth","weather","weave","web","wed","weekly","weigh","weird","welcome","weld","well","went","were","west","wet","whale","wheel","where","whereas","which","while","white","who","whole","whose","why","wide","wider","width","wife","wig","wild","will","wilt","win","wind","windy","wine","wing","wink","winter","wire","wired","wisdom","wish","wit","witch","within","woe","wok","wolf","woman","women","wonder","word","wore","work","worked","worker","world","worm","worry","worse","worst","worth","worthy","wound","wrath","wrist","writer","writing","yacht","yam","yarn","yawn","year","yearly","yell","yellow","yew","yoga","you","young","younger","your","youth","zap","zeal","zebra","zero","zilch","zinc","zip","zone","zoo","zoom"],"animals":["adder","alpaca","anaconda","ant","antelope","ape","ass","auk","baboon","badger","barbet","bat","bear","beaver","bee","bird","bison","boa","boar","bonito","bream","buck","budgie","bug","bull","camel","canary","caribou","carp","cat","cheetah","chicken","chimp","chipmunk","chough","cicada","civet","civit","clam","cockatoo","cod","colt","condor","cougar","cow","coyote","crab","crane","crow","cub","deer","dingo","dodo","doe","dog","dolphin","donkey","dove","duck","dugong","eagle","earwig","eel","elephant","elk","emu","ermine","ewe","falcon","fawn","ferret","filly","finch","firefly","flamingo","flea","fly","fox","frog","gannet","gazelle","gecko","gibbon","giraffe","gnat","gnu","goat","godwit","gopher","gorilla","grouse","guppy","hamster","hare","hawk","hedgehog","hen","heron","herring","hippo","hog","honeybee","horse","husky","hyena","ibis","iguan","impala","jackal","jaguar","jay","jerboa","kangaroo","kestrel","kite","koala","koi","kudu","ladybug","lamprey","lapwing","lark","lemur","leopard","lion","lizard","llama","lobster","lynx","macaw","magpie","mallard","mamba","marmot","marten","meerkat","mink","minnow","mole","monkey","moose","moth","mouse","mule","myna","mynah","narwhal","newt","nutria","ocelot","opossum","oriole","oryx","osprey","ostrich","otter","owl","panda","panther","parrot","peacock","pelican","penguin","pewit","pheasant","pig","pigeon","pike","piranha","platypus","plover","pollock","pony","possum","puffin","puma","quahog","quail","rabbit","ram","rat","raven","redbird","reindeer","rhino","roach","robin","rook","rooster","sable","salmon","sardine","sawfish","scorpion","shark","sheep","skunk","skylark","sloth","slug","snail","snake","snapper","sparrow","squid","squirrel","starfish","stoat","stork","sunfish","swan","swift","tapir","tench","terrapin","thrush","tiger","tigress","toad","tortoise","toucan","trout","turtle","urial","viper","vixen","vole","vulture","walleye","walrus","warbler","wasp","weasel","whale","whelk","wildcat","wolf","wombat","worm","wren","yak","zebra"],"food":["aioli","almond","anchovy","apricot","avocado","bacon","banana","basil","basmati","baste","beef","beet","biscuit","blini","blueberry","bolus","borscht","brawn","bread","bream","brine","brioche","broccoli","broil","broth","brownie","bun","butter","cake","candy","capon","caramel","carob","cashew","challah","chard","cherry","chestnut","chili","chips","chive","chop","chorizo","choux","cinnamon","clam","clove","cobbler","cocoa","coconut","compote","confit","cookie","corn","courgette","crab","cracker","cream","crepe","crouton","crumb","cumin","curd","currant","curry","custard","date","dauphin","dill","dip","donut","dough","duck","dumpling","dumplings","edamame","egg","eggplant","emmer","falafel","faroe","farro","fennel","feta","fig","fish","flan","flank","flour","focaccia","fondue","fritter","fudge","ganache","garlic","gazpacho","gelato","ginger","glaze","gluten","gnocchi","goulash","granola","grape","gravy","gruel","guacamole","guava","halva","ham","harissa","hazelnut","herb","honey","hummus","jam","jerky","juice","julep","junket","kale","kasha","kebab","kimchi","kiwi","knish","kumquat","lamb","lard","lasagna","latke","latte","leek","lemon","lentils","lettuce","lime","liver","lobster","lychee","macaron","macaroni","mackerel","mandarin","mango","maple","marmalade","mayo","meatball","melon","milk","mint","miso","mocha","mochi","mousse","muffin","mushroom","mustard","naan","nacho","noodle","nutmeg","oats","okra","omelette","onion","orange","pancakes","paneer","panini","papaya","paprika","parfait","parsley","pasta","pastrami","pastry","pavlova","peach","peanut","pear","pecan","pepper","pesto","pickle","pickles","pie","pistachio","pizza","plantain","plum","polenta","popcorn","pork","potato","pretzel","prune","pudding","pumpkin","quinoa","radish","raisin","ramen","relish","rhubarb","rice","ricotta","rind","risotto","roe","roll","rosemary","rusk","rye","salad","salmon","salsa","salt","samoosa","sardine","sauce","scone","sherbet","shrimp","sorbet","soup","soy","spaghetti","spelt","spice","spinach","squash","squid","steak","stew","streusel","strusel","suet","sugar","sultana","sushi","syrup","taco","taffy","tahini","tamale","tapas","tarragon","tart","tartar","tartlet","tea","tempura","terrine","thyme","tiramisu","toast","tofu","tomato","torte","trifle","truffle","tuna","turnip","tzatziki","udon","umami","vanilla","veal","venison","vinegar","wafer","waffle","walnut","wasabi","wheat","whey","wonton","yam","yeast","yogurt","yolk","zabaione","zucchini"],"nature":["abyss","acorn","agave","alder","algae","amber","arch","arctic","ash","aspen","atoll","atolls","atom","avalanche","balcony","baobab","bark","basalt","bay","bayou","beech","biome","birch","blaze","blizzard","bloom","blossom","bluff","bog","bough","boulder","brine","brook","brush","bud","butte","canal","canoe","canyon","caper","cave","cavern","cay","cedar","channel","clay","cliff","climate","cloud","coal","compost","copse","coral","cosmos","cove","crater","creek","crest","crimson","cypress","dappled","daybreak","delta","desert","dew","drift","driftwood","drought","dune","dunes","dust","earth","ecosystem","ember","estuary","fauna","fen","fern","field","fire","fissure","fjord","flint","flood","flora","flume","foam","fog","foliage","forest","frost","fungi","furrow","gale","gauze","gem","geyser","glacier","glade","globe","gloom","gorge","granite","gravel","greenery","grotto","grove","gust","hail","hammock","harvest","haven","heather","hill","hillside","horizon","humid","humus","ice","iceberg","icicle","igloo","inkjet","inlet","island","islet","ivy","jungle","kelp","knoll","lagoon","lake","lava","lea","leaf","leaves","lichen","light","lightning","limestone","loam","magma","mangrove","maple","marsh","marshland","meadow","metal","mineral","mist","monsoon","moon","moonrise","moss","mountain","mud","mudslide","nature","nebula","night","nightfall","nutrient","oak","ore","outcrop","overgrown","ozone","pasture","patch","pebble","plain","plateau","plume","polar","pollen","pond","pool","prairie","quartz","rain","rainfall","rapids","ravine","redwood","reef","ridge","river","rock","rocky","root","rose","rust","sand","sandbar","savanna","sea","seabird","seashore","season","sedge","seed","sequoia","shingle","shore","shoreline","shrub","silt","sky","slope","snow","snowfall","sod","soil","solstice","spring","stem","steppe","stone","storm","stream","summit","sun","sunrise","sunset","swamp","swampland","thicket","thorn","thunder","tide","tornado","trail","tropics","tundra","twilight","upland","vale","valley","vapor","verdant","vine","vista","volcano","water","waterfall","wave","wetland","wheat","whirlpool","wilderness","wildfire","wind","wood","woodlands","woods"],"sports":["ace","aerobics","agile","angler","archer","archery","arrow","athletic","athlon","backstroke","badminton","ball","base","baseball","basketball","bat","baton","batter","batting","bench","biathlon","block","blocker","bouldering","bout","bow","bowler","box","boxer","boxing","breakfall","caddie","canoe","canter","capper","carry","catch","chip","climbing","clinch","club","coach","coaching","comeback","court","crawl","cricket","croquet","crouch","cudgel","cycle","cycling","dart","defense","derby","discus","dive","draft","dribble","drill","drive","dunk","endzone","exercise","fanfare","fence","fencer","fencing","field","fielder","fitness","flank","flicker","foil","football","footballer","footrace","footwork","foul","frame","freestyle","gallop","game","games","goal","goalie","golf","grappling","grip","guard","gym","hammer","handball","hardcourt","heat","heptathlon","hit","hitter","hop","hurdle","hurdles","hurling","ironman","jab","javelin","jockey","jocund","jog","jogging","joust","judge","jumper","karate","kayak","kayaker","keeper","kick","lacrosse","lane","lap","leaper","leapfrog","lineman","loft","luge","lunging","mallet","marathon","martial","match","maxout","medal","midfield","motocross","movement","net","netball","oar","obstacle","offense","overtime","paddle","paddler","pageant","pairing","par","parkour","parry","pass","patrol","penalty","pentathlon","pit","pitch","pitching","pivot","placer","platform","play","playback","playoff","plunging","podium","polearm","polo","pool","power","practice","press","prone","prowl","puck","punt","punting","putter","qualify","race","racecourse","racer","racquet","rafter","rally","ranger","reach","rebound","referee","regatta","regime","relay","resting","rider","rink","rodeo","roll","rope","roping","rower","rowing","rugby","run","runner","rush","sailing","save","score","serve","shot","sideline","ski","skill","slam","slip","snowboard","soccer","speedway","spin","spinning","sprint","sprinting","squad","squash","stake","stamina","starting","strategy","stretching","stroke","surfboard","swerving","swim","swimming","tackle","team","teamwork","tee","tennis","throwing","toss","touchdown","training","tramp","trampoline","trap","traverse","trial","triathlon","turf","turnover","umpire","underdog","vault","volley","volleyball","weight","win","wrestle","wrestling"],"tech":["accelerate","access","accordion","agile","algo","algorithm","anchor","annotate","antivirus","app","argument","array","automate","backend","backtrack","bandwidth","bash","benchmark","beta","binary","bit","bitstream","blob","blockchain","boolean","boot","bootstrap","bot","branch","breakpoint","bridge","broadcast","buffer","bug","byte","bytecode","cache","call","callback","cascading","checksum","chip","chrome","cipher","client","cloud","code","codebase","commit","compile","compiler","component","compress","container","cookie","core","cpu","crawl","crontab","css","curl","cursor","daemon","data","database","datatype","debug","debugging","deploy","deployment","disk","dispatch","distribute","dns","docker","domain","driver","echo","editor","embed","endpoint","engine","enumerate","event","exception","exec","feed","fetch","file","filesystem","filter","firmware","flowchart","fork","formatter","frame","framework","frontend","fullstack","function","garbage","gateway","generate","gif","gigabyte","github","gpu","graph","grid","gui","hack","hash","hashmap","header","heap","heroku","hex","hosting","html","http","hub","hyperlink","icon","ide","import","index","init","initialize","input","instance","integrate","interface","iterate","java","javascript","json","kafka","kernel","kotlin","lambda","lan","latency","layer","lifecycle","link","linker","linter","list","load","loader","localhost","lock","log","loop","markdown","megabyte","memory","menu","mesh","method","middleware","migration","minifier","mobile","mode","model","module","mutation","mutex","namespace","net","networking","nginx","node","normalize","null","object","online","open","overflow","overhead","pack","packet","page","parameter","parse","parsing","patch","path","payload","php","ping","pipe","pipeline","pixel","plug","plugin","png","pointer","poll","port","portal","post","prototype","proxy","push","python","query","queue","ram","read","recursion","refactor","regex","render","repo","repository","responsive","rest","root","route","router","ruby","runtime","rust","safe","save","scaffold","scan","schema","script","scrum","sdk","search","secure","seek","send","serialize","serve","server","serverless","shell","signal","singleton","skip","slim","snippet","socket","software","sort","sorting","source","span","spark","spec","spring","sprint","sql","stack","state","stdio","stop","stream","struct","stylesheet","subclass","svg","swift","sync","syntax","system","table","tail","target","task","tcp","telemetry","template","terminal","test","text","thread","threading","tick","tile","time","timestamp","token","tokenize","trace","train","transpile","tuple","type","typescript","unix","upload","url","usb","user","valid","validate","value","variable","vector","versioning","vertex","view","viewport","virtual","virus","void","vpn","warn","watch","websocket","widget","window","wire","word","work","worker","write","xml","yaml","zero","zipped"]}).map(([k,words])=>[k,new Set(words)]));
+for(const list of Object.values(WORD_DB))for(const word of list)WORD_DB.all.add(word);
+// A pending resume can still report "suspended" when a player immediately mutes.
+// Honour the newest intent even if earlier browser promises finish out of order.
+const requestAudioState = (() => {
+  const latest = new WeakMap();
+  function set(ctx, on) {
+    if (!ctx || ctx.state === 'closed') return;
+    const prev = latest.get(ctx);
+    if (prev?.pending ? prev.on === on : ctx.state === (on ? 'running' : 'suspended')) return;
+    const request = {on, pending:true};
+    latest.set(ctx, request);
+    try {
+      const next = on ? ctx.resume() : ctx.suspend();
+      next.then(() => {
+        request.pending = false;
+        const current = latest.get(ctx);
+        if (!current.pending && current.on !== on) set(ctx, current.on);
+      }).catch(() => { request.pending = false; });
+    } catch { request.pending = false; }
+  }
+  return set;
+})();
+// One short embedded bank of generated game sound effects, loaded on a user gesture.
+const sounds=(()=>{
+  const cues={"start": [0.12, 0.28], "ping": [0.52, 0.64], "bonus": [1.28, 1.64], "hurt": [3.04, 0.82]};
+  const voices=new Set();
+  let ctx,buffer,ticket=0,decoding=false,muted=false;
+  function getAudio(){
+    if(muted||document.hidden)return;
+    try{
+      if(!ctx){
+        const Audio=window.AudioContext||window.webkitAudioContext;
+        if(!Audio)return;
+        ctx=new Audio();
+      }
+      requestAudioState(ctx,true);
+      if(!buffer&&!decoding){
+        decoding=true;
+        const own=ctx,id=ticket;
+        const packed=atob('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');
+        const raw=new Uint8Array(packed.length);
+        for(let i=0;i<raw.length;i++)raw[i]=packed.charCodeAt(i);
+        own.decodeAudioData(raw.buffer).then(audio=>{
+          if(ctx!==own||id!==ticket)return;
+          if(audio.length>0&&audio.numberOfChannels>0&&Object.values(cues).every(([start,len])=>start>=0&&len>0&&start+len<=audio.duration)){
+            buffer=audio;
+          }
+        }).catch(()=>{}).finally(()=>{if(id===ticket)decoding=false});
+      }
+      return ctx;
+    }catch{}
+  }
+  function quiet(){
+    for(const v of voices){
+      try{v.onended=null;v.stop();v.disconnect();v.gainNode.disconnect()}catch{}
+    }
+    voices.clear();requestAudioState(ctx,false);
+  }
+  function play(key='start',volume=.5,rate=1){
+    if(muted||document.hidden)return;
+    const c=getAudio(),bounds=cues[key];
+    if(!c||!buffer||!bounds||voices.size>=6)return;
+    try{
+      const v=c.createBufferSource(),gain=c.createGain();
+      v.buffer=buffer;v.playbackRate.value=rate;v.gainNode=gain;
+      gain.gain.value=volume;v.connect(gain);gain.connect(c.destination);
+      v.onended=()=>{voices.delete(v);v.disconnect();gain.disconnect()};
+      voices.add(v);
+      v.start(0,bounds[0],bounds[1]);
+    }catch{}
+  }
+  function setMuted(value){muted=!!value;if(muted)quiet();else getAudio()}
+  function shutDown(){
+    quiet();ticket++;decoding=false;
+    const own=ctx;ctx=null;buffer=null;
+    if(own&&own.state!=='closed')try{own.close().catch(()=>{})}catch{}
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet()});
+  window.addEventListener('pagehide',shutDown);
+  return {play,quiet,getAudio,setMuted};
+})();
 
-fetch('words.json')
-  .then(r => r.json())
-  .then(data => {
-    for (const cat in data) WORD_DB[cat] = new Set(data[cat]);
-    wordsLoaded = true;
-    console.log('[WordFall] Loaded', Object.entries(data).map(([k,v])=>k+':'+v.length).join(' | '));
-  })
-  .catch(() => {
-    // Fallback: small built-in list if words.json is missing
-    console.warn('[WordFall] words.json not found — using built-in fallback');
-    const fallback = ["cat","bat","hat","can","tan","ban","man","pan","bad","had","lad","mad","sad","big","dig","fig","pig","wig","bit","fit","hit","sit","wit","hop","mop","top","pop","cop","run","fun","sun","bun","gun","hug","bug","mug","jug","rug","tug","age","ace","ice","use","owe","ore","aim","aid","air","oak","owl","eye","ear","eat","map","cap","lap","nap","rap","tap","gap","sap","yap","zap","bed","fed","led","red","wed","net","set","wet","bet","get","jet","let","met","pet","vet","bog","cog","dog","fog","hog","jog","log","cot","dot","got","hot","lot","not","pot","rot","tot","box","fox","mix","fix","six","wax","tax","lax","pay","day","say","lay","may","ray","bay","hay","way","key","see","bee","fee","lee","tee","wee","die","lie","pie","tie","via","rye","dye","bye","awe","axe","ale","ape","are","ate","eve","one",
-    "able","back","ball","band","bare","base","bath","bead","bean","bear","beat","bell","best","bird","bite","blue","boat","bold","bone","book","boom","boot","bore","born","bowl","burn","byte","cage","cake","call","calm","came","camp","cane","card","care","cart","case","cash","cast","cave","cell","chat","chip","chop","clap","clay","clip","club","coal","coat","code","coin","cold","come","cook","cool","copy","cord","core","corn","cost","cozy","curl","cute","dare","dark","dart","dash","date","dead","deal","dear","debt","deck","deep","deny","desk","dice","dime","dirt","disk","dive","dock","dome","done","door","dose","dove","down","draw","drip","drop","drum","dune","dusk","dust","duty","earn","ease","east","edge","even","ever","evil","face","fact","fail","fair","fake","fall","fame","farm","fast","fate","fear","feat","feed","feel","feet","file","fill","film","find","fine","fire","firm","fish","fist","five","flag","flat","flew","flip","flow","foam","fold","fond","food","fool","foot","fork","form","fort","four","free","frog","fuel","full","fund","fuse","gain","gale","game","gate","gave","gear","gift","girl","give","glad","glow","glue","goal","gold","golf","gone","good","gown","grab","gray","grew","grin","grip","grow","gulf","gust","hail","hair","half","hall","hand","hang","hard","harm","hash","hate","have","hawk","haze","head","heal","hear","heat","heel","held","help","hero","high","hill","hint","hire","hold","hole","home","hood","hook","hope","horn","host","hour","hunt","hurt","idle","inch","iron","jade","jail","jest","join","joke","jump","just","keen","keep","kind","king","knew","knot","know","lace","lake","lamp","land","lane","last","late","lawn","lead","leaf","lean","left","lend","life","lift","like","lime","line","link","lion","list","live","load","loan","lock","loft","long","look","loom","loop","lose","lost","loud","love","luck","lure","made","mail","main","make","male","mall","mane","many","mark","mash","mask","mate","maze","meal","mean","meat","meet","melt","mild","mile","milk","mill","mind","mine","mint","miss","mist","mode","mood","moon","more","most","move","much","must","myth","nail","name","near","neck","need","news","next","nice","nine","node","none","noon","norm","nose","note","noun","once","only","open","oval","over","pace","page","paid","pain","pair","pale","palm","park","part","pass","past","path","pave","peak","peel","peer","pest","pick","pile","pill","pine","pink","pipe","plan","play","plow","plum","plus","poem","pole","poll","pond","pool","poor","pork","port","pose","post","pour","pray","pull","pump","pure","push","race","rage","raid","rail","rain","rake","rang","rank","rare","rash","rate","rave","read","real","reap","rear","reel","rely","rent","rest","rice","rich","ride","ring","riot","ripe","rise","risk","road","roam","roar","robe","rock","role","roll","roof","room","root","rope","rose","ruin","rule","rush","rust","safe","sage","sail","sale","salt","same","sand","sane","sang","seal","seam","seat","seed","seek","self","send","sent","shed","ship","shoe","shop","shot","show","shut","sick","side","sigh","silk","sing","sink","site","size","skin","skip","slim","slip","slow","snap","snow","soak","soap","soar","sock","soft","soil","sold","sole","some","song","soon","sort","soul","soup","sour","spin","spot","star","stay","stem","step","stir","stop","such","suit","swap","swim","tail","tale","tall","tame","tape","task","team","tear","tell","tend","tent","term","test","text","tick","tide","tilt","time","toad","toll","tone","tore","torn","toss","tour","town","trap","tray","tree","trim","trip","true","tuck","tune","turn","type","ugly","undo","unit","urge","vain","vane","vary","veil","vein","vent","very","vest","vice","view","vine","void","vote","wade","wage","wake","walk","wall","wand","ward","warm","warn","wash","wave","weak","weld","well","went","were","west","wide","wife","wild","will","wilt","wind","wine","wing","wink","wire","wish","wolf","word","wore","work","worm","yarn","yawn","year","yell","yoga","your","zeal","zero","zinc","zone","zoom"];
-    WORD_DB.all = new Set(fallback);
-    ['animals','food','nature','sports','tech'].forEach(c => WORD_DB[c] = new Set(fallback));
-    wordsLoaded = true;
-  });
-
-// ══════════════════════════════════════════════════════════════════
-//  AUDIO ENGINE — Web Audio API
-// ══════════════════════════════════════════════════════════════════
-let audioCtx = null;
-function getAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  return audioCtx;
+let soundOn=true;
+function updateSoundButtons(){
+  for(const btn of document.querySelectorAll('.speaker')){
+    btn.setAttribute('aria-pressed',soundOn);
+    btn.title=soundOn?'Mute sounds':'Enable sounds';
+    btn.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M3 9v6h4l5 4V5L7 9Z '+(soundOn?'M16 9q3 3 0 6m3-9q6 6 0 12':'M16 9l6 6m0-6-6 6')+'"/></svg>';
+  }
 }
-
-function playTone(freq, type, dur, vol=0.18, decay=0.9) {
-  try {
-    const ac = getAudio();
-    const o = ac.createOscillator();
-    const g = ac.createGain();
-    o.connect(g); g.connect(ac.destination);
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol, ac.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
-    o.start(); o.stop(ac.currentTime + dur);
-  } catch(e) {}
+function toggleSound(){
+  soundOn=!soundOn;
+  sounds.setMuted(!soundOn);
+  updateSoundButtons();
+  if(soundOn)sounds.play();
 }
-
-function playNoise(dur, vol=0.12) {
-  try {
-    const ac = getAudio();
-    const buf = ac.createBuffer(1, ac.sampleRate * dur, ac.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i=0; i<d.length; i++) d[i] = Math.random()*2-1;
-    const s = ac.createBufferSource();
-    const g = ac.createGain();
-    s.buffer = buf; s.connect(g); g.connect(ac.destination);
-    g.gain.setValueAtTime(vol, ac.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
-    s.start(); s.stop(ac.currentTime + dur);
-  } catch(e) {}
-}
-
-const SFX = {
-  tap:     () => playTone(440, 'sine', 0.08, 0.15),
-  deselect:() => playTone(300, 'sine', 0.08, 0.1),
-  correct: () => {
-    playTone(523, 'sine', 0.1, 0.2);
-    setTimeout(()=>playTone(659,'sine',0.1,0.2),80);
-    setTimeout(()=>playTone(784,'sine',0.15,0.25),160);
-  },
-  wrong:   () => { playTone(180,'sawtooth',0.12,0.15); setTimeout(()=>playTone(150,'sawtooth',0.1,0.2),80); },
-  bomb:    () => { playNoise(0.3,0.3); playTone(80,'sine',0.4,0.3); },
-  freeze:  () => { playTone(800,'sine',0.05,0.1); setTimeout(()=>playTone(900,'sine',0.05,0.1),60); setTimeout(()=>playTone(1000,'sine',0.1,0.15),120); },
-  shuffle: () => { for(let i=0;i<5;i++) setTimeout(()=>playTone(200+Math.random()*600,'triangle',0.05,0.08),i*40); },
-  levelup: () => { [523,659,784,1047].forEach((f,i)=>setTimeout(()=>playTone(f,'sine',0.15,0.25),i*100)); },
-  gameover:() => { [400,350,300,200].forEach((f,i)=>setTimeout(()=>playTone(f,'sawtooth',0.2,0.2),i*150)); },
-  combo:   () => playTone(880,'sine',0.12,0.3)
+updateSoundButtons();
+const getAudio=sounds.getAudio;
+const SFX={
+  tap:()=>sounds.play('start',.33,1.2),deselect:()=>sounds.play('start',.24,.84),
+  correct:()=>sounds.play('ping',.5),wrong:()=>sounds.play('hurt',.36,1.38),
+  bomb:()=>sounds.play('hurt',.45),freeze:()=>sounds.play('ping',.38,.75),
+  shuffle:()=>sounds.play('ping',.38,1.26),levelup:()=>sounds.play('bonus',.5),
+  gameover:()=>sounds.play('hurt',.48,.85),combo:()=>sounds.play('start',.25,1.45)
 };
 
+
 function haptic(pattern=[20]) {
-  if (navigator.vibrate) navigator.vibrate(pattern);
+  if (soundOn && navigator.vibrate) navigator.vibrate(pattern);
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -478,6 +475,8 @@ let gamePaused=false;
 let combo=1, comboTimer=0;
 let highScore = 0;
 try { highScore = +localStorage.getItem('wf_high') || 0; } catch {}
+if(highScore>0)document.getElementById('bestBefore').textContent='Personal best · '+highScore.toLocaleString();
+else document.getElementById('bestBefore').hidden=true;
 let powerups = { bomb:2, freeze:1, shuffle:1 };
 let particles = [];
 
@@ -486,11 +485,15 @@ let particles = [];
 // ══════════════════════════════════════════════════════════════════
 function setMode(m) {
   currentMode = m;
+  for(const btn of document.querySelectorAll('.mode-btn')) btn.setAttribute('aria-pressed',btn.id.toLowerCase()==='m'+m);
+  sounds.play('start',.25);
   ['easy','medium','hard'].forEach(x => document.getElementById('m'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active', x===m));
   if(W) recalcCols(); // update column layout preview
 }
 function setCat(c) {
   currentCat = c;
+  for(const btn of document.querySelectorAll('.cat-btn')) btn.setAttribute('aria-pressed',btn.id.toLowerCase()==='cat'+c);
+  sounds.play('start',.25,1.2);
   ['all','animals','food','nature','sports','tech'].forEach(x => {
     const id = 'cat'+x.charAt(0).toUpperCase()+x.slice(1);
     document.getElementById(id).classList.toggle('active', x===c);
@@ -501,10 +504,11 @@ function updatePUBar() {
     const btn = document.getElementById('pu'+p.charAt(0).toUpperCase()+p.slice(1));
     const cnt = document.getElementById('cnt'+p.charAt(0).toUpperCase()+p.slice(1));
     cnt.textContent = powerups[p];
-    btn.classList.toggle('ready', powerups[p]>0);
+    btn.classList.toggle('ready', powerups[p]>0);btn.disabled=powerups[p]<=0;
   });
 }
 function showToast(id, msg, dur=1300) {
+  for(const other of document.querySelectorAll('.toast'))if(other.id!==id)other.style.opacity='0';
   const t = document.getElementById(id);
   t.textContent = msg;
   t.style.opacity = '1';
@@ -520,20 +524,24 @@ function recalcCols() {
   const pad = W * 0.03;
   const step = (W - pad*2) / COLS_N;
   colX = Array.from({length:COLS_N},(_,i)=>pad+step*(i+0.5));
-  colR = Math.min(step*0.41, 28);
+  colR = Math.min(step*.4, Math.max(17,H*.105),38);
 }
 
 function resize() {
   const rect = canvas.getBoundingClientRect();
-  canvas.width  = rect.width  * devicePixelRatio;
-  canvas.height = rect.height * devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
+  const dpr=Math.min(devicePixelRatio||1,2);
+  const pixelW=Math.max(1,Math.round(rect.width*dpr)),pixelH=Math.max(1,Math.round(rect.height*dpr));
+  if(canvas.width!==pixelW||canvas.height!==pixelH){
+    canvas.width=pixelW;canvas.height=pixelH;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
   const oldHeight = H;
   W = rect.width; H = rect.height;
   recalcCols();
   for(const tile of letters){
     tile.x = colX[tile.col];
     if(oldHeight > 0) tile.y *= H / oldHeight;
+    if(tile.selected)tile.y=Math.max(colR,Math.min(H-colR,tile.y));
   }
 }
 
@@ -550,11 +558,7 @@ let activeTargets = [];   // 4-6 words we're guiding towards
 let neededPool   = [];    // letters still needed for those words
 let spawnsSinceRefresh = 0;
 
-function getWordSet() {
-  if (currentCat === 'all') return WORD_DB.all;
-  return new Set([...WORD_DB.all, ...WORD_DB[currentCat]]);
-}
-
+function getWordSet(){ return WORD_DB[currentCat] }
 function canFormWord(word, charPool) {
   const pool = [...charPool];
   for (const c of word) {
@@ -593,11 +597,11 @@ function refreshTargets() {
     const pool = [...visible];
     let overlap = 0;
     for (const c of wUp) { const i=pool.indexOf(c); if(i!==-1){overlap++;pool.splice(i,1);} }
-    candidates.push({ word: w, up: wUp, overlap, need: wUp.length - overlap });
+    candidates.push({word:w, overlap, need:wUp.length-overlap,rank:Math.random()});
   }
 
   // Sort: most overlap first, fewest still-needed second
-  candidates.sort((a,b) => b.overlap-a.overlap || a.need-b.need);
+  candidates.sort((a,b) => b.overlap-a.overlap || a.need-b.need || a.rank-b.rank);
 
   // Take top 6 as targets
   activeTargets = candidates.slice(0, 6).map(c => c.word);
@@ -668,6 +672,13 @@ function spawnRow() {
 //  GAME START / OVER
 // ══════════════════════════════════════════════════════════════════
 function startGame() {
+  if(gameRunning)return;
+  sounds.getAudio();
+  document.getElementById('playArea').inert=false;
+  document.getElementById('recentWords').replaceChildren();
+  document.getElementById('wordTotal').textContent='0';
+  for(const t of document.querySelectorAll('.toast')){clearTimeout(t._to);t.style.opacity='0'}
+  resize();
   sessionGames++;
   const cfg = MODES[currentMode];
   letters=[]; selectedLetters=[]; particles=[];
@@ -679,6 +690,7 @@ function startGame() {
   powerups={bomb:2,freeze:1,shuffle:1};
   activeTargets=[]; neededPool=[]; spawnsSinceRefresh=0;
   recalcCols();
+  openingTiles();
   gameRunning=true;
   document.getElementById('overlay').style.display='none';
   document.getElementById('homeBtn').style.display='none';
@@ -705,7 +717,11 @@ function gameOver() {
 }
 
 function showGameOver() {
-  document.getElementById('ovTitle').textContent='Game Over';
+  document.getElementById('playArea').inert=true;
+  document.getElementById('bestBefore').hidden=true;
+  document.getElementById('summary').hidden=false;
+  document.getElementById('freezeOverlay').style.display='none';
+  document.getElementById('ovTitle').innerHTML='Time <em>up</em>';
   document.getElementById('ovMsg').textContent=`You spelled ${wordsFound} word${wordsFound!==1?'s':''}!`;
   document.getElementById('diffSection').style.display='block';
   document.getElementById('catSection').style.display='block';
@@ -715,7 +731,7 @@ function showGameOver() {
   document.getElementById('finalScoreVal').textContent=score;
   document.getElementById('finalWordsVal').textContent=wordsFound;
   document.getElementById('finalHighVal').textContent=highScore;
-  document.getElementById('startBtn').textContent='▶ PLAY AGAIN';
+  document.getElementById('startBtn').textContent='Play again';
   document.getElementById('homeBtn').style.display='block';
   document.getElementById('overlay').style.display='flex';
 }
@@ -728,7 +744,7 @@ function loop(ts) {
   lastTime=ts;
   if(!gamePaused) update(dt);
   draw();
-  if(gameRunning) animFrame=requestAnimationFrame(loop);
+  if(gameRunning&&!gamePaused) animFrame=requestAnimationFrame(loop);
 }
 
 function update(dt) {
@@ -749,7 +765,7 @@ function update(dt) {
   // Move letters
   for(let i=letters.length-1;i>=0;i--){
     const l=letters[i];
-    if(!frozen&&!l.selected) l.y+=fallSpeed*dt;
+    if(!frozen&&!l.selected) l.y+=fallSpeed*Math.min(1.25,Math.max(.34,H/460))*dt;
     if(l.pop>0) l.pop-=dt*4;
     if(l.flash>0) l.flash-=dt*5;
     if(l.wrong>0) l.wrong-=dt*4;
@@ -782,10 +798,14 @@ function update(dt) {
 }
 
 function updateTimerBar() {
-  const pct=(timeLeft/maxTime)*100;
-  const fill=document.getElementById('timerFill');
-  fill.style.width=pct+'%';
-  fill.style.background=pct>50?'#4ade80':pct>25?'#f59e0b':'#ef4444';
+  const sec=Math.ceil(timeLeft);
+  const label=document.getElementById('timerLabel'),fill=document.getElementById('timerFill');
+  const text=frozen?'❄ '+Math.ceil(freezeTimer):sec+'s';
+  if(label.textContent!==text)label.textContent=text;
+  const ratio=Math.max(0,Math.min(1,timeLeft/maxTime));
+  fill.style.transform='scaleX('+ratio+')';
+  const state=frozen?'#92dcff':ratio>.5?'#92f6cc':ratio>.25?'#ffd380':'#ff898c';
+  if(fill.dataset.shade!==state){fill.style.background=state;fill.dataset.shade=state}
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -797,11 +817,11 @@ function draw() {
   // Column guides
   { const _c=MODES[currentMode].cols; for(let i=0;i<_c;i++){
     ctx.save();
-    ctx.strokeStyle='rgba(255,255,255,0.025)';
+    ctx.strokeStyle='rgba(159,186,254,0.115)';
     ctx.lineWidth=1;
     ctx.setLineDash([4,8]);
     ctx.beginPath();
-    const cx=(W/_c)*(i+1);
+    const cx=colX[i]+.5*(colX[1]-colX[0]);
     ctx.moveTo(cx,0); ctx.lineTo(cx,H);
     ctx.stroke();
     ctx.restore();
@@ -819,16 +839,6 @@ function draw() {
     }
     ctx.restore();
 
-    // Selection index badge
-    if(sel){
-      const idx=selectedLetters.indexOf(l);
-      ctx.save();
-      ctx.fillStyle='#a78bfa';
-      ctx.font=`bold 11px sans-serif`;
-      ctx.textAlign='center';
-      ctx.fillText(idx+1, l.x+r*.65, l.y-r*.65);
-      ctx.restore();
-    }
   }
 
   // Particles
@@ -843,28 +853,51 @@ function draw() {
   }
 }
 
+// Give every run a playable first word. The selected theme influences the
+// tiles, and ordinary dictionary words still score on a themed board.
+function openingTiles(){
+  const theme=WORD_DB[currentCat];
+  const choices=[...theme].filter(w=>w.length===3 && !['ass','die','gun','sex'].includes(w));
+  const word=(choices.length?choices[Math.floor(Math.random()*choices.length)]:'cat').toUpperCase();
+  const columns=pickSpawnCols();
+  for(let i=0;i<columns.length;i++){
+    spawnLetter(columns[i]);
+    const tile=letters[letters.length-1];
+    const char=word[i]||randomLetter().c;
+    Object.assign(tile,{type:'normal',puType:null,char,ltype:VOWELS.includes(char)?'vowel':'cons',y:colR+20});
+  }
+  spawnTimer=spawnInterval;
+  spawnsSinceRefresh=3;
+}
+function logWord(word,points){
+  const log=document.getElementById('recentWords');
+  const row=document.createElement('li'),value=document.createElement('b');
+  value.textContent='+'+points;
+  row.append(word,value);
+  log.prepend(row);
+  if(log.children.length>5)log.lastChild.remove();
+  document.getElementById('wordTotal').textContent=wordsFound;
+}
 function drawLetterTile(l,r,sel){
   const isVowel=VOWELS.includes(l.char);
-  // Glow
-  if(sel){ ctx.shadowColor='#a78bfa'; ctx.shadowBlur=22; }
-  else if(l.flash>0){ ctx.shadowColor='#4ade80'; ctx.shadowBlur=20*l.flash; }
-  else if(l.wrong>0){ ctx.shadowColor='#ef4444'; ctx.shadowBlur=18*l.wrong; }
-
-  // Circle fill
+  const color=l.wrong>0?'#ffaea4':sel?'#96ffe0':isVowel?'#ffd286':'#ccbeff';
+  const edge=l.wrong>0?'#b94561':sel?'#199f91':isVowel?'#c57d44':'#7c67cc';
+  const x=l.x-r*.95,y=l.y-r*.95,d=r*1.9;
   ctx.beginPath();
-  ctx.arc(l.x,l.y,r,0,Math.PI*2);
-  ctx.fillStyle = sel ? '#4c1d95' : isVowel ? '#0f2040' : '#111827';
-  ctx.fill();
-  ctx.strokeStyle = sel ? '#a78bfa' : isVowel ? '#3b82f6' : '#374151';
-  ctx.lineWidth = sel ? 2.5 : 1.5;
-  ctx.stroke();
-
-  // Letter
-  ctx.shadowBlur=0;
-  ctx.font=`800 ${r*1.05}px 'Segoe UI',sans-serif`;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillStyle = sel ? '#e9d5ff' : isVowel ? '#93c5fd' : '#f9fafb';
-  ctx.fillText(l.char, l.x, l.y+1);
+  ctx.roundRect(x,y+4,d,d,r*.39);ctx.fillStyle=edge;ctx.fill();
+  ctx.beginPath();ctx.roundRect(x,y,d,d,r*.39);
+  ctx.fillStyle=color;ctx.fill();
+  ctx.lineWidth=sel?3:1.5;ctx.strokeStyle=sel?'#f4fff9':'#ffffff7d';ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x+r*.41,y+3);ctx.lineTo(x+d-r*.41,y+3);ctx.strokeStyle='#fff6';ctx.lineWidth=2;ctx.stroke();
+  ctx.font='900 '+Math.round(r*1.13)+'px "Segoe UI",sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#201d48';
+  ctx.fillText(l.char,l.x,l.y+1);
+  if(sel){
+    const i=selectedLetters.indexOf(l)+1;
+    ctx.beginPath();ctx.arc(x+d-3,y+3,10,0,Math.PI*2);
+    ctx.fillStyle='#173a50';ctx.fill();ctx.strokeStyle='#a6ffe0';ctx.lineWidth=1.7;ctx.stroke();
+    ctx.fillStyle='#f3fff7';ctx.font='bold 12px sans-serif';ctx.fillText(i,x+d-3,y+3);
+  }
 }
 
 function drawPowerupTile(l,r){
@@ -885,7 +918,7 @@ function drawPowerupTile(l,r){
 //  INPUT
 // ══════════════════════════════════════════════════════════════════
 function handleTap(pos){
-  if(!gameRunning) return;
+  if(!gameRunning||gamePaused) return;
   for(let i=letters.length-1;i>=0;i--){
     const l=letters[i];
     const dx=pos.x-l.x, dy=pos.y-l.y;
@@ -893,7 +926,9 @@ function handleTap(pos){
       if(l.type==='powerup'){
         collectPowerup(l,i);
       } else {
-        if(!l.selected){
+        if(l.selected){
+          l.selected=false;selectedLetters=selectedLetters.filter(v=>v!==l);SFX.deselect();updateWordBar();
+        }else{
           if(selectedLetters.length>=7){
             showToast('wrongToast','Max 7 letters!');
             return;
@@ -918,22 +953,17 @@ function collectPowerup(l,idx){
   letters.splice(idx,1);
 }
 
-canvas.addEventListener('click',e=>{
+canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
   const r=canvas.getBoundingClientRect();
   handleTap({x:e.clientX-r.left,y:e.clientY-r.top});
 });
-canvas.addEventListener('touchstart',e=>{
-  e.preventDefault();
-  const r=canvas.getBoundingClientRect();
-  const t=e.touches[0];
-  handleTap({x:t.clientX-r.left,y:t.clientY-r.top});
-},{passive:false});
 
 // ══════════════════════════════════════════════════════════════════
 //  POWER-UPS
 // ══════════════════════════════════════════════════════════════════
 function usePowerup(type){
-  if(!gameRunning||powerups[type]<=0) return;
+  if(!gameRunning||gamePaused||powerups[type]<=0) return;
   powerups[type]--;
   updatePUBar();
 
@@ -981,10 +1011,11 @@ function backspaceLetter(){
 }
 
 function submitWord(){
+  if(!gameRunning||gamePaused)return;
   const word=selectedLetters.map(l=>l.char).join('').toLowerCase();
   if(word.length<3){ showToast('wrongToast','Need 3+ letters!'); SFX.wrong(); return; }
 
-  const wordSet = currentCat==='all' ? WORD_DB.all : new Set([...WORD_DB.all,...WORD_DB[currentCat]]);
+  const wordSet=WORD_DB.all;
 
   if(wordSet.has(word)){
     // Combo
@@ -999,10 +1030,11 @@ function submitWord(){
 
     // Particles & flash
     selectedLetters.forEach(l=>{ l.flash=1; spawnParticles(l.x,l.y,'#4ade80',6); });
-    const rem=[...selectedLetters];
-    setTimeout(()=>{ letters=letters.filter(l=>!rem.find(r=>r.id===l.id)); selectedLetters=[]; updateWordBar(); },200);
-
-    const timeBonus=Math.min(word.length*1.8,10);
+    // Consume tiles synchronously so key repeat cannot earn the same score twice.
+    letters=letters.filter(l=>!l.selected);
+    selectedLetters=[];updateWordBar();
+    logWord(word,pts);
+    const timeBonus=Math.min(word.length*1.8,10,maxTime-timeLeft);
     timeLeft=Math.min(timeLeft+timeBonus,maxTime);
 
     SFX.correct(); haptic([15,5,25]);
@@ -1013,7 +1045,7 @@ function submitWord(){
     selectedLetters.forEach(l=>{ l.wrong=1; l.shake=1; });
     SFX.wrong(); haptic([80]);
     showToast('wrongToast','✗ Not a word! −2s');
-    setTimeout(()=>{ selectedLetters.forEach(l=>{l.selected=false;l.wrong=0;}); selectedLetters=[]; updateWordBar(); },500);
+    clearWord();
     timeLeft=Math.max(timeLeft-2,0);
   }
 }
@@ -1037,7 +1069,9 @@ function togglePause() {
   gamePaused = !gamePaused;
   const btn = document.getElementById('pauseBtn');
   const po  = document.getElementById('pauseOverlay');
+  document.getElementById('playArea').inert=gamePaused;
   if (gamePaused) {
+    sounds.quiet();
     po.style.display='flex';
     btn.textContent='▶';
     btn.classList.add('pause-active');
@@ -1058,12 +1092,17 @@ function openHelp() {
     gamePaused = true;
     cancelAnimationFrame(animFrame);
   }
+  sounds.quiet();
+  document.getElementById('playArea').inert=true;
+  document.getElementById('overlay').inert=true;
   document.getElementById('helpOverlay').style.display = 'flex';
 }
 
 function closeHelp() {
   document.getElementById('helpOverlay').style.display = 'none';
+  document.getElementById('overlay').inert=false;
   if (helpOpenedFromRunning) {
+    document.getElementById('playArea').inert=false;
     helpOpenedFromRunning = false;
     gamePaused = false;
     lastTime = performance.now();
@@ -1115,11 +1154,13 @@ function toggleFullscreen() {
 // ══════════════════════════════════════════════════════════════════
 //  KEYBOARD SUPPORT (PC players)
 // ══════════════════════════════════════════════════════════════════
+window.addEventListener('blur',()=>{if(gameRunning&&!gamePaused)togglePause()});
+window.addEventListener('pagehide',()=>{if(gameRunning&&!gamePaused)togglePause()});
 document.addEventListener('visibilitychange', () => {
   if(document.hidden && gameRunning && !gamePaused) togglePause();
 });
 document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (document.getElementById('helpOverlay').style.display === 'flex') {
     if(e.key === 'Escape') closeHelp();
     return;
@@ -1140,7 +1181,7 @@ document.addEventListener('keydown', e => {
   }
   // P/F/H double as letter keys — only trigger the shortcut if there's no
   // matching falling tile to select (so mid-word letters always win)
-  const hasTile = (k) => !gamePaused && letters.some(l => l.type === 'normal' && !l.selected && l.char === k);
+  const hasTile = (k) => !gamePaused && letters.some(l => l.type === 'normal' && !l.selected && l.y>=0 && l.char === k);
 
   // P = pause/resume (unless a P tile is on screen)
   if ((e.key === 'p' || e.key === 'P') && !hasTile('P')) { togglePause(); return; }
@@ -1158,7 +1199,7 @@ document.addEventListener('keydown', e => {
 
   // Find all unselected normal tiles matching this letter
   if (selectedLetters.length >= 7) { showToast('wrongToast','Max 7 letters!'); return; }
-  const matches = letters.filter(l => l.type === 'normal' && !l.selected && l.char === key);
+  const matches = letters.filter(l => l.type === 'normal' && !l.selected && l.y>=0 && l.char === key);
   if (matches.length === 0) return;
 
   // "First that came" = lowest on screen (highest y value = fell the longest)
@@ -1181,7 +1222,7 @@ document.addEventListener('keydown', e => {
 // ══════════════════════════════════════════════════════════════════
 //  INIT
 // ══════════════════════════════════════════════════════════════════
-window.addEventListener('resize',()=>{ resize(); });
+new ResizeObserver(()=>{resize();if(gamePaused)draw()}).observe(canvas);
 resize();
 updateTimerBar();
 updatePUBar();

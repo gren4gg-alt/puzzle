@@ -199,28 +199,6 @@
      that iOS ignores and Android only honours in fullscreen, so this is
      the hard fallback: in portrait the whole game is covered until the
      device is turned. Injected by engine.js on touch devices only. */
-  #rotateGate{
-    position:fixed;inset:0;z-index:99999;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:14px;padding:28px;text-align:center;
-    background:radial-gradient(ellipse at 50% 45%, rgba(45,27,78,.98), rgba(12,7,26,.99));
-  }
-  #rotateGate.hidden{display:none;}
-  #rotateGate .rot-icon{
-    font-size:58px;color:var(--gold);line-height:1;
-    animation:rotHint 1.9s ease-in-out infinite;
-  }
-  #rotateGate h2{
-    margin:0;font-size:19px;letter-spacing:3px;font-weight:900;
-    background:linear-gradient(90deg,var(--mint),var(--gold),var(--coral));
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  #rotateGate p{margin:0;max-width:300px;font-size:13px;line-height:1.6;color:var(--soft);}
-  @keyframes rotHint{
-    0%,100%{transform:rotate(-14deg);}
-    50%{transform:rotate(76deg);}
-  }
-  /* Leave room for all five controls on narrow windows. */
   @media(max-width:530px){
     #hud .title{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;letter-spacing:.5px}
     #hud .right{gap:4px;flex-shrink:0}
@@ -231,3 +209,95 @@
     #canvasHolder .game-reading-links{margin:0 auto}
     #canvasHolder .screen{padding-block:6px;gap:5px}
   }
+
+/* Playfield and round panels */
+:root{--soft:#c4b5ea;--cream:#fff1c2;--mint:#86f3d8}
+html,body{background:radial-gradient(ellipse at 40% 65%,#422866,#100b25);touch-action:manipulation}
+#wrap{max-width:1440px}
+#canvasHolder{background:#1b1332;isolation:isolate}
+canvas#game{position:absolute;display:block;touch-action:none;max-width:100%}
+#hud{background:#19122e;min-height:52px;border-bottom:1px solid #faecff23;padding-inline:18px}
+#hud .title{color:#ffe4ae;background:none;-webkit-text-fill-color:currentColor;font-size:14px;letter-spacing:.09em}
+#hud .icon-btn{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#302349;border-color:#d7bcff44;font-size:16px}
+#hud .icon-btn svg{display:block;stroke-width:2.2px;width:18px;height:18px}
+#hud .icon-btn.active{color:#ffdd84;border-color:#ffda72}
+#hud .right{gap:6px}
+#footer{color:#c5b4f2;font-size:12px;padding-block:8px;background:#19122e}
+#canvasHolder #overlay{padding:24px 7%;text-align:left;align-items:flex-start;gap:15px;background:linear-gradient(90deg,#170e30f5 0%,#221338ec 25%,#231443b5 49%,#18113422 88%)}
+#overlay .world{font-weight:850;text-transform:uppercase;letter-spacing:.21em;font-size:13px;color:var(--mint)}
+#overlay #overlayTitle{margin:0;color:#ffe095;letter-spacing:-.055em;font:900 clamp(44px,5.6vw,90px)/.99 'Arial Black','Segoe UI',system-ui;max-width:58%;text-transform:none;letter-spacing:-.055em;text-shadow:0 .055em #923d79;filter:none;-webkit-text-fill-color:currentColor;background:none;text-wrap:balance}
+#overlay #overlayText{font-size:clamp(15px,1.25vw,19px);color:#f1e8ff;line-height:1.5;max-width:min(41ch,51%)}
+#overlay .mascot{pointer-events:none;position:absolute;width:min(32vw,56vh);height:auto;aspect-ratio:1;left:74%;top:44%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 15px #260c47a6)}
+#overlay .game-reading-links{font-size:13px;margin:0;justify-content:flex-start;gap:14px;order:4}
+#overlay .game-reading-links a{color:#d8c8fc;text-underline-offset:4px}
+#overlay .btn-row{align-items:center;gap:10px}
+#overlay .btn-row:not(#winRow){order:2}
+#overlay #controlHint{color:#dacafa;font-size:13px;line-height:1.4;order:3}
+#overlay #controlHint b{color:var(--cream)}
+#overlay #homeBtnMenu{display:none}
+#overlay.cleared .world{color:#c1ffbb}
+#canvasHolder .screen:is(#pauseScreen,#helpScreen){background:#1b1132f2}
+#canvasHolder .screen :is(h2,h1){font-family:'Arial Black','Segoe UI',system-ui;line-height:1.1}
+#canvasHolder .screen h2{color:#ffe199;font-size:clamp(24px,3.5vw,44px);margin:0}
+.ghost-btn,.big-btn{cursor:pointer;border-radius:14px;font:bold 16px/1.2 'Segoe UI',system-ui;letter-spacing:.015em;text-transform:none;min-height:46px;padding:12px 22px}
+.big-btn{background:#ffdb87;color:#35203b;box-shadow:0 4px #bf6880;border:1px solid #ffebad}
+.ghost-btn{background:#3a2863c4;border:1px solid #b393e691}
+#touch{align-items:center;background:linear-gradient(180deg,#221837,#1b1332);padding:10px 6%;height:108px;touch-action:none;border-top:1px solid #dec2ff24}
+#touch .pad{align-items:center}#touch .pad.moves{gap:12px}
+#touch .tbtn{height:74px;width:min(21vw,86px);border-radius:22px;color:white;cursor:pointer;touch-action:none;font-family:inherit;font-weight:850;font-size:25px;display:grid;place-items:center;background:#392765;box-shadow:0 4px #100c23}
+#touch #btnJump{width:min(29vw,134px);font-size:18px;letter-spacing:.035em;color:#35203b;background:#ffdc88;border-color:#fff5b6;box-shadow:0 5px #ba6177}
+#touch .tbtn.held{transform:translateY(3px);box-shadow:none;filter:brightness(1.12)}
+#touch .tbtn svg{width:26px;height:26px}
+#countdownNum{font:900 clamp(40px,10vw,100px)/1 'Arial Black',system-ui;color:#ffdf8e;text-shadow:0 .06em #8d4585}
+#canvasHolder button:focus-visible,#hud button:focus-visible,#canvasHolder a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media(max-width:730px) and (min-height:481px),(orientation:portrait){
+ #canvasHolder #overlay{padding:19px 16px;text-align:center;align-items:center;justify-content:safe center;gap:14px;background:linear-gradient(to bottom,#25123a1c 0%,#25184055 20%,#21163eda 47%,#160f2c 96%)}
+ #overlay .mascot{position:static;transform:none;width:min(51vw,27dvh);order:-1;margin:-16px 0 -16px}
+ #overlay #overlayTitle{font-size:clamp(28px,8vw,50px);max-width:100%}
+ #overlay #overlayText{max-width:min(38ch,100%);font-size:15px;text-wrap:pretty}
+ #overlay #controlHint{font-size:13px}#overlay .game-reading-links{justify-content:center;font-size:12px}
+ #overlay .world{font-size:11px}#overlay .btn-row{margin:0}
+ #overlay.cleared .mascot{width:min(44vw,20dvh)}
+}
+@media (max-width:612px){
+ #hud{padding:6px 8px;gap:5px}#hud .icon-btn{width:34px;height:36px;flex:0 0 34px}
+ #hud .right{gap:4px}
+ #hud .title{font-size:12px;white-space:nowrap;letter-spacing:.01em}
+ .ghost-btn,.big-btn{font-size:14px;padding:10px 17px}
+}
+@media(max-width:365px),(max-height:645px) and (orientation:portrait){
+ #hud .icon-btn{width:31px;height:34px;flex:0 0 31px}#hud .right{gap:3px}
+ #canvasHolder #overlay{gap:10px;padding:14px}
+ #overlay #overlayText{font-size:14px;line-height:1.4}
+ #overlay .mascot{width:min(42vw,22dvh);margin:-6px}
+ #overlay .game-reading-links{font-size:12px;gap:9px}
+ #touch .pad.moves{gap:8px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #hud{min-height:37px;padding:3px 10px}#hud .icon-btn{width:34px;height:34px;flex-basis:34px}
+ #hud .title{font-size:13px}
+ #canvasHolder #overlay{gap:10px;padding:12px 5%}
+ #overlay .mascot{width:min(35vw,58vh);left:78%;top:48%}
+ #overlay #overlayTitle{font-size:clamp(26px,7dvh,43px);max-width:72%}
+ #overlay #overlayText{font-size:14px;line-height:1.32;max-width:60%}
+ #overlay .game-reading-links{font-size:12px;gap:12px}
+ #overlay #controlHint{font-size:12px}
+ #overlay .world{font-size:11px}
+ .ghost-btn,.big-btn{min-height:37px;padding:7px 16px;font-size:14px}
+ #touch{height:80px;padding:5px 8%}
+ #touch .tbtn{width:75px;height:60px}
+}
+@media(max-height:405px) and (orientation:landscape){
+ #touch{height:66px}#touch .tbtn{height:51px}
+ #canvasHolder #overlay{gap:7px;padding:6px 5%}
+ #overlay #overlayText{font-size:13px}
+ #overlay .btn-row{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#overlay .mascot{mask-image:radial-gradient(ellipse closest-side,#000 78%,#000c 89%,transparent 100%)}
+.icon-btn:disabled{opacity:.4;pointer-events:none}
+#canvasHolder .screen button:disabled{cursor:default;filter:grayscale(.6)}
+#canvasHolder .game-reading-links a{font-weight:600}
+#hud .title .compact{display:none}
+@media(max-width:370px){#hud .title .compact{display:inline}#hud .title .long{display:none}#hud{padding-inline:5px}}

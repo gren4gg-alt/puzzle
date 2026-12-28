@@ -29,14 +29,13 @@
     interstitialResolve: null,
     interstitialFallback: null,
     webScriptLoaded: false,
-    webDisplayLoaded: false,
     soundEnabled: true,
     consentStatus: 'UNKNOWN',
     privacyOptionsAvailable: false,
     privacyOptionsRequired: false,
     webConfigured: false,
     testMode: !!cfg.testMode,
-    adsEnabled: cfg.enabled !== false,
+    adsEnabled: cfg.enabled === true,
     modalOpen: false,
   };
 
@@ -309,106 +308,99 @@
     }
   }
 
+  // Web. Only a player choosing the next puzzle can trigger a break.
+  // Never request an ad on the level map, from a menu, or during a puzzle.
+  let webRequested = false, webReady = false, webRetired = false, webBreak = null;
+  let webWins = 0, webSeconds = 0, webLast = 0;
+  function webAllowed() {
+    const web = cfg.web;
+    return cfg.enabled === true && web?.enabled === true && web.h5GamesEnabled === true &&
+      web.consentReady === true && /^ca-pub-\d{16}$/.test(web.adsenseClient || '') &&
+      location.protocol === 'https:' && ['broshere.com', 'www.broshere.com'].includes(location.hostname) &&
+      !webRetired && window.top === window;
+  }
+
   function loadWebAdScript() {
-    const web = cfg.web || {};
-    const client = web.adsenseClient || '';
-    if (!validId(client, 'ca-pub-') || location.protocol === 'file:') return;
-
-    window.adsbygoogle = window.adsbygoogle || [];
-    window.adBreak = window.adBreak || function (options) { window.adsbygoogle.push(options); };
-    window.adConfig = window.adConfig || function (options) { window.adsbygoogle.push(options); };
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.crossOrigin = 'anonymous';
-    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`;
-    script.dataset.adClient = client;
-    script.dataset.adFrequencyHint = `${Math.max(30, Number(web.frequencyHintSeconds) || 180)}s`;
-    if (cfg.testMode && web.h5GamesEnabled) script.dataset.adbreakTest = 'on';
-    script.addEventListener('load', () => {
-      state.webScriptLoaded = true;
-      state.consentStatus = 'MANAGED_BY_GOOGLE_CMP';
-      updatePrivacyButton(true, false);
-      renderWebDisplayAd();
-      emitStatus();
-    });
-    script.addEventListener('error', () => {
-      state.consentStatus = 'ERROR';
-      log('AdSense script failed to load');
-      emitStatus();
-    });
-    document.head.appendChild(script);
-
-    if (web.h5GamesEnabled) {
-      try {
-        window.adConfig({ preloadAdBreaks: 'on', sound: state.soundEnabled ? 'on' : 'off' });
-      } catch (_) {}
-    }
+    if (!webAllowed() || webRequested || state.screen !== 'game' || document.hidden) return;
+    if (window.adBreak || window.adConfig) return;
+    webRequested = true;
+    const {adsenseClient} = cfg.web;
+    try {
+      const queue = window.adsbygoogle = window.adsbygoogle || [];
+      window.adBreak = window.adConfig = options => queue.push(options);
+      const script = document.createElement('script');
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(adsenseClient);
+      script.dataset.adClient = adsenseClient;
+      script.dataset.adFrequencyHint = Math.max(300, Number(cfg.web.frequencyHintSeconds) || 300) + 's';
+      if (cfg.testMode) script.dataset.adbreakTest = 'on';
+      script.onerror = () => { webReady = false; };
+      window.adConfig({ preloadAdBreaks: 'on', sound: state.soundEnabled ? 'on' : 'off', onReady: () => {
+        if (!webAllowed()) return;
+        webReady = state.webScriptLoaded = true;
+        state.consentStatus = 'MANAGED_BY_GOOGLE_CMP';
+        updatePrivacyButton(true, false);
+      } });
+      document.head.appendChild(script);
+    } catch (_) { webReady = false; }
   }
 
-  function renderWebDisplayAd() {
-    const web = cfg.web || {};
-    const slotHost = document.getElementById('webAdSlot');
-    if (!slotHost || state.webDisplayLoaded || !state.webScriptLoaded) return;
-    if (!validId(web.adsenseClient, 'ca-pub-') || !/^\d+$/.test(String(web.displaySlot || ''))) return;
-
-    const ins = document.createElement('ins');
-    ins.className = 'adsbygoogle cozy-web-ad-unit';
-    ins.style.display = 'block';
-    ins.dataset.adClient = web.adsenseClient;
-    ins.dataset.adSlot = String(web.displaySlot);
-    ins.dataset.adFormat = 'auto';
-    ins.dataset.fullWidthResponsive = 'true';
-    slotHost.querySelector('.web-ad-stage')?.appendChild(ins);
-    slotHost.hidden = false;
-    state.webDisplayLoaded = true;
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (error) { log('display ad request failed', error); }
+  function webCanShow() {
+    return webAllowed() && webReady && state.screen === 'game' && !state.modalOpen &&
+      !document.hidden && document.hasFocus() && !document.fullscreenElement;
   }
 
-  async function showWebInterstitial() {
-    if (state.mode !== 'web' || !cfg.web?.h5GamesEnabled || !state.webScriptLoaded || typeof window.adBreak !== 'function') return false;
-
-    dispatch('cozy-ad-start', { format: 'interstitial', platform: 'web' });
+  function showWebInterstitial(meta) {
+    if (meta.reason !== 'next' || meta.finalLevel || !webCanShow() || webBreak || webWins < 4 || webSeconds < 240) return false;
+    let last = webLast;
+    try { last = Math.max(last, Number(sessionStorage.getItem('broshere.h5.last')) || 0); } catch (_) {}
+    if (Date.now() - last < 300000) return false;
+    webWins = webSeconds = 0;
     return new Promise(resolve => {
-      let finished = false;
-      const done = shown => {
-        if (finished) return;
-        finished = true;
-        dispatch('cozy-ad-end', { format: 'interstitial', platform: 'web', shown: !!shown });
-        resolve(!!shown);
-      };
-      const timeout = setTimeout(() => done(false), 10000);
+      const token = {open: false, timer: 0, end};
+      webBreak = token;
+      function end() {
+        if (webBreak !== token) return;
+        clearTimeout(token.timer);
+        webBreak = null;
+        if (token.open) dispatch('cozy-ad-end', {format: 'interstitial', platform: 'web', shown: true});
+        resolve(token.open);
+      }
+      token.timer = setTimeout(end, 3000);
       try {
         window.adBreak({
           type: 'next',
           name: 'cozy-fit-between-levels',
-          beforeAd: () => {},
-          afterAd: () => {},
-          adBreakDone: info => {
-            clearTimeout(timeout);
-            done(info?.breakStatus === 'viewed');
+          beforeAd() {
+            if (webBreak !== token || token.open || !webCanShow()) throw Error('Expired level transition');
+            clearTimeout(token.timer);
+            token.open = true;
+            webLast = Date.now();
+            try { sessionStorage.setItem('broshere.h5.last', String(webLast)); } catch (_) {}
+            dispatch('cozy-ad-start', {format: 'interstitial', platform: 'web'});
           },
+          afterAd: end, adBreakDone: end
         });
-      } catch (error) {
-        clearTimeout(timeout);
-        log('H5 adBreak failed', error);
-        done(false);
-      }
+      } catch (_) { end(); }
     });
   }
 
   function initWeb() {
     state.mode = 'web';
     state.platform = 'web';
-    state.canRequestAds = true;
-    state.webConfigured = validId(cfg.web?.adsenseClient || '', 'ca-pub-') && /^\d+$/.test(String(cfg.web?.displaySlot || ''));
-    state.consentStatus = state.webConfigured ? 'LOADING_GOOGLE_CMP' : 'NOT_CONFIGURED';
+    state.canRequestAds = state.adsEnabled = state.webConfigured = webAllowed();
+    state.consentStatus = state.webConfigured ? 'READY' : 'ADS_DISABLED';
     emitStatus();
-    if (cfg.web?.enabled !== false) loadWebAdScript();
+    if (!state.adsEnabled) return;
+    window.addEventListener('pagehide', e => { webRetired = !e.persisted; webBreak?.end(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && webBreak && !webBreak.open) webBreak.end();
+    });
   }
 
   function eligibleForInterstitial(meta = {}) {
-    if (cfg.enabled === false) return false;
+    if (cfg.enabled !== true) return false;
     const completedLevel = Number(meta.completedLevelIndex);
     const minLevel = Math.max(1, Number(cfg.skipInterstitialBeforeLevel) || 3) - 1;
     if (!Number.isInteger(completedLevel) || completedLevel < minLevel) return false;
@@ -422,16 +414,21 @@
   }
 
   async function beforeLevelTransition(meta = {}) {
+    if (state.mode === 'web') return showWebInterstitial(meta);
     if (!eligibleForInterstitial(meta)) return false;
     let shown = false;
     if (state.mode === 'native') shown = await showNativeInterstitial();
-    else if (state.mode === 'web') shown = await showWebInterstitial();
     if (shown) markInterstitialShown();
     return shown;
   }
 
   async function setScreen(screen) {
     state.screen = screen === 'game' ? 'game' : 'home';
+    if (state.mode === 'web') {
+      if (state.screen === 'game') loadWebAdScript();
+      else if (webBreak && !webBreak.open) webBreak.end();
+      return;
+    }
     if (state.mode !== 'native' || !state.canRequestAds) return;
     if (state.screen === 'home' && !state.modalOpen) await showNativeBanner();
     else await hideNativeBanner();
@@ -444,7 +441,15 @@
     else if (state.screen === 'home') await showNativeBanner();
   }
 
-  function noteLevelComplete(levelIndex) {
+  function noteLevelComplete(levelIndex, seconds) {
+    if (cfg.enabled !== true) return;
+    if (state.mode === 'web') {
+      if (webAllowed() && state.screen === 'game') {
+        webWins++;
+        if (Number.isFinite(seconds) && seconds > 0) webSeconds += seconds;
+      }
+      return;
+    }
     const minLevel = Math.max(1, Number(cfg.skipInterstitialBeforeLevel) || 3) - 1;
     if (Number(levelIndex) < minLevel) return;
     setWinsSinceInterstitial(winsSinceInterstitial() + 1);
@@ -498,7 +503,7 @@
     state.soundEnabled = !!enabled;
     if (state.mode === 'native') {
       try { await admobPlugin()?.setApplicationMuted({ muted: !state.soundEnabled }); } catch (_) {}
-    } else if (cfg.web?.h5GamesEnabled && typeof window.adConfig === 'function') {
+    } else if (webReady && webAllowed() && typeof window.adConfig === 'function') {
       try { window.adConfig({ sound: state.soundEnabled ? 'on' : 'off' }); } catch (_) {}
     }
   }
@@ -507,7 +512,7 @@
     if (state.initialized) return;
     state.initialized = true;
     state.platform = capPlatform();
-    if (cfg.enabled === false) {
+    if (cfg.enabled !== true) {
       state.mode = isNative() ? 'native' : 'web';
       state.consentStatus = 'ADS_DISABLED';
       emitStatus();
@@ -529,6 +534,6 @@
   };
 
   // In Capacitor, the native bridge is injected before page scripts. On the web,
-  // this simply prepares AdSense if production IDs have been supplied.
+  // initialization only checks settings. The loader waits for active play.
   init();
 })();

@@ -10,10 +10,11 @@
 
   let ROWS = 8;
   let COLS = 6;
-  const CELL = 64;
+  let CELL = 64;
+  let traySlots = [];
   let BOARD = { x: 258, y: 220, w: COLS * CELL, h: ROWS * CELL };
   let boardMask = [];
-  const HOME_SCALE = 0.54;
+  const HOME_SCALE = 1.08;
   const VIEW = { w: 900, h: 980 };
 
   const COLORS = [
@@ -1027,112 +1028,145 @@
   // ---------- Audio ----------
   let audioCtx = null;
   let soundEnabled = true;
-  let musicEnabled = true;
-  let musicTimer = null;
-  let musicStep = 0;
-
-  function ensureAudio() {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      audioCtx = new Ctx();
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    if (musicEnabled && !musicTimer) startMusic();
+  let musicEnabled=false;
+  // Original Sound recordings. Decode the optional music only if enabled.
+  const cueTimes = {"pick":[0.12,0.25],"place":[0.49,0.36],"rotate":[0.97,0.28],"remove":[1.37,0.34],"invalid":[1.83,0.36],"win":[2.31,0.74],"help":[3.69,0.64]};
+// A pending resume can still report "suspended" when a player immediately mutes.
+// Honour the newest intent even if earlier browser promises finish out of order.
+const requestAudioState = (() => {
+  const latest = new WeakMap();
+  function set(ctx, on) {
+    if (!ctx || ctx.state === 'closed') return;
+    const prev = latest.get(ctx);
+    if (prev?.pending ? prev.on === on : ctx.state === (on ? 'running' : 'suspended')) return;
+    const request = {on, pending:true};
+    latest.set(ctx, request);
+    try {
+      const next = on ? ctx.resume() : ctx.suspend();
+      next.then(() => {
+        request.pending = false;
+        const current = latest.get(ctx);
+        if (!current.pending && current.on !== on) set(ctx, current.on);
+      }).catch(() => { request.pending = false; });
+    } catch { request.pending = false; }
   }
-
-  function tone(freq, duration = 0.08, type = 'sine', volume = 0.08, delay = 0) {
-    if (!audioCtx || !soundEnabled) return;
-    const now = audioCtx.currentTime + delay;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), now + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + duration + 0.02);
+  return set;
+})();
+  let inAd=false, away=document.hidden, clips=null, loop=null, loopNode=null;
+  let clipsPending=false, loopPending=false, loopOffset=0, loopStarted=0;
+  const voices=new Set();
+  function soundBlocked() {
+    return away || document.hidden || inAd || document.body.classList.contains('settings-open');
   }
-
-  function musicTone(freq, duration = 0.45, volume = 0.014) {
-    if (!audioCtx || !musicEnabled) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + duration + 0.03);
+  function releaseVoice(node) {
+    if(!node) return;
+    node.onended=null;
+    try{node.stop()}catch{}
+    node.disconnect();
+    node.volumeNode?.disconnect();
+    voices.delete(node);
   }
-
-  function woodClick(volume = 0.045) {
-    if (!audioCtx || !soundEnabled) return;
-    const len = Math.max(1, Math.floor(audioCtx.sampleRate * 0.028));
-    const buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-    const src = audioCtx.createBufferSource();
-    const filter = audioCtx.createBiquadFilter();
-    const gain = audioCtx.createGain();
-    filter.type = 'bandpass';
-    filter.frequency.value = 850;
-    filter.Q.value = 0.8;
-    gain.gain.value = volume;
-    src.buffer = buffer;
-    src.connect(filter).connect(gain).connect(audioCtx.destination);
-    src.start();
+  function hushEffects() {
+    for(const node of voices)releaseVoice(node);
   }
-
-  function sfx(kind) {
-    if (!soundEnabled) return;
-    ensureAudio();
-    if (!audioCtx) return;
-    if (kind === 'pick') {
-      tone(360, .055, 'triangle', .035);
-      woodClick(.02);
-    } else if (kind === 'place') {
-      woodClick(.055);
-      tone(520, .08, 'sine', .045, .01);
-      tone(760, .09, 'sine', .03, .06);
-    } else if (kind === 'invalid') {
-      tone(180, .11, 'triangle', .045);
-      tone(145, .14, 'triangle', .03, .08);
-    } else if (kind === 'remove') {
-      woodClick(.032);
-      tone(360, .07, 'triangle', .035);
-      tone(260, .10, 'sine', .028, .045);
-    } else if (kind === 'rotate') {
-      tone(420, .06, 'sine', .03);
-      tone(590, .07, 'sine', .026, .045);
-    } else if (kind === 'help') {
-      tone(720, .10, 'sine', .035);
-      tone(960, .12, 'sine', .026, .08);
-      tone(1220, .14, 'sine', .022, .16);
-    } else if (kind === 'win') {
-      [523.25,659.25,783.99,1046.5].forEach((f,i) => tone(f, .22, 'sine', .055, i*.11));
-    }
-  }
-
-  function startMusic() {
-    if (!musicEnabled || !audioCtx || musicTimer) return;
-    const notes = [261.63, 329.63, 392.0, 329.63, 293.66, 392.0, 440.0, 392.0];
-    musicTimer = setInterval(() => {
-      if (!musicEnabled || !audioCtx || audioCtx.state !== 'running') return;
-      musicTone(notes[musicStep % notes.length], .52, .012);
-      if (musicStep % 4 === 0) musicTone(notes[(musicStep + 2) % notes.length] / 2, .62, .008);
-      musicStep++;
-    }, 680);
-  }
-
   function stopMusic() {
-    clearInterval(musicTimer);
-    musicTimer = null;
+    if(loopNode && loop && audioCtx) {
+      loopOffset=(loopOffset+Math.max(0,audioCtx.currentTime-loopStarted))%loop.duration;
+    }
+    releaseVoice(loopNode);
+    loopNode=null;
+  }
+  function startMusic() {
+    if(!musicEnabled || loopNode || !audioCtx || !loop || soundBlocked())return;
+    try{
+      const n=audioCtx.createBufferSource(), level=audioCtx.createGain();
+      n.buffer=loop;
+      n.loop=true;
+      n.loopStart=0;
+      n.loopEnd=loop.duration;
+      n.volumeNode=level;
+      level.gain.setValueAtTime(.0001,audioCtx.currentTime);
+      level.gain.linearRampToValueAtTime(.29,audioCtx.currentTime+.32);
+      n.connect(level).connect(audioCtx.destination);
+      loopStarted=audioCtx.currentTime;
+      loopNode=n;
+      n.start(0,loopOffset);
+    }catch{stopMusic()}
+  }
+  async function loadRecording(id) {
+    const owner=audioCtx, music=id==='toyLoop';
+    if(music)loopPending=true;else clipsPending=true;
+    try{
+      const bytes=atob(document.getElementById(id).textContent.trim());
+      const data=new Uint8Array(bytes.length);
+      for(let i=0;i<bytes.length;i++) data[i]=bytes.charCodeAt(i);
+      const recording=await owner.decodeAudioData(data.buffer);
+      if(owner!==audioCtx||!recording.length||!recording.numberOfChannels||!Number.isFinite(recording.duration))return;
+      if(music) {
+        if(recording.duration<1)return;
+        loop=recording;
+        startMusic();
+      }else if(Object.values(cueTimes).every(([t,d])=>t>=0&&d>0&&t+d<=recording.duration)){
+        clips=recording;
+      }
+    }catch{
+      // Muted play remains available if a device cannot decode MP3.
+    }finally{
+      if(owner===audioCtx){
+        if(music)loopPending=false;else clipsPending=false;
+      }
+    }
+  }
+  function ensureAudio() {
+    if(soundBlocked()||(!musicEnabled&&!soundEnabled))return;
+    try{
+      if(!audioCtx) {
+        const Audio=window.AudioContext||window.webkitAudioContext;
+        if(!Audio)return;
+        audioCtx=new Audio();
+      }
+      requestAudioState(audioCtx,true);
+      if(!clips&&!clipsPending&&soundEnabled)loadRecording('toyEffects');
+      if(musicEnabled&&!loop&&!loopPending)loadRecording('toyLoop');
+      if(musicEnabled)startMusic();
+    }catch{}
+  }
+  function sfx(kind) {
+    if(!soundEnabled||soundBlocked())return;
+    ensureAudio();
+    const cue=cueTimes[kind];
+    if(!clips||!cue||!audioCtx||voices.size>=5)return;
+    const node=audioCtx.createBufferSource();
+    try{
+      const gain=audioCtx.createGain();
+      node.buffer=clips;
+      node.volumeNode=gain;
+      gain.gain.value=kind==='win'?.56:.47;
+      node.connect(gain).connect(audioCtx.destination);
+      voices.add(node);
+      node.onended=()=>releaseVoice(node);
+      node.start(0,cue[0],cue[1]);
+    } catch{releaseVoice(node)}
+  }
+  function syncActivity() {
+    if(soundBlocked()) {
+      cancelInteraction();
+      stopTimer();
+      stopMusic();
+      hushEffects();
+      requestAudioState(audioCtx,false);
+      return;
+    }
+    if(audioCtx)ensureAudio();
+    if(started&&!completed&&!ui.gameScreen.classList.contains('screen-hidden'))startTimer();
+  }
+  function leavePage(evt) {
+    away=true;
+    syncActivity();
+    if(evt.persisted)return;
+    const owner=audioCtx;
+    audioCtx=null;clips=null;loop=null;clipsPending=loopPending=false;
+    if(owner&&owner.state!=='closed')owner.close().catch(()=>{});
   }
 
   // ---------- Helpers ----------
@@ -1166,6 +1200,8 @@
     const spec = LEVELS[levelIndex].board || { cols: 6, rows: 8 };
     COLS = spec.cols || 6;
     ROWS = spec.rows || 8;
+    // Fill the middle of the tray on every level, including the four-block tutorial.
+    CELL = Math.floor(Math.min(122,562/COLS,538/ROWS));
     const w = COLS * CELL;
     const h = ROWS * CELL;
     BOARD = {
@@ -1202,7 +1238,7 @@
     ui.speech.textContent = custom || randomMessage(kind);
     ui.mascot.classList.remove('happy', 'oops', 'think');
     const cls = kind === 'place' || kind === 'win' ? 'happy' : kind === 'oops' ? 'oops' : kind === 'help' || kind === 'rotate' ? 'think' : '';
-    if (cls) {
+    if (cls && !reducedMotionEnabled) {
       void ui.mascot.offsetWidth;
       ui.mascot.classList.add(cls);
       setTimeout(() => ui.mascot.classList.remove(cls), 720);
@@ -1216,31 +1252,30 @@
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
 
+  // Keep the tray close to the board. An empty slot only appears after a piece is moved.
   function perimeterCenters(count) {
-    if (count <= 6) {
-      return [
-        [330, 102], [570, 102],
-        [108, 476], [792, 476],
-        [330, 878], [570, 878]
-      ];
+    const across = count < 7 ? 2 : 3;
+    const sides = count - 2 * across;
+    const centers = [];
+    const row = y => {
+      for (let i=0; i<across; i++) centers.push([VIEW.w * ((i + .5) / across), y, 166]);
+    };
+    row(105);
+    row(VIEW.h - 105);
+    const inset = Math.floor(BOARD.x / 2) - 4;
+    for (let i=0; i<sides; i++) {
+      const left=i%2===0;
+      const n=left ? Math.ceil(sides/2) : Math.floor(sides/2);
+      centers.push([left ? inset : VIEW.w-inset, VIEW.h/2 + (Math.floor(i/2)-(n-1)/2)*196, Math.min(158,2*inset-30)]);
     }
-    return [
-      [175, 102], [450, 102], [725, 102],
-      [108, 300], [108, 476], [108, 652],
-      [792, 300], [792, 476], [792, 652],
-      [175, 878], [450, 878], [725, 878]
-    ];
+    return centers;
   }
 
   function homeSlot(piece) {
-    const centers = perimeterCenters(LEVELS[levelIndex].pieces.length);
-    const [cx, cy] = centers[piece.index % centers.length];
+    const [cx, cy, size] = traySlots[piece.index];
     const b = boundsFor(piece.cells);
-    // Long pentominoes still need to fit inside the little parking bubbles.
-    const scale = Math.min(HOME_SCALE, 108 / (b.cols * CELL), 108 / (b.rows * CELL));
-    const w = b.cols * CELL * scale;
-    const h = b.rows * CELL * scale;
-    return { x: cx - w / 2, y: cy - h / 2, scale };
+    const scale = Math.min(HOME_SCALE, size / (b.cols * CELL), size / (b.rows * CELL));
+    return {x:cx-b.cols*CELL*scale/2, y:cy-b.rows*CELL*scale/2, scale};
   }
 
   function renderTransform(piece) {
@@ -1249,6 +1284,10 @@
 
   function animatePieceTo(piece, x, y, scale = piece.scale, duration = 300, bounce = true) {
     piece.animToken = (piece.animToken || 0) + 1;
+    if(reducedMotionEnabled) {
+      piece.x=x;piece.y=y;piece.scale=scale;
+      renderTransform(piece);return;
+    }
     const token = piece.animToken;
     const start = performance.now();
     const sx = piece.x, sy = piece.y, ss = piece.scale;
@@ -1273,8 +1312,8 @@
   }
 
   function startTimer() {
-    if (started || completed) return;
-    started = true;
+    if (timerId!==null || completed || soundBlocked())return;
+    started=true;
     timerId = setInterval(() => {
       elapsed++;
       ui.timer.textContent = formatTime(elapsed);
@@ -1286,12 +1325,15 @@
     timerId = null;
   }
 
+  // Keep play possible in a private window even if local storage throws or fills up.
+  const sessionValues=new Map();
   function storageGet(key) {
-    try { return localStorage.getItem(key); } catch (_) { return null; }
+    if(sessionValues.has(key))return sessionValues.get(key);
+    try { return localStorage.getItem(key); } catch { return null; }
   }
 
   function storageSet(key, value) {
-    try { localStorage.setItem(key, value); } catch (_) {}
+    try { localStorage.setItem(key, String(value));sessionValues.delete(key); } catch {sessionValues.set(key,String(value));}
   }
 
   const PREF_KEYS = {
@@ -1331,6 +1373,7 @@
     storageSet(PREF_KEYS.sound, String(soundEnabled));
     syncSoundUi();
     window.CozyAds?.setSoundEnabled?.(soundEnabled);
+    if(!soundEnabled)hushEffects();
     if (soundEnabled && playFeedback) sfx('pick');
   }
 
@@ -1347,17 +1390,19 @@
     storageSet(PREF_KEYS.reduceMotion, String(reducedMotionEnabled));
     document.body.classList.toggle('reduce-motion', reducedMotionEnabled);
     if (ui.settingsMotionToggle) ui.settingsMotionToggle.checked = reducedMotionEnabled;
+    if (tutorialHand) showTutorialGuide();
   }
 
   function loadPlayerPreferences() {
     soundEnabled = readBoolPref(PREF_KEYS.sound, true);
-    musicEnabled = readBoolPref(PREF_KEYS.music, true);
+    musicEnabled = readBoolPref(PREF_KEYS.music, false);
     const systemReduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
     reducedMotionEnabled = readBoolPref(PREF_KEYS.reduceMotion, systemReduced);
     document.body.classList.toggle('reduce-motion', reducedMotionEnabled);
     syncSoundUi();
     syncMusicUi();
     if (ui.settingsMotionToggle) ui.settingsMotionToggle.checked = reducedMotionEnabled;
+    if (tutorialHand) showTutorialGuide();
     window.CozyAds?.setSoundEnabled?.(soundEnabled);
   }
 
@@ -1454,21 +1499,24 @@
   }
 
   function openSettings() {
-    if (!ui.settingsOverlay) return;
+    if(!ui.settingsOverlay || (completed&&!ui.gameScreen.classList.contains('screen-hidden')))return;
     settingsOpener = document.activeElement;
     configureSettingsLinks();
     updateSettingsAdStatus();
     updateFullscreenUi();
     ui.settingsOverlay.classList.remove('hidden');
     document.body.classList.add('settings-open');
+    syncActivity();
     window.CozyAds?.setModalOpen?.(true);
-    setTimeout(() => ui.settingsClose?.focus(), 0);
+    activateDialog(ui.settingsClose);
   }
 
   function closeSettings() {
     if (!ui.settingsOverlay || ui.settingsOverlay.classList.contains('hidden')) return;
     ui.settingsOverlay.classList.add('hidden');
     document.body.classList.remove('settings-open');
+    document.querySelector('.app-shell').inert=false;
+    syncActivity();
     window.CozyAds?.setModalOpen?.(false);
     if (settingsOpener && typeof settingsOpener.focus === 'function') settingsOpener.focus();
     settingsOpener = null;
@@ -1479,7 +1527,8 @@
   }
 
   function getHighestUnlocked() {
-    const saved = Number(storageGet('cozy-fit-highest-level'));
+    const raw = storageGet('cozy-fit-highest-level');
+    const saved = raw===null?NaN:Number(raw);
     if (Number.isInteger(saved) && saved >= 0) {
       // v11 capped progression at the old final level (index 24). If that level
       // was already cleared, promote returning players into the new level pack.
@@ -1517,19 +1566,19 @@
     ui.home.classList.remove('hidden');
     document.body.classList.add('playing-game');
     window.CozyAds?.setScreen?.('game');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({top:0,behavior:'instant'});
     initLevel();
   }
 
   function mapNodePosition(index) {
     const xPattern = [50, 28, 54, 76, 61, 34, 23, 47, 73, 78, 53, 29];
     const stepY = 146;
-    return { x: xPattern[index % xPattern.length], y: 105 + index * stepY };
+    return { x: xPattern[index % xPattern.length], y: 128 + index * stepY + Math.floor(index/5)*56 };
   }
 
   function renderLevelMap() {
     const highest = getHighestUnlocked();
-    const mapHeight = 210 + (LEVELS.length - 1) * 146;
+    const mapHeight = mapNodePosition(LEVELS.length-1).y + 125;
     ui.levelMap.style.height = `${mapHeight}px`;
     ui.mapNodes.innerHTML = '';
     ui.mapDecor.innerHTML = '';
@@ -1568,7 +1617,7 @@
       const pos = positions[start];
       const tag = document.createElement('div');
       tag.className = 'map-zone-tag';
-      tag.style.top = `${Math.max(18, pos.y - 82)}px`;
+      tag.style.top = `${Math.max(12, pos.y - 112)}px`;
       tag.innerHTML = `<span aria-hidden="true">${zoneMeta[zone][1]}</span><strong>${zoneMeta[zone][0]}</strong>`;
       ui.mapDecor.appendChild(tag);
     });
@@ -1613,6 +1662,7 @@
       ui.mapNodes.appendChild(stop);
     });
 
+    document.getElementById('continueText').textContent=highest>0?'Continue':'Start puzzle';
     ui.continueLabel.textContent = `Level ${highest + 1}`;
     ui.mapProgressText.textContent = `${highest + 1} / ${LEVELS.length} open`;
   }
@@ -1622,13 +1672,13 @@
     const node = ui.mapNodes.querySelector(`.map-stop[data-level="${highest}"]`);
     if (!node || !ui.levelMapScroll) return;
     const target = Math.max(0, node.offsetTop - ui.levelMapScroll.clientHeight * 0.44);
-    ui.levelMapScroll.scrollTo({ top: target, behavior: instant ? 'auto' : 'smooth' });
+    ui.levelMapScroll.scrollTo({ top: target, behavior: instant||reducedMotionEnabled ? 'auto' : 'smooth' });
     node.classList.remove('arrival-pop');
     requestAnimationFrame(() => node.classList.add('arrival-pop'));
   }
 
   function showHome(options = {}) {
-    stopTimer();
+    resetBoardWork();
     activePiece = null;
     activePointerId = null;
     pressState = null;
@@ -1639,7 +1689,7 @@
     document.body.classList.remove('playing-game');
     window.CozyAds?.setScreen?.('home');
     renderLevelMap();
-    window.scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: options.instant||reducedMotionEnabled ? 'auto' : 'smooth' });
     requestAnimationFrame(() => {
       requestAnimationFrame(() => scrollMapToHighest(!!options.instant));
     });
@@ -1668,29 +1718,26 @@
   function drawBoard() {
     boardLayer.innerHTML = '';
 
-    const centers = perimeterCenters(LEVELS[levelIndex].pieces.length);
-    centers.forEach(([cx, cy], i) => {
-      const bubble = svgEl('g', { class: 'parking-bubble' });
-      bubble.appendChild(svgEl('circle', {
-        cx, cy, r: 61, fill: '#fffaf1', 'fill-opacity': '.62',
-        stroke: i % 2 ? '#efb5c8' : '#cbb9ef', 'stroke-opacity': '.23',
-        'stroke-width': '2.5', 'stroke-dasharray': '6 9'
+    traySlots = perimeterCenters(LEVELS[levelIndex].pieces.length);
+    traySlots.forEach(([cx, cy, size], i) => {
+      const color = COLORS[i % COLORS.length];
+      const s = size+22;
+      const slot = svgEl('g', {class:'parking-bubble','aria-hidden':'true'});
+      slot.appendChild(svgEl('rect', {
+        x: cx-s/2, y: cy-s/2, width:s, height:s, rx:44,
+        fill: color, 'fill-opacity':'.115', stroke:color, 'stroke-opacity':'.32', 'stroke-width':2.5
       }));
-      bubble.appendChild(svgEl('circle', {
-        cx: cx - 30, cy: cy - 31, r: 3.5, fill: '#ffffff', 'fill-opacity': '.86'
+      slot.appendChild(svgEl('rect', {
+        x: cx-s/2+8, y: cy-s/2+8, width:s-16, height:s-16, rx:36,
+        fill: 'none', stroke:'#ffffff','stroke-opacity':'.93','stroke-width':3,'stroke-dasharray':'7 9'
       }));
-      boardLayer.appendChild(bubble);
+      boardLayer.appendChild(slot);
+      // The whole parking spot is a hit target, even for the thinnest pieces.
+      slot.addEventListener('pointerdown',evt=>{
+        const piece = pieces[i];
+        if (piece && !piece.placed) beginPress(evt,piece);
+      });
     });
-
-    const boardName = LEVELS[levelIndex].board?.name || 'shape';
-    const helper = svgEl('text', {
-      x: VIEW.w / 2, y: BOARD.y - 54, fill: '#8f776f', 'font-size': '18', 'font-weight': '900',
-      'letter-spacing': '2.1', 'text-anchor': 'middle'
-    });
-    helper.textContent = LEVELS[levelIndex].tutorial
-      ? 'DRAG A PIECE INTO THE SHAPE'
-      : `FIT THE PIECES INTO THE ${boardName.toUpperCase()}`;
-    boardLayer.appendChild(helper);
 
     // Clean continuous board silhouette. Instead of drawing every exposed cell
     // edge as a separate rounded line (which creates the "piped" border look),
@@ -1757,8 +1804,8 @@
       d: boardPath,
       fill: 'url(#slotGradient)',
       'fill-rule': 'evenodd',
-      stroke: '#e6b574',
-      'stroke-width': '11',
+      stroke: '#c1834d',
+      'stroke-width': '19',
       'stroke-linejoin': 'round'
     }));
     // One quiet satin line gives the board a finished toy-like edge without
@@ -1766,43 +1813,25 @@
     silhouette.appendChild(svgEl('path', {
       d: boardPath,
       fill: 'none',
-      stroke: '#fff4df',
+      stroke: '#ffdaa2',
       'stroke-opacity': '.72',
-      'stroke-width': '1.8',
+      'stroke-width': '8',
       'stroke-linejoin': 'round'
     }));
     boardLayer.appendChild(silhouette);
 
-    // Very faint alignment guides preserve puzzle readability without making
-    // the board look tiled. They disappear visually once pieces are placed.
-    const guides = svgEl('g', { class: 'board-guides', opacity: '.18', 'pointer-events': 'none' });
+    // Keep the shape legible, especially on phones. Each inset square takes one unit.
+    const guides = svgEl('g', { class:'board-guides', 'pointer-events':'none' });
     for (let row = 0; row < ROWS; row++) {
       for (let col = 0; col < COLS; col++) {
         if (!isActiveCell(col, row)) continue;
-        const x = BOARD.x + col * CELL;
-        const y = BOARD.y + row * CELL;
-        if (isActiveCell(col + 1, row)) {
-          guides.appendChild(svgEl('line', {
-            x1: x + CELL, y1: y + 15, x2: x + CELL, y2: y + CELL - 15,
-            stroke: '#bfa994', 'stroke-width': '1', 'stroke-linecap': 'round'
-          }));
-        }
-        if (isActiveCell(col, row + 1)) {
-          guides.appendChild(svgEl('line', {
-            x1: x + 15, y1: y + CELL, x2: x + CELL - 15, y2: y + CELL,
-            stroke: '#bfa994', 'stroke-width': '1', 'stroke-linecap': 'round'
-          }));
-        }
+        guides.appendChild(svgEl('rect', {
+          x:BOARD.x+col*CELL+3.5, y:BOARD.y+row*CELL+3.5, width:CELL-7, height:CELL-7, rx:9,
+          fill:(col+row)%2 ? '#fff5df' : '#fffaf0', stroke:'#b5875b','stroke-opacity':'.42','stroke-width':2
+        }));
       }
     }
     boardLayer.appendChild(guides);
-
-    const count = svgEl('text', {
-      x: VIEW.w / 2, y: BOARD.y + BOARD.h + 48, fill: '#a5877e', 'font-size': '14', 'font-weight': '800',
-      'letter-spacing': '1.2', 'text-anchor': 'middle', opacity: '.82'
-    });
-    count.textContent = `${boardCellCount()} cozy spaces`;
-    boardLayer.appendChild(count);
   }
 
   function drawLevelDots() {
@@ -1967,12 +1996,27 @@
       'pointer-events': 'none'
     }));
 
-    // Give only some pieces a face so faces stay delightful instead of noisy.
-    if (piece.index % 3 === 1 || (piece.index + levelIndex) % 7 === 0) {
-      const faceCell = piece.cells[Math.min(1, piece.cells.length - 1)];
+    // Dimples show how many squares a solid piece covers. Its outer edge stays smooth.
+    piece.group.appendChild(svgEl('path',{
+      d:silhouette, fill:'url(#pieceGlaze)', 'pointer-events':'none'
+    }));
+    const face=(piece.index%3===1 || (piece.index+levelIndex)%7===0 || LEVELS[levelIndex].tutorial);
+    const faceIndex=Math.min(1,piece.cells.length-1);
+    const centers=svgEl('g',{'pointer-events':'none'});
+    piece.cells.forEach(([x,y],i)=>{
+      if(face && i===faceIndex)return;
+      const cx=x*CELL+CELL/2, cy=y*CELL+CELL/2;
+      centers.appendChild(svgEl('circle',{cx,cy:cy+2,r:CELL*.115,fill:'#fff','fill-opacity':'.28'}));
+      centers.appendChild(svgEl('circle',{cx,cy,r:CELL*.115,fill:'#562a43','fill-opacity':'.12'}));
+    });
+    piece.group.appendChild(centers);
+
+    if (face) {
+
+      const faceCell = piece.cells[faceIndex];
       const gx = faceCell[0] * CELL + CELL / 2;
       const gy = faceCell[1] * CELL + CELL / 2 + 3;
-      const face = svgEl('g', { class: 'piece-face', transform: `translate(${gx} ${gy})` });
+      const face = svgEl('g', { class: 'piece-face', transform: `translate(${gx} ${gy}) scale(${CELL/61})` });
       const wink = (piece.index + levelIndex) % 4 === 0;
       if (wink) {
         face.appendChild(svgEl('path', { class: 'face-mouth face-wink', d: 'M -12 -5 Q -8 -9 -4 -5' }));
@@ -2021,13 +2065,8 @@
     renderTransform(piece);
 
     piece.group.addEventListener('pointerdown', evt => beginPress(evt, piece));
-    piece.group.addEventListener('keydown', evt => {
-      if (evt.key === 'Enter' || evt.key === ' ') {
-        evt.preventDefault();
-        togglePieceSelection(piece);
-      }
-    });
-
+    piece.group.addEventListener('keydown',evt=>positionWithKeys(evt,piece));
+    piece.group.setAttribute('aria-keyshortcuts','Enter ArrowUp ArrowRight ArrowDown ArrowLeft Delete');
     pieceLayer.appendChild(piece.group);
     return piece;
   }
@@ -2076,7 +2115,7 @@
     });
     guide.appendChild(target);
 
-    const label = svgEl('g', { transform: `translate(${startX} ${startY - 82})` });
+    const label = svgEl('g', { transform: `translate(${startX+150} ${startY})` });
     label.appendChild(svgEl('rect', { x: -61, y: -22, width: 122, height: 42, rx: 21, fill: '#2c2740', opacity: '.92' }));
     const labelText = svgEl('text', { x: 0, y: 6, fill: '#ffffff', 'font-size': '18', 'font-weight': '900', 'text-anchor': 'middle', 'letter-spacing': '.8' });
     labelText.textContent = 'DRAG ME';
@@ -2102,12 +2141,16 @@
     handOrigin.appendChild(moving);
     guide.appendChild(handOrigin);
 
+    if (reducedMotionEnabled) {
+      handOrigin.remove();
+      guide.querySelectorAll('animate,animateTransform').forEach(n=>n.remove());
+    }
     effectsLayer.appendChild(guide);
     tutorialHand = guide;
   }
 
   function initLevel() {
-    stopTimer();
+    resetBoardWork();
     clearTimeout(ghostTimeout);
     clearTimeout(helpMarkTimer);
     ghostTimeout = null;
@@ -2133,10 +2176,10 @@
     updateHud();
     drawLevelDots();
     if (LEVELS[levelIndex].tutorial) {
-      speak('start', 'Follow the little hand: drag the first piece into the glowing space. No rotation needed! ✨');
-      setTimeout(showTutorialGuide, 280);
+      speak('start', 'Drag the red block to the outline. Or tap the block, then tap a square.');
+      tutorialTimer=setTimeout(showTutorialGuide, reducedMotionEnabled?0:280);
     } else {
-      speak('start', LEVELS[levelIndex].subtitle + ' ' + randomMessage('start'));
+      speak('start', LEVELS[levelIndex].subtitle);
     }
   }
 
@@ -2150,13 +2193,11 @@
   function selectPiece(piece) {
     if (selectedPiece === piece) {
       setPieceSelected(piece, true);
-      pieceLayer.appendChild(piece.group);
       return;
     }
     if (selectedPiece) setPieceSelected(selectedPiece, false);
     selectedPiece = piece;
     setPieceSelected(piece, true);
-    pieceLayer.appendChild(piece.group);
   }
 
   function deselectPiece(piece = selectedPiece) {
@@ -2166,12 +2207,13 @@
   }
 
   function togglePieceSelection(piece) {
+    endPreview();
     if (selectedPiece === piece) {
       deselectPiece(piece);
       speak('start', `${piece.name} deselected. Tap another piece whenever you are ready.`);
     } else {
       selectPiece(piece);
-      speak('start', `${piece.name} selected. Tap it again to deselect, or drag it to move.`);
+      speak('start', `${piece.name} selected. Tap a square to place it.`);
     }
     sfx('pick');
   }
@@ -2191,7 +2233,118 @@
     });
   }
 
+  // One set of collision rules for drag, tap and keyboard placement.
+  let keyMove = null;
+  function endPreview() {
+    if (!keyMove) return;
+    keyMove=null;
+    hideGhost();
+  }
+
+  function availableFor(piece,col,row) {
+    return piece.cells.every(([cx,cy])=>{
+      const x=col+cx,y=row+cy;
+      return isActiveCell(x,y) && (occupancy[y][x]===null || occupancy[y][x]===piece.id);
+    });
+  }
+
+  function commitMove(piece,col,row) {
+    if (!piece || completed || activePiece || pressState || !availableFor(piece,col,row)) return false;
+    endPreview();
+    if (piece.placed && piece.col===col && piece.row===row) return true;
+    clearHelpMarks();
+    hideGhost();
+    hideTutorialGuide(true);
+    ensureAudio();
+    startTimer();
+    clearPieceFromBoard(piece);
+    placePiece(piece,col,row,true);
+    deselectPiece(piece);
+    return true;
+  }
+
+  function tapBoard(evt) {
+    if (!selectedPiece || evt.button!==0 || activePiece || pressState || completed || keyInputBlocked()) return;
+    if (evt.target.closest('.piece,.parking-bubble')) return;
+    const piece=selectedPiece;
+    const point=pointFromEvent(evt);
+    const x=(point.x-BOARD.x)/CELL, y=(point.y-BOARD.y)/CELL;
+    const col=Math.floor(x),row=Math.floor(y);
+    if (!isActiveCell(col,row)) return;
+    evt.preventDefault();
+    const b=boundsFor(piece.cells);
+    let best=null;
+    // Only score legal placements which actually cover the indicated square.
+    for(const [dx,dy] of piece.cells) {
+      const i=col-dx, j=row-dy;
+      const dist=(i+b.cols/2-x)**2+(j+b.rows/2-y)**2;
+      if ((!best||best.dist>dist) && availableFor(piece,i,j)) best={i,j,dist};
+    }
+    if (best) commitMove(piece,best.i,best.j);
+    else {sfx('invalid'); speak('oops','Try another square, or turn the piece.');}
+  }
+
+  function keyInputBlocked() {
+    return document.hidden || inAd || !ui.settingsOverlay.classList.contains('hidden') ||
+           !ui.winOverlay.classList.contains('hidden') || ui.gameScreen.classList.contains('screen-hidden');
+  }
+
+  function positionWithKeys(evt,piece) {
+    if (completed || activePiece || pressState || keyInputBlocked() || evt.ctrlKey || evt.metaKey || evt.altKey) return;
+    const step = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[evt.key];
+    if (evt.key==='Enter' || evt.key===' ') {
+      evt.preventDefault();
+      if(evt.repeat) return;
+      ensureAudio();
+      if(keyMove?.piece===piece){
+        if(!commitMove(piece,keyMove.col,keyMove.row)) {
+          speak('oops','Choose a free spot with the arrow keys.');
+          sfx('invalid');
+        }
+      }else togglePieceSelection(piece);
+      return;
+    }
+    if(evt.key==='Escape'){
+      endPreview(); deselectPiece(piece);
+      return;
+    }
+    if(evt.key==='Delete'||evt.key==='Backspace'){
+      evt.preventDefault();
+      if(piece.placed) {
+        endPreview(); clearHelpMarks();
+        clearPieceFromBoard(piece); ejectPiece(piece);
+      }
+      return;
+    }
+    if(!step)return;
+    evt.preventDefault();
+    hideTutorialGuide(true);
+    clearHelpMarks();
+    selectPiece(piece);
+    const b=boundsFor(piece.cells);
+    const old=keyMove?.piece===piece?keyMove:null;
+    let col=old?.col ?? piece.col ?? 0, row=old?.row ?? piece.row ?? 0;
+    if(old || piece.placed) {
+      col=clamp(col+step[0],0,Math.max(0,COLS-b.cols));
+      row=clamp(row+step[1],0,Math.max(0,ROWS-b.rows));
+    }
+    keyMove={piece,col,row};
+    const can=availableFor(piece,col,row);
+    hideGhost();
+    for(const [x,y] of piece.cells){
+      ghostLayer.appendChild(svgEl('rect',{
+        x:BOARD.x+(x+col)*CELL+4, y:BOARD.y+(y+row)*CELL+4,
+        width:CELL-8,height:CELL-8,rx:10,fill:can?piece.color:'#f56255','fill-opacity':'.6',
+        stroke:can?'#246747':'#981940','stroke-width':4,'stroke-dasharray':can?'none':'6 6'
+      }));
+    }
+    ui.speech.textContent='Row '+(row+1)+', column '+(col+1)+'. '+(can?'Press Enter to place.':'Blocked. Try another spot.');
+  }
+
+
   function beginPress(evt, piece) {
+    if(keyInputBlocked())return;
+    endPreview();
     if (completed || activePiece || pressState) return;
     if (evt.button !== undefined && evt.button !== 0) return;
     clearHelpMarks();
@@ -2223,15 +2376,16 @@
 
     piece.animToken++;
     const pt = pointFromEvent(evt);
-    const localX = (pressState.startSvg.x - piece.x) / piece.scale;
-    const localY = (pressState.startSvg.y - piece.y) / piece.scale;
+    const bounds=boundsFor(piece.cells);
+    const localX=clamp((pressState.startSvg.x-piece.x)/piece.scale,0,bounds.cols*CELL);
+    const localY=clamp((pressState.startSvg.y-piece.y)/piece.scale,0,bounds.rows*CELL);
 
     piece.origin = {
       placed: piece.placed,
       col: piece.col,
       row: piece.row,
-      x: piece.x,
-      y: piece.y,
+      x: piece.placed ? BOARD.x+piece.col*CELL : piece.x,
+      y: piece.placed ? BOARD.y+piece.row*CELL : piece.y,
       scale: piece.scale,
       cells: copyCells(piece.cells)
     };
@@ -2301,6 +2455,7 @@
     const snap = snapCandidate(piece);
     if (snap && snap.close && canPlace(piece, snap.col, snap.row)) {
       placePiece(piece, snap.col, snap.row, true);
+      deselectPiece(piece);
       return;
     }
 
@@ -2322,8 +2477,16 @@
   }
 
   function snapCandidate(piece) {
-    const col = Math.round((piece.x - BOARD.x) / CELL);
-    const row = Math.round((piece.y - BOARD.y) / CELL);
+    let col=Math.round((piece.x-BOARD.x)/CELL),row=Math.round((piece.y-BOARD.y)/CELL);
+    if(!canPlace(piece,col,row)){
+      // Forgive a small miss near an edge. Never jump over a filled square.
+      let near=CELL*.67;
+      const i=col,j=row;
+      for(let dx=-1;dx<=1;dx++) for(let dy=-1;dy<=1;dy++){
+        const d=Math.hypot(piece.x-BOARD.x-(i+dx)*CELL,piece.y-BOARD.y-(j+dy)*CELL);
+        if(d<near&&canPlace(piece,i+dx,j+dy)){col=i+dx;row=j+dy;near=d;}
+      }
+    }
     const sx = BOARD.x + col * CELL;
     const sy = BOARD.y + row * CELL;
     const dist = Math.hypot(piece.x - sx, piece.y - sy);
@@ -2431,6 +2594,7 @@
   }
 
   function rotateSelected() {
+    endPreview();
     clearHelpMarks();
     if (LEVELS[levelIndex].rotationLocked) {
       speak('rotate', 'Rotation unlocks on level 3. Levels 1 and 2 are pure drag-and-drop training!');
@@ -2670,6 +2834,7 @@
   }
 
   function showHelp() {
+    endPreview();
     if (completed || activePiece) return;
     if (LEVELS[levelIndex].tutorial && !tutorialDismissed) hideTutorialGuide(true);
     ensureAudio();
@@ -2739,6 +2904,7 @@
 
   // ---------- Effects ----------
   function sparkleAt(piece, col, row) {
+    if(reducedMotionEnabled)return;
     const b = boundsFor(piece.cells);
     const cx = BOARD.x + (col + b.cols/2) * CELL;
     const cy = BOARD.y + (row + b.rows/2) * CELL;
@@ -2771,6 +2937,7 @@
   }
 
   function makeConfetti() {
+    if(reducedMotionEnabled)return;
     ui.confetti.innerHTML = '';
     const colors = ['#ff6d83','#ffd34e','#64c985','#6caeef','#8c6bdd','#f08b55'];
     for (let i = 0; i < 72; i++) {
@@ -2801,9 +2968,10 @@
 
     const key = `cozy-fit-best-${levelIndex}`;
     const best = Number(storageGet(key) || 0);
+    elapsed=Math.max(1,elapsed);
     if (!best || elapsed < best) storageSet(key, String(elapsed));
     unlockAfterWin(levelIndex);
-    window.CozyAds?.noteLevelComplete?.(levelIndex);
+    window.CozyAds?.noteLevelComplete?.(levelIndex,elapsed);
     updateHud();
     drawLevelDots();
 
@@ -2815,7 +2983,10 @@
     ui.winMoves.textContent = moves;
     ui.winCopy.textContent = randomMessage('win');
     ui.next.textContent = levelIndex === LEVELS.length - 1 ? 'Back to map →' : 'Next puzzle →';
-    setTimeout(() => ui.winOverlay.classList.remove('hidden'), 550);
+    victoryTimer=setTimeout(()=>{
+      ui.winOverlay.classList.remove('hidden');
+      activateDialog(ui.next);
+    },reducedMotionEnabled?0:460);
   }
 
   // ---------- Full screen ----------
@@ -2868,18 +3039,22 @@
   }
 
   async function runWinTransition(action, reason = 'next') {
-    const buttons = [ui.next, ui.winMap].filter(Boolean);
+    if(transitionActive || !completed)return;
+    transitionActive=true;
+    const version=levelVersion;
+    const buttons=[ui.next,ui.winMap,ui.replay].filter(Boolean);
     buttons.forEach(button => { button.disabled = true; });
     try {
       if (window.CozyAds?.beforeLevelTransition) {
-        await window.CozyAds.beforeLevelTransition({ completedLevelIndex: levelIndex, reason });
+        await window.CozyAds.beforeLevelTransition({ completedLevelIndex: levelIndex, reason, finalLevel: levelIndex===LEVELS.length-1 });
       }
     } catch (_) {
       // Ad failures must never block progression.
     } finally {
+      transitionActive=false;
       buttons.forEach(button => { button.disabled = false; });
     }
-    action();
+    if(version===levelVersion && completed)action();
   }
 
   // ---------- Controls ----------
@@ -2963,14 +3138,15 @@
       return;
     }
 
-    const inGame = !ui.gameScreen.classList.contains('screen-hidden');
+    if(settingsOpen || inAd || evt.defaultPrevented) return;
+    if(!ui.winOverlay.classList.contains('hidden')) {
+      if(evt.key==='Escape'){evt.preventDefault();ui.winMap.click()}
+      return;
+    }
+    const inGame=!ui.gameScreen.classList.contains('screen-hidden');
     if (inGame && evt.key.toLowerCase() === 'r' && !evt.ctrlKey && !evt.metaKey && !evt.altKey) { evt.preventDefault(); rotateSelected(); }
     if (inGame && evt.key.toLowerCase() === 'h' && !evt.ctrlKey && !evt.metaKey && !evt.altKey) { evt.preventDefault(); showHelp(); }
     if (evt.key.toLowerCase() === 'f' && !evt.ctrlKey && !evt.metaKey && !evt.altKey) { evt.preventDefault(); toggleFullscreen(); }
-    if (evt.key === 'Escape' && !ui.winOverlay.classList.contains('hidden')) {
-      ui.winOverlay.classList.add('hidden');
-      return;
-    }
     if (evt.key === 'Escape' && pseudoFullscreen) {
       pseudoFullscreen = false;
       document.body.classList.remove('pseudo-fullscreen');
@@ -2978,10 +3154,46 @@
     }
   });
 
-  document.addEventListener('cozy-ad-start', () => stopMusic());
-  document.addEventListener('cozy-ad-end', () => { if (musicEnabled) startMusic(); });
-
-  document.addEventListener('pointerdown', ensureAudio, { once: true });
+  let levelVersion=0, tutorialTimer, victoryTimer, transitionActive=false;
+  function cancelInteraction() {
+    endPreview();
+    if(pressState)endDrag({pointerId:pressState.pointerId},true);
+  }
+  function resetBoardWork() {
+    levelVersion++;
+    cancelInteraction();
+    for(const piece of pieces)piece.animToken++;
+    clearTimeout(ghostTimeout);
+    clearTimeout(helpMarkTimer);
+    clearTimeout(tutorialTimer);
+    clearTimeout(victoryTimer);
+    hideTutorialGuide();
+    hideGhost();
+    ui.confetti.replaceChildren();
+    stopTimer();
+    started=false;
+    document.querySelector('.app-shell').inert=false;
+  }
+  function activateDialog(target) {
+    document.querySelector('.app-shell').inert=true;
+    target.focus({preventScroll:true});
+  }
+  function updateSession() {
+    away=document.hidden;
+    syncActivity();
+  }
+  document.addEventListener('visibilitychange',updateSession);
+  window.addEventListener('blur',()=>{away=true;syncActivity()});
+  window.addEventListener('focus',updateSession);
+  window.addEventListener('pagehide',leavePage);
+  window.addEventListener('pageshow',updateSession);
+  window.addEventListener('resize',cancelInteraction);
+  document.addEventListener('cozy-ad-start',()=>{inAd=true;syncActivity()});
+  document.addEventListener('cozy-ad-end',()=>{inAd=false;syncActivity()});
+  svg.addEventListener('pointerdown',tapBoard,{passive:false});
+  svg.addEventListener('lostpointercapture',evt=>endDrag(evt,true));
+  svg.addEventListener('focusout',endPreview);
+  document.addEventListener('pointerdown',ensureAudio,{once:true});
 
   loadPlayerPreferences();
   configureSettingsLinks();

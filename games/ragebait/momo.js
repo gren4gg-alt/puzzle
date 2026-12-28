@@ -92,7 +92,8 @@ function updateMomoAnim(t){
    play the portal swirl-in. Every shape sits at the exact same rest
    coordinates as before when anim is omitted or all-zero — this is a
    superset of the original pose, not a redesign. */
-function drawMomo(px,py,w,h,facing,squash,stretch,blinking,t,anim){
+function drawMomo(px,py,w,h,facing,squash,stretch,blinking,t,anim,context=ctx){
+  const ctx=context;
   anim=anim||{};
   const tailA=anim.tailAngle||0;
   const earA=anim.earAngle||0;
