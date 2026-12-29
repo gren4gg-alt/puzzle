@@ -22,7 +22,7 @@ for(const id of ['toyEffects','toyLoop']){
  const cues=id==='toyLoop'?null:JSON.parse(read('cozy-fit-game/game.js').match(/const cueTimes\s*=\s*(\{[^}]+\})/)[1]);
  recordings.push({file:'cozy-fit-game/'+id,data,cues});
 }
-assert(recordings.length>=24,'Missing sounds. Check release banks and cue formats.');
+assert(recordings.length>=25,'Missing sounds. Check release banks and cue formats.');
 const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',headless:true});
 try{
  const page=await browser.newPage();
@@ -74,7 +74,7 @@ try{
    clips+=result.clips;loops+=result.loops;
    largestJump=Math.max(largestJump,result.largestJump);peak=Math.max(peak,result.peak);
   }
-  assert(loops>=8);
+  assert(loops>=9);
   console.log(`PASS ${rate} Hz. ${recordings.length} recordings, ${clips} cues, ${loops} rendered loop joins. Peak ${peak.toFixed(4)}, largest join delta ${largestJump.toFixed(4)}.`);
  }
 }finally{await browser.close()}

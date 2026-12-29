@@ -39,7 +39,7 @@ function inspect(folder=''){
  }
 }
 inspect();
-assert(controllers.length>=20,'Expected the prepared H5 games');
+assert(controllers.length>=21,'Expected the prepared H5 games');
 console.log('PASS',pages,'HTML pages,',controllers.length,'disabled inline H5 configurations,',inactive.length,'inactive configurations without a loader.');
 const cfgSource=read('games/cozy-fit-game/ads-config.js');
 const controller=read('games/cozy-fit-game/ad-manager.js');

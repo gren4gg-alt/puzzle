@@ -15,6 +15,7 @@ All browser advertising is disabled. The limits below are choices for Broshereâ€
 
 | Games | Possible placement after approval | Protected play |
 | --- | --- | --- |
+| Underleaf | Choosing Keep exploring after capturing the 28th flag | The only prepared transition follows the final crown. Exploration, battles, building, recovery and travel stay uninterrupted. |
 | Mango Bay Kitchen | Choosing the next day on a completed shift report | No breaks during an order, between customers, in free play, during Lunch Rush or while upgrading. Only active shift cooking counts for up to 60 seconds after each input. |
 | The Last Hour, Stormglass House, Last Orbit | Replay after an escape is complete | Free hints and navigation. No placement on a puzzle, a room change, a pause or the first start. |
 | Reef Crown, Powder Break, Coast Shift | Optional continue at the end of an eligible run or a break before replay | Free restart. No break during a run. Coast Shift free drive stays ad-free. |
@@ -38,7 +39,7 @@ An optional reward requires the player's choice and a completed view. A cancella
 
 1. Wait for account and site approval. [H5 Games Ads](https://support.google.com/adsense/answer/1705831?hl=en) is a separate application for in-game interstitial and rewarded formats. Confirm access to that product before enabling it.
 2. Integrate the appropriate consent experience. Google requires a certified CMP integrated with the IAB TCF for personalized advertising in the EEA, UK and Switzerland. Check the [current Google consent requirements](https://support.google.com/adsense/answer/13554116?hl=en) for the planned formats and audience. A configuration flag cannot collect consent, interpret a choice or handle withdrawal. Keep requests blocked until the required checks succeed.
-3. Confirm the owner wants to activate a placement. In the twenty single-file games with a loader, inspect the local `ads` object and the individual format switches. Keep `interstitials` off on the arcade games until their placement has been tested. In Cozy Fit inspect `games/cozy-fit-game/ads-config.js`. Leave unused slots empty. Do not add a site-wide ad script.
+3. Confirm the owner wants to activate a placement. In the twenty-one single-file games with a loader, inspect the local `ads` object and the individual format switches. Keep `interstitials` off on the arcade games until their placement has been tested. In Cozy Fit inspect `games/cozy-fit-game/ads-config.js`. Leave unused slots empty. Do not add a site-wide ad script.
 4. Test with simulated responses and Googleâ€™s test mode. Check dismissal, no fill, repeated callbacks, loss of focus, app switching, page exit, audio and free restart. Never click your own live ads. Recheck the consent UI and privacy disclosures on the production domain.
 5. Start conservatively. Review completion rates, return visits and earnings together using available aggregate reports. Reconsider a placement if play suffers. No revenue or approval is guaranteed.
 

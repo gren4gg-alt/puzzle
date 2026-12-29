@@ -13,7 +13,7 @@ try {
  const page=await browser.newPage({reducedMotion:'reduce',hasTouch:true});
  page.setDefaultTimeout(7000);
  page.on('pageerror',error=>issues.push(error.message));
- page.on('requestfailed',request=>issues.push(request.url().slice(0,150)));
+ page.on('requestfailed',request=>issues.push(request.url().slice(0,150)+' '+request.failure()?.errorText));
  await page.route(/^https?:/,r=>r.abort());
  async function load(file){
    await page.goto(url(file));
@@ -31,6 +31,7 @@ try {
    });
  }
  await load('games/gameindex.html');
+ await images('#gameGrid img');
  const games=await page.locator('#gameGrid .app-card').evaluateAll(nodes=>nodes.map(el=>({
     title:el.querySelector('h2').textContent.split('·')[0].trim(),url:el.href,
     genre:el.dataset.genre,three:el.hasAttribute('data-3d'),escape:el.hasAttribute('data-escape')
@@ -49,7 +50,8 @@ try {
    await images('#dailyImage');
    await picture('start-'+width);
    await load('games/gameindex.html');
-   if(width===1180)assert((await images('#gameGrid img')).every(([w,h])=>w===1280&&h===720));
+   // Decode lazy covers before filtering or navigating away, including on mobile.
+   assert((await images('#gameGrid img')).every(([w,h])=>w===1280&&h===720));
    await picture('games-'+width);
    for(const group of groups){
      const count=games.filter(game=>group==='all'||group==='3d'&&game.three||group==='escape'&&game.escape||game.genre===group).length;
@@ -60,7 +62,7 @@ try {
    await page.fill('#gameSearch','car');
    assert(await page.isVisible('#noResults'));
    await page.click('#resetFilters');
-   for(const [term,title] of [['cooking','Mango Bay Kitchen'],['mixer','Mango Bay Kitchen'],['escape room','The Last Hour'],['puffin','Stormglass House'],['space station','Last Orbit'],['FISH','Reef Crown'],['snow ball','Powder Break'],['car drive','Coast Shift'],['golf','Cloud Putt'],['word','Word Fall'],['bubblegum nomatch',null]]){
+   for(const [term,title] of [['ant colony','Underleaf'],['dig tunnels','Underleaf'],['open world','Underleaf'],['cooking','Mango Bay Kitchen'],['mixer','Mango Bay Kitchen'],['escape room','The Last Hour'],['puffin','Stormglass House'],['space station','Last Orbit'],['FISH','Reef Crown'],['snow ball','Powder Break'],['car drive','Coast Shift'],['golf','Cloud Putt'],['word','Word Fall'],['bubblegum nomatch',null]]){
      await page.fill('#gameSearch',term);
      const visible=await page.locator('#gameGrid .app-card:visible h2').allTextContents();
      if(title)assert(visible.some(text=>text.includes(title)),term+' should find '+title);
@@ -115,7 +117,9 @@ try {
  });
  const hub='https://broshere.com/games/gameindex.html';
  await page.goto(hub);
+ await images('#gameGrid img');
  await page.evaluate(()=>{
+   localStorage.setItem('broshere.underleaf.1',JSON.stringify({v:1,started:true,taken:0x8000005}));
    localStorage.setItem('broshere.mango-bay.1',JSON.stringify({day:2,served:3,job:{phase:'work'}}));
    localStorage.setItem('broshere.escape.hour.1', JSON.stringify({version:1,started:true,complete:false,seconds:144}));
    localStorage.setItem('broshere.escape.house.1',JSON.stringify({version:1,started:true,complete:true,best:699}));
@@ -123,7 +127,9 @@ try {
  });
  for(const link of ['https://broshere.com/',hub]){
    await page.goto(link);
+   await images('#gameGrid img');
    assert.match(await page.locator('[data-kitchen] .card-cta').innerText(),/Continue · Day 2/);
+   assert.match(await page.locator('[data-underleaf] .card-cta').innerText(),/Continue · 3\/28 flags/);
    const cards=page.locator('.app-card[data-escape]');
    for(const node of await cards.all()){
      const id=await node.getAttribute('data-escape');
@@ -133,6 +139,18 @@ try {
      if(id==='orbit')assert.match(label,/Play Last Orbit/)
    }
    if(link===hub)assert.equal(await cards.count(),3);
+ }
+ for(const [save,pattern] of [
+   [{v:1,started:true,taken:268435455},/Explore your kingdom/],
+   [{v:1,started:true,taken:268435456},/Play Underleaf/],
+   [null,/Play Underleaf/]
+ ]){
+   await page.evaluate(save=>{
+     const key='broshere.underleaf.1';
+     localStorage.setItem(key,save?JSON.stringify(save):'{damaged');
+     window.dispatchEvent(new StorageEvent('storage',{key}))
+   },save);
+   assert.match(await page.locator('[data-underleaf] .card-cta').innerText(),pattern);
  }
  for(const [save,pattern] of [
    [{day:2,rush:{over:false}},/Continue Lunch Rush/],

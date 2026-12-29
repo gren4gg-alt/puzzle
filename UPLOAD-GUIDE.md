@@ -1,20 +1,36 @@
 # Broshere upload guide
 
-This local batch brings the Game Hub to 25 playable games. It includes existing unuploaded games and the latest edits to the site. Nothing was pushed or submitted for review.
+## December 28, 2026 · Underleaf
 
-## December 28 · Mango Bay Kitchen
+The game runs from [one HTML file](games/underleaf-ant-simulator.html) in a browser with WebGL 2. The Game Hub now has 26 games. This local update includes the underground expansion, character and environment art, scent trails, tunnel markers and combat updates. An existing Underleaf save works with the new version.
 
-The [cooking game](games/mango-bay-kitchen.html) runs from one HTML file. To add it to a site that already has the previous 24 games and their assets, include the game, its [library cover](assets/mango-bay-kitchen.jpg), its [challenge preview](assets/play-mango-bay-kitchen.jpg), [home page](index.html), [Game Hub](games/gameindex.html), [guides](guides/index.html), [privacy page](privacy.html) and [sitemap](sitemap.xml). Those eight files are included below. If the earlier games are still local, use the full public batch.
+If the 26-game version with Underleaf is already online, replace the game, both preview images and the privacy page. The environment sheets are embedded in the game.
 
-## Manual upload
+### Update an existing 25-game site
 
-1. Open the existing website repository. Keep the current folder structure and case, including games/DesertRunner/. The list below covers changes to an existing site. A fresh site needs the entire project and its unchanged dependencies.
-2. Include **93 public files** (17.7 MiB) in the first five sections. If uploads need to be split, put assets and game files first. Update guides, the Game Hub, home page and sitemap together at the end. Keep the current site files that are absent from this list.
-3. Keep advertising disabled. The last section contains optional development files for the repository. The unrelated local edit to privacy/beforethebell.html is excluded.
-4. After publishing, open [the Game Hub](https://broshere.com/games/gameindex.html) in a private tab on both desktop and mobile. Check the game count and thumbnails. Open the newest game, serve banana bites, confirm the earned coins survive a reload and follow the privacy link. Reload a saved escape and try a free restart.
-5. Confirm the live [sitemap](https://broshere.com/sitemap.xml), [robots file](https://broshere.com/robots.txt) and [publisher file](https://broshere.com/ads.txt) load. Use the [AdSense and Search checklist](ADSENSE-READINESS.md) for account checks and Search Console. Only the site owner can confirm access and approval.
+Upload these eight public files (about 5.8 MiB) to their existing paths. Keep the rest of the site in place. For a new installation use the whole public site.
 
-The paths below are relative to the website root.
+1. [games/underleaf-ant-simulator.html](games/underleaf-ant-simulator.html)
+2. [assets/underleaf-ant-simulator.jpg](assets/underleaf-ant-simulator.jpg)
+3. [assets/play-underleaf-ant-simulator.jpg](assets/play-underleaf-ant-simulator.jpg)
+4. [guides/index.html](guides/index.html)
+5. [privacy.html](privacy.html)
+6. [games/gameindex.html](games/gameindex.html)
+7. [index.html](index.html)
+8. [sitemap.xml](sitemap.xml)
+
+The first three files add the game and its previews. Upload them before replacing the pages that link to them. The other edits in this batch are documentation and checks for the repository.
+
+### Check the upload
+
+1. Open [Underleaf](https://broshere.com/games/underleaf-ant-simulator.html) on a phone and computer. Walk over the berry and leaf, turn back to the turquoise flag, watch two workers follow the scent trail, build the nursery and reload. Choose Continue and check that the three ants return. Choose Dig tunnels, mine four clay, build a farm and reload to confirm the chamber is still there.
+2. Find Underleaf in [the Game Hub](https://broshere.com/games/gameindex.html) by searching for **ant colony**. Check the cover, the 3D filter, the [playing guide](https://broshere.com/games/underleaf-ant-simulator.html#how-to-play) and the [privacy section](https://broshere.com/privacy.html#arcade).
+3. Verify that the live [sitemap](https://broshere.com/sitemap.xml) includes the game and its cover. Use the existing [AdSense and Search checklist](ADSENSE-READINESS.md) for account checks. Advertising remains disabled.
+
+<details>
+<summary>Earlier batch for sites missing the 25-game update</summary>
+
+These are the file lists from the earlier 25-game release. If your site is missing those changes, use the current copies of the files below along with the eight files above. Upload each path once. The final section is optional for the repository.
 
 ## Root pages and sitemap (4)
 
@@ -144,3 +160,5 @@ The paths below are relative to the website root.
 - [scripts/check-library-games.mjs](scripts/check-library-games.mjs)
 - [scripts/check-mango-bay.mjs](scripts/check-mango-bay.mjs)
 - [scripts/check-site.mjs](scripts/check-site.mjs)
+
+</details>

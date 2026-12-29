@@ -19,7 +19,7 @@ for(const file of files){
  assert(body.includes('requestAudioState('),file+' controller not wired');
  controls.add(blocks[0]);tested++;
 }
-assert(tested>=25);
+assert(tested>=26);
 assert.equal(controls.size,1,'Keep the audio controller consistent across standalone files');
 const set=runInNewContext([...controls][0]+'\nrequestAudioState');
 function makeContext(initial){

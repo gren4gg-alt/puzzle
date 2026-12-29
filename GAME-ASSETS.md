@@ -8,6 +8,14 @@ The playable files are in [games](games/). This record is for the site owner and
 - [Dune Runner](games/DesertRunner/index.html) uses the project’s existing Three.js r160 API with an embedded renderer, loader and two existing wardrobe models. Its default turquoise relic is drawn from geometry. The original model files remain in the project.
 - Space Grotesk and JetBrains Mono are loaded locally by the home page and the game library. The font files came from Fontsource. See [Space Grotesk license](assets/space-grotesk-LICENSE.txt) and [JetBrains Mono license](assets/jetbrains-mono-LICENSE.txt).
 
+## Underleaf
+
+[Underleaf](games/underleaf-ant-simulator.html) contains its own Three.js r180 bundle, Lilita One and Nunito Latin fonts with MIT and SIL Open Font license notices. The ant, soldiers, queen, grubs, guardians, wild insects, dragonflies, scenery and props are built from original geometry. The terrain, light cycle and animation run locally. Both the [cover](assets/underleaf-ant-simulator.jpg) and [flight preview](assets/play-underleaf-ant-simulator.jpg) are 1280 × 720 captures from the game with the controls hidden.
+
+ImageGen supplied the character portraits, facial texture and a sheet of chitin, leaf and armor textures. Four more ImageGen texture sheets supply the environment. These cover bark, leaf veins, petals, grass, soil, moss, slate, canopy foliage, underground roots, crystals, mycelium, clay, oak rings, pond water, mushrooms and granite. The sheets are embedded as WebP in the game. Three.js maps the textures onto the moving meshes. There are no external model or image requests during play.
+
+The Sound plugin generated the garden ambience and movement, digging and combat sounds. The game uses two existing original interface sounds from the site’s audio library. The embedded MP3 contains one looping ambient cue and short one-shot effects with offsets and durations in `clips`. The game releases audio on page exit and silences playback during pauses.
+
 ## Mango Bay Kitchen
 
 [The cooking game](games/mango-bay-kitchen.html) was added on December 28, 2026. It embeds selected parts of Three.js r180, the Latin versions of Lilita One and Nunito from Fontsource and their MIT and SIL Open Font licenses. The chef, six customers, food, appliances, kitchen and animation are original geometry and code. The character proportions and hair draw on the owner’s style reference. The game includes renders of the recipe plates and fallback illustrations made from the same models. The [cover](assets/mango-bay-kitchen.jpg) and [challenge](assets/play-mango-bay-kitchen.jpg) are local 1280 × 720 captures.
