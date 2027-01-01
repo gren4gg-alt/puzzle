@@ -15,6 +15,7 @@ for(const file of readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='gameinde
  assert(data&&times,file+' missing recording or times');
  recordings.push({file,data,cues:JSON.parse(times)});
 }
+assert(recordings.some(b=>b.file==='bearbend-farm.html'&&b.cues?.yard&&b.cues?.rain),'Missing Bearbend Farm weather loops');
 const cozy=read('cozy-fit-game/index.html');
 for(const id of ['toyEffects','toyLoop']){
  const data=cozy.match(new RegExp('id="'+id+'">([^<]+)<'))?.[1]?.trim();
@@ -51,13 +52,15 @@ try{
      }
      require(Number.isFinite(max)&&max>.00001,name+' silence or invalid samples');
      peak=Math.max(peak,max);
-     if(name==='bed'){
+     if(name==='bed'||(bank.file==='bearbend-farm.html'&&(name==='yard'||name==='rain'))){
       require(d>.25,name+' too short to loop');
-      const node=ctx.createBufferSource();
+      // Each loop needs a fresh rendering context, including multi-weather recordings.
+      const loopContext=new OfflineAudioContext(2,4096,rate);
+      const node=loopContext.createBufferSource();
       node.buffer=pcm;node.loop=true;node.loopStart=t;node.loopEnd=t+d;
-      node.connect(ctx.destination);
+      node.connect(loopContext.destination);
       node.start(0,(end-2048)/rate);
-      const rendered=await ctx.startRendering();
+      const rendered=await loopContext.startRendering();
       for(let c=0;c<rendered.numberOfChannels;c++){
        const samples=rendered.getChannelData(c);
        require(samples.every(Number.isFinite),'invalid loop samples');

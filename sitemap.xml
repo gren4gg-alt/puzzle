@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://broshere.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://broshere.com/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://broshere.com/about.html</loc></url>
   <url><loc>https://broshere.com/contact.html</loc></url>
-  <url><loc>https://broshere.com/privacy.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://broshere.com/privacy.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://broshere.com/terms.html</loc></url>
   <url><loc>https://broshere.com/puzzle-exchange.html</loc></url>
   <url><loc>https://broshere.com/media-compressor.html</loc></url>
   <url><loc>https://broshere.com/exam-photo-resizer.html</loc></url>
-  <url><loc>https://broshere.com/games/gameindex.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://broshere.com/games/gameindex.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://broshere.com/games/bearbend-farm.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://broshere.com/assets/bearbend-farm.jpg</image:loc></image:image></url>
   <url><loc>https://broshere.com/games/underleaf-ant-simulator.html</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://broshere.com/assets/underleaf-ant-simulator.jpg</image:loc></image:image></url>
   <url><loc>https://broshere.com/games/mango-bay-kitchen.html</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://broshere.com/assets/mango-bay-kitchen.jpg</image:loc></image:image></url>
   <url><loc>https://broshere.com/games/escape-room-the-last-hour.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/escape-room-the-last-hour.jpg</image:loc></image:image></url>
@@ -41,7 +42,7 @@
   <url><loc>https://broshere.com/guides/puzzle-difficulty.html</loc></url>
   <url><loc>https://broshere.com/guides/photo-dimensions.html</loc></url>
   <url><loc>https://broshere.com/guides/compression-quality.html</loc></url>
-  <url><loc>https://broshere.com/guides/index.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://broshere.com/guides/index.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://broshere.com/games/cozy-fit-game/index.html</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://broshere.com/assets/cozy-fit.jpg</image:loc></image:image></url>
   <url><loc>https://broshere.com/guides/cozy-fit.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://broshere.com/model-workbench.html</loc></url>

@@ -1,6 +1,21 @@
 # Broshere upload guide
 
-## December 28, 2026 · Underleaf
+## Bearbend Farm · 27 games
+
+To update the 26-game version, upload the eight public files below to the matching paths. Keep the planning art, Markdown documents and test scripts local. For standalone play, only the first file is needed.
+
+1. [games/bearbend-farm.html](games/bearbend-farm.html)
+2. [assets/bearbend-farm.jpg](assets/bearbend-farm.jpg)
+3. [assets/play-bearbend-farm.jpg](assets/play-bearbend-farm.jpg)
+4. [guides/index.html](guides/index.html)
+5. [privacy.html](privacy.html)
+6. [games/gameindex.html](games/gameindex.html)
+7. [index.html](index.html)
+8. [sitemap.xml](sitemap.xml)
+
+After uploading, open the farm from the Game Hub. Check **Plan my farm**, place a bed, return to walking and reload to verify the layout. Test the shared preview and sitemap entry. Leave rewarded offers disabled until a provider is approved and integrated.
+
+## Earlier update · December 28, 2026 · Underleaf
 
 The game runs from [one HTML file](games/underleaf-ant-simulator.html) in a browser with WebGL 2. The Game Hub now has 26 games. This local update includes the underground expansion, character and environment art, scent trails, tunnel markers and combat updates. An existing Underleaf save works with the new version.
 

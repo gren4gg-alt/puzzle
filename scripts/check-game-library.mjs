@@ -62,7 +62,7 @@ try {
    await page.fill('#gameSearch','car');
    assert(await page.isVisible('#noResults'));
    await page.click('#resetFilters');
-   for(const [term,title] of [['ant colony','Underleaf'],['dig tunnels','Underleaf'],['open world','Underleaf'],['cooking','Mango Bay Kitchen'],['mixer','Mango Bay Kitchen'],['escape room','The Last Hour'],['puffin','Stormglass House'],['space station','Last Orbit'],['FISH','Reef Crown'],['snow ball','Powder Break'],['car drive','Coast Shift'],['golf','Cloud Putt'],['word','Word Fall'],['bubblegum nomatch',null]]){
+   for(const [term,title] of [['farming simulator','Bearbend Farm'],['harvest crops','Bearbend Farm'],['ant colony','Underleaf'],['dig tunnels','Underleaf'],['open world','Underleaf'],['cooking','Mango Bay Kitchen'],['mixer','Mango Bay Kitchen'],['escape room','The Last Hour'],['puffin','Stormglass House'],['space station','Last Orbit'],['FISH','Reef Crown'],['snow ball','Powder Break'],['car drive','Coast Shift'],['golf','Cloud Putt'],['word','Word Fall'],['bubblegum nomatch',null]]){
      await page.fill('#gameSearch',term);
      const visible=await page.locator('#gameGrid .app-card:visible h2').allTextContents();
      if(title)assert(visible.some(text=>text.includes(title)),term+' should find '+title);
@@ -119,6 +119,7 @@ try {
  await page.goto(hub);
  await images('#gameGrid img');
  await page.evaluate(()=>{
+   localStorage.setItem('broshere.bearbend.1',JSON.stringify({v:1,started:true,day:71,cash:53}));
    localStorage.setItem('broshere.underleaf.1',JSON.stringify({v:1,started:true,taken:0x8000005}));
    localStorage.setItem('broshere.mango-bay.1',JSON.stringify({day:2,served:3,job:{phase:'work'}}));
    localStorage.setItem('broshere.escape.hour.1', JSON.stringify({version:1,started:true,complete:false,seconds:144}));
@@ -128,6 +129,7 @@ try {
  for(const link of ['https://broshere.com/',hub]){
    await page.goto(link);
    await images('#gameGrid img');
+   assert.match(await page.locator('[data-farm] .card-cta').innerText(),/Continue · Summer 1, Year 2/);
    assert.match(await page.locator('[data-kitchen] .card-cta').innerText(),/Continue · Day 2/);
    assert.match(await page.locator('[data-underleaf] .card-cta').innerText(),/Continue · 3\/28 flags/);
    const cards=page.locator('.app-card[data-escape]');
@@ -139,6 +141,20 @@ try {
      if(id==='orbit')assert.match(label,/Play Last Orbit/)
    }
    if(link===hub)assert.equal(await cards.count(),3);
+ }
+ for(const [save,pattern] of [
+   [{v:1,started:true,day:56,cash:0},/Continue · Winter 14, Year 1/],
+   [{v:1,started:true,day:57,cash:3},/Continue · Spring 1, Year 2/],
+   [{v:1,started:true,day:0,cash:3},/Play Bearbend Farm/],
+   [{v:1,started:false,day:1,cash:12},/Play Bearbend Farm/],
+   [null,/Play Bearbend Farm/]
+ ]){
+   await page.evaluate(save=>{
+     const key='broshere.bearbend.1';
+     localStorage.setItem(key,save?JSON.stringify(save):'{damaged');
+     window.dispatchEvent(new StorageEvent('storage',{key}))
+   },save);
+   assert.match(await page.locator('[data-farm] .card-cta').innerText(),pattern);
  }
  for(const [save,pattern] of [
    [{v:1,started:true,taken:268435455},/Explore your kingdom/],

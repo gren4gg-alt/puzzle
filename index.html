@@ -424,7 +424,7 @@
       <h1>Browser games <span>and handy tools.</span></h1>
       <p>Race down a mountain, solve a puzzle or turn a photo into one. You can also resize images and compress files right on your device.</p>
       <div class="home-actions">
-        <a href="games/gameindex.html" class="btn-all-apps">Play all 26 games <span aria-hidden="true">→</span></a>
+        <a href="games/gameindex.html" class="btn-all-apps">Play all 27 games <span aria-hidden="true">→</span></a>
         <a href="#tools" class="tool-link">Explore tools <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -442,7 +442,7 @@
     </a>
   </div>
   <div class="count-tag">
-    <span id="appCount">13 apps</span>
+    <span id="appCount">14 apps</span>
     <span class="rule"></span>
     <span>Featured games &amp; tools</span>
   </div>
@@ -456,6 +456,7 @@
     ["Reef Crown","games/reef-crown-3d.html","assets/play-reef-crown-3d.jpg","Catch three smaller fish without losing a heart."],
     ["Mango Bay Kitchen","games/mango-bay-kitchen.html","assets/play-mango-bay-kitchen.jpg","Serve banana bites with four perfect knife cuts."],
     ["Underleaf","games/underleaf-ant-simulator.html","assets/play-underleaf-ant-simulator.jpg","Build a nursery and lead your first three soldiers to Honey Oak."],
+    ["Bearbend Farm","games/bearbend-farm.html","assets/play-bearbend-farm.jpg","Harvest your first radishes and replant the bed before dusk."],
     ["Bento Band","games/bento-band.html","assets/bento-band.jpg","Find three matching pairs in a row."],
     ["Cloud Putt","games/cloud-putt.html","assets/cloud-putt.jpg","Sink the first ball in two shots or fewer."],
     ["Copper Grove","games/copper-grove.html","assets/copper-grove.jpg","Get water to every bud on the first board."],
@@ -517,14 +518,20 @@
 <main>
   <div id="appGrid">
   <!-- Latest game -->
+  <a href="games/bearbend-farm.html" class="app-card" data-farm data-release="2026-12-29">
+    <img src="assets/bearbend-farm.jpg" width="1280" height="720" alt="The barn, garden and pasture of Bearbend Farm at the forest edge." style="width:100%;height:auto;border-radius:5px">
+    <h2 class="card-name">Bearbend Farm &middot; Farming Simulator</h2>
+    <p class="card-desc">Grow crops, milk your cow and sell produce. Secure the feed before a bear visits at dusk.</p>
+    <span class="card-cta">Play Bearbend Farm <span class="arrow" aria-hidden="true">&rarr;</span></span>
+  </a>
+  <!-- End latest game -->
+  <!-- More 3D games -->
   <a href="games/underleaf-ant-simulator.html" class="app-card" data-underleaf data-release="2026-12-28">
     <img src="assets/underleaf-ant-simulator.jpg" width="1280" height="720" alt="A red scout ant wearing a green leaf cape explores the sunlit garden of Underleaf." style="width:100%;height:auto;border-radius:5px">
     <h2 class="card-name">Underleaf &middot; Ant Simulator</h2>
     <p class="card-desc">Dig tunnels across three layers, build farms and lead up to 20 ants against 28 rival colonies.</p>
     <span class="card-cta">Play Underleaf <span class="arrow" aria-hidden="true">&rarr;</span></span>
   </a>
-  <!-- End latest game -->
-  <!-- More 3D games -->
   <a href="games/mango-bay-kitchen.html" class="app-card" data-kitchen data-release="2026-12-28">
     <img src="assets/mango-bay-kitchen.jpg" width="1280" height="720" alt="A chef serves berry pancakes and fresh orange juice at a seaside café." style="width:100%;height:auto;border-radius:5px">
     <h2 class="card-name">Mango Bay Kitchen &middot; Cooking</h2>
@@ -572,16 +579,17 @@
 <a href="media-compressor.html" class="app-card"><div class="card-top"><span class="card-emoji">🗜️</span><span class="card-tag">Tool</span></div><h2 class="card-name">Media Compressor</h2><p class="card-desc">Shrink photos, audio, and video right in your browser — nothing is ever uploaded anywhere.</p><span class="card-cta">Open <span class="arrow">→</span></span></a>
 <a href="exam-photo-resizer.html" class="app-card"><div class="card-top"><span class="card-emoji">📐</span><span class="card-tag">Tool</span></div><h2 class="card-name">Exam Photo Resizer</h2><p class="card-desc">Crop to your chosen dimensions and export a JPEG with a target file-size limit. Check the result against your form.</p><span class="card-cta">Open <span class="arrow">→</span></span></a>
 <a href="model-workbench.html" class="app-card"><div class="card-top"><span class="card-emoji">🧊</span><span class="card-tag">3D tool</span></div><h2 class="card-name">Model Workbench</h2><p class="card-desc">Optimize and convert 3D models, compare previews, and check textures, animation, and file size before exporting.</p><span class="card-cta">Open <span class="arrow">→</span></span></a>
-<a href="games/gameindex.html" class="app-card"><div class="card-top"><span class="card-emoji">🎮</span><span class="card-tag">Games</span></div><h2 class="card-name">Game Hub</h2><p class="card-desc">Explore 26 free games, including cooking, 3D escapes, racing, ocean survival, word challenges and logic puzzles.</p><span class="card-cta">Open <span class="arrow">→</span></span></a></div>
+<a href="games/gameindex.html" class="app-card"><div class="card-top"><span class="card-emoji">🎮</span><span class="card-tag">Games</span></div><h2 class="card-name">Game Hub</h2><p class="card-desc">Explore 27 free games, including farming, cooking, 3D escapes, racing, ocean survival, word challenges and logic puzzles.</p><span class="card-cta">Open <span class="arrow">→</span></span></a></div>
 </main>
 <script>
 (() => {
   // Read existing progress on this device. The library never creates a player profile.
+  const farm = 'broshere.bearbend.1';
   const colony = 'broshere.underleaf.1';
   const kitchen = 'broshere.mango-bay.1';
-  const cards = [...document.querySelectorAll('.app-card[data-escape], .app-card[data-kitchen], .app-card[data-underleaf]')].map(card => {
+  const cards = [...document.querySelectorAll('.app-card[data-escape], .app-card[data-kitchen], .app-card[data-underleaf], .app-card[data-farm]')].map(card => {
     const cta = card.querySelector('.card-cta');
-    return {cta, key: card.hasAttribute('data-underleaf') ? colony : card.hasAttribute('data-kitchen') ? kitchen : 'broshere.escape.' + card.dataset.escape + '.1', original: cta.firstChild.nodeValue};
+    return {cta, key: card.hasAttribute('data-farm') ? farm : card.hasAttribute('data-underleaf') ? colony : card.hasAttribute('data-kitchen') ? kitchen : 'broshere.escape.' + card.dataset.escape + '.1', original: cta.firstChild.nodeValue};
   });
   function time(value) {
     const n = Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
@@ -592,7 +600,14 @@
       let label = original, status = '';
       try {
         const save = JSON.parse(localStorage.getItem(key));
-        if (key === colony) {
+        if (key === farm) {
+          if (save?.v === 1 && save.started === true && Number.isSafeInteger(save.day) && save.day > 0 && Number.isFinite(save.cash) && save.cash >= 0) {
+            const year = Math.floor((save.day - 1) / 56) + 1;
+            const season = ['Spring', 'Summer', 'Autumn', 'Winter'][Math.floor((save.day - 1) % 56 / 14)];
+            status = 'saved';
+            label = 'Continue · ' + season + ' ' + ((save.day - 1) % 14 + 1) + ', Year ' + year;
+          }
+        } else if (key === colony) {
           if (save?.v === 1 && save.started === true && Number.isInteger(save.taken) && save.taken >= 0 && save.taken < 2 ** 28) {
             const count = save.taken.toString(2).replaceAll('0', '').length;
             status = 'saved';
@@ -622,7 +637,7 @@
   showSaves();
   window.addEventListener('pageshow', e => { if (e.persisted) showSaves(); });
   window.addEventListener('storage', e => {
-    if (!e.key || e.key === colony || e.key === kitchen || e.key.startsWith('broshere.escape.')) showSaves();
+    if (!e.key || e.key === farm || e.key === colony || e.key === kitchen || e.key.startsWith('broshere.escape.')) showSaves();
   });
 })();
 </script>

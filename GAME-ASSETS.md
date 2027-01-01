@@ -8,6 +8,20 @@ The playable files are in [games](games/). This record is for the site owner and
 - [Dune Runner](games/DesertRunner/index.html) uses the project’s existing Three.js r160 API with an embedded renderer, loader and two existing wardrobe models. Its default turquoise relic is drawn from geometry. The original model files remain in the project.
 - Space Grotesk and JetBrains Mono are loaded locally by the home page and the game library. The font files came from Fontsource. See [Space Grotesk license](assets/space-grotesk-LICENSE.txt) and [JetBrains Mono license](assets/jetbrains-mono-LICENSE.txt).
 
+## Bearbend Farm
+
+[Bearbend Farm](games/bearbend-farm.html) embeds Three.js r180 with its MIT license and the Nunito Latin font with its SIL Open Font License. Three.js builds and animates the animals, hands, tools, crops and architecture from geometry. ImageGen supplied material sheets for animal coats, wood, earth, foliage and the sky, plus the porch artwork used on the title screen. The generated aerial study guided placement. Eagle View renders the current 3D farm with an orthographic camera.
+
+The valley expansion embeds six more ImageGen texture sheets for fur, feathers, siding, roofing, crops, branches, meadow plants, bark and paths. Procedural terrain, animated water and instanced vegetation surround the farm. The generator uses stable tree IDs to track felling and regrowth in the original save format.
+
+The orchard, quest board, pigs, turkeys, wolves, bow and processing equipment use original procedural geometry. The planting and building menus share an embedded WebP sheet rendered from the game models. Sound supplied pig and turkey calls, wolf howls, bow shots, machine sounds and the quest reward cue.
+
+ImageGen supplied the 16 painted controls, packed into a single embedded WebP sheet. The plant, building and fish thumbnails use renders of the in-game models.
+
+Fishing uses eight original procedural fish models with shared geometry, a 3D rod and reel, a simulated line, a bobbing float and a three-tier fish pond. The rivers reflect the surrounding 3D scenery while fishing. Sound supplied casting, bite, reel and splash effects. All fishing assets are embedded in the game.
+
+Sound generated the farm ambience, rain, animal and action cues, including two axe hits, a falling tree, the well bucket, a river scoop and the delivery truck. The game embeds the recordings and plays them locally through Web Audio. The [cover](assets/bearbend-farm.jpg) uses the title art. The [gameplay preview](assets/play-bearbend-farm.jpg) shows the rendered farm with the controls hidden.
+
 ## Underleaf
 
 [Underleaf](games/underleaf-ant-simulator.html) contains its own Three.js r180 bundle, Lilita One and Nunito Latin fonts with MIT and SIL Open Font license notices. The ant, soldiers, queen, grubs, guardians, wild insects, dragonflies, scenery and props are built from original geometry. The terrain, light cycle and animation run locally. Both the [cover](assets/underleaf-ant-simulator.jpg) and [flight preview](assets/play-underleaf-ant-simulator.jpg) are 1280 × 720 captures from the game with the controls hidden.
